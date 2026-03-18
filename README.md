@@ -2,30 +2,10 @@ Persona Chain
 =================
 
 The goal of Persona Chain is to create sound money that is usable by everyone
-in the world. We believe this is a civilization-changing technology which will
-dramatically increase human flourishing, freedom, and prosperity. The project
-aims to achieve this goal by implementing a series of optimizations and
-protocol upgrades that will enable peer-to-peer digital cash to scale many
-orders of magnitude beyond current limits.
+in the world.
 
-What is Hatch Cash?
----------------------
 
-Persona Chain is a digital currency that enables instant payments to anyone,
-anywhere in the world. It uses peer-to-peer technology to operate with no
-central authority: managing transactions and issuing money are carried out
-collectively by the network. Persona Chain is a descendant of Hatch. It became
-a separate currency from the version supported by Hatch Core when the two
-split on August 1, 2017. Persona Chain and the Hatch Core version of Hatch
-share the same transaction history up until the split.
 
-What is Persona Chain?
---------------------------
-
-[Persona Chain](https://www.personachain.org) is the name of open-source
-software which enables the use of Hatch Cash. It is a descendant of the
-[Hatch Core](https://hatchcore.org) and [Hatch ABC](https://www.hatchabc.org)
-software projects.
 
 License
 -------
@@ -39,15 +19,7 @@ This product includes software developed by the OpenSSL Project for use in the
 [Eric Young](mailto:eay@cryptsoft.com), and UPnP software written by Thomas
 Bernard.
 
-Development Process
--------------------
 
-Persona Chain development takes place at [https://gitlab.com/hatch-cash-node/hatch-cash-node](https://gitlab.com/hatch-cash-node/hatch-cash-node)
-
-There is also a source-only mirror of Persona Chain on Github at [https://github.com/hatch-cash-node/hatch-cash-node](https://github.com/hatch-cash-node/hatch-cash-node).
-
-If you would like to contribute, please read our [contribution guide](https://gitlab.com/hatch-cash-node/hatch-cash-node/-/blob/master/CONTRIBUTING.md) and feel
-free to contact us directly at [personachain.slack.com](https://personachain.slack.com) or [t.me/personachain](https://t.me/personachain).
 
 Disclosure Policy
 -----------------
