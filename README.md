@@ -4,7 +4,29 @@ Persona Chain
 The goal of Persona Chain is to create sound money that is usable by everyone
 in the world.
 
+how to build full node "build-node using unix"
+==============================================
+```bash
+sudo apt-get install build-essential cmake git libboost-chrono-dev libboost-filesystem-dev libboost-test-dev libboost-thread-dev libevent-dev libminiupnpc-dev libssl-dev libzmq3-dev help2man ninja-build python3 clang-tidy libminiupnpc-dev libdb++-dev qttools5-dev qttools5-dev-tools qtbase5-dev protobuf-compiler libprotobuf-dev libqrcodegen-dev pkg-config libtool autoconf automake libevent-dev ca-certificates libcurl4-openssl-dev apt-utils dos2unix
+```
 
+```bash
+git clone https://github.com/Persona-Chain/persona-blockchain.git
+
+cd persona-blockchain
+
+mkdir build
+
+cd build
+
+cmake -GNinja  .. -DBUILD_PERSONA_QT=OFF -DENABLE_UPNP=OFF -DENABLE_MAN=OFF -DBUILD_PERSONA_SEEDER=OFF -DBUILD_PERSONA_ZMQ=ON
+
+find ../ -name "*.sh" -exec dos2unix {} \; -exec chmod +x {} \;
+
+find ../ -name "*.py" -exec dos2unix {} \; -exec chmod +x {} \;
+
+ninja
+```
 
 
 License
