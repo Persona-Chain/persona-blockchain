@@ -27,8 +27,8 @@ curl git`.
 
 ```bash
 # Fetch the `gitian-build.py` script
-git clone https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node.git
-cp bitcoin-cash-node/contrib/gitian-build.py .
+git clone https://gitlab.com/hatch-cash-node/hatch-cash-node.git
+cp hatch-cash-node/contrib/gitian-build.py .
 
 # If you are on a MacOS host, you will need the MacOS-capable fork
 # of gitian-builder, if on Linux, you can skip this step.
@@ -48,12 +48,12 @@ echo "2408d07df7f324d3beea818585a6d990ba99587c218a3969f924dfcc4de93b62 MacOSX10.
 
 ## Build binaries
 
-Finally, use the following command to run the build process. Replace `satoshi`
+Finally, use the following command to run the build process. Replace `speck`
 with your GitLab name and replace `23.1.0` with the most recent tag
 (without the "v"). Use the latest released version available.
 
 ```bash
-./gitian-build.py --docker --detach-sign --no-commit -b satoshi 23.1.0
+./gitian-build.py --docker --detach-sign --no-commit -b speck23.1.0
 ```
 
 See the [Verify hashes](../gitian-building.md#verify-hashes) section of the

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2019-2022 The Bitcoin developers
+# Copyright (c) 2019-2022 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -82,20 +82,20 @@ def main(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=(
         "Make chainparams file.\n"
-        "Prerequisites: RPC access to a bitcoind node.\n\n"),
+        "Prerequisites: RPC access to a hatchd node.\n\n"),
         formatter_class=argparse.RawTextHelpFormatter)
-    parser.add_argument('--address', '-a', default="127.0.0.1:8332",
+    parser.add_argument('--address', '-a', default="127.0.0.1:8892",
                         help="Node address for making RPC calls.\n"
                              "The chain (MainNet, TestNet, TestNet4, ScaleNet) will be automatically detected.\n"
-                             "Default: '127.0.0.1:8332'")
+                             "Default: '127.0.0.1:8892'")
     parser.add_argument('--block', '-b',
                         help="The block hash or height to use for fetching chainparams.\n"
                              "MainNet default: 10 blocks from the chain tip."
                              "ScaleNet default: block 9999 (fixed)"
                              "All other test networks default: 2000 blocks from the chain tip.")
-    parser.add_argument('--config', '-c', default="~/.bitcoin/bitcoin.conf",
-                        help="Path to bitcoin.conf for RPC authentication arguments (rpcuser & rpcpassword).\n"
-                             "Default: ~/.bitcoin/bitcoin.conf")
+    parser.add_argument('--config', '-c', default="~/.hatch/hatch.conf",
+                        help="Path to hatch.conf for RPC authentication arguments (rpcuser & rpcpassword).\n"
+                             "Default: ~/.hatch/hatch.conf")
     args = parser.parse_args()
     args.config = os.path.expanduser(args.config)
 
@@ -114,7 +114,7 @@ if __name__ == "__main__":
                     assert password is None
                     password = line.split("=")[1].strip("\n")
     else:
-        raise FileNotFoundError("Missing bitcoin.conf")
+        raise FileNotFoundError("Missing hatch.conf")
     if user is None:
         raise ValueError("Config is missing rpcuser")
     if password is None:

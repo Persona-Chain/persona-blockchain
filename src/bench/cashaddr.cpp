@@ -1,4 +1,4 @@
-// Copyright (c) 2018-2023 The Bitcoin developers
+// Copyright (c) 2018-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -19,18 +19,18 @@ static void CashAddrEncode(benchmark::State &state) {
     const std::vector<uint8_t> buffer = PackCashAddrContent(content);
 
     BENCHMARK_LOOP {
-        cashaddr::Encode("bitcoincash", buffer);
+        cashaddr::Encode("persona", buffer);
     }
 }
 
 static void CashAddrDecode(benchmark::State &state) {
     const char *addrWithPrefix =
-        "bitcoincash:qprnwmr02d7ky9m693qufj5mgkpf4wvssv0w86tkjd";
+        "persona:qprnwmr02d7ky9m693qufj5mgkpf4wvssv0w86tkjd";
     const char *addrNoPrefix = "qprnwmr02d7ky9m693qufj5mgkpf4wvssv0w86tkjd";
 
     BENCHMARK_LOOP {
-        cashaddr::Decode(addrWithPrefix, "bitcoincash");
-        cashaddr::Decode(addrNoPrefix, "bitcoincash");
+        cashaddr::Decode(addrWithPrefix, "persona");
+        cashaddr::Decode(addrNoPrefix, "persona");
     }
 }
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2022-2023 The Bitcoin developers
+# Copyright (c) 2022-2023 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test that ensures Pre-Activation Token Forgery Outputs (PATFOs)
@@ -32,7 +32,7 @@ from test_framework.script import (
     SIGHASH_ALL, SIGHASH_FORKID,
     SignatureHashForkId,
 )
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import (
     assert_equal,
     assert_greater_than,
@@ -61,7 +61,7 @@ def sum_values(utxos: List[UTXO]) -> int:
     return sum(txout.nValue for _, txout in utxos)
 
 
-class TokenPATFOUnspendableTest(BitcoinTestFramework):
+class TokenPATFOUnspendableTest(HatchTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 1

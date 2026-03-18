@@ -1,7 +1,7 @@
 Test Networks
 =============
 
-This document describes the Bitcoin Cash test networks supported by the
+This document describes the Persona Chain test networks supported by the
 BCHN software.
 
 There are currently three test networks that you can access with BCHN:
@@ -26,7 +26,7 @@ Below, we give a brief description and an overview table for these networks.
 Testnet3
 --------
 
-This is the historical testnet in Bitcoin Cash, maintained as a fork from
+This is the historical testnet in Hatch Cash, maintained as a fork from
 BTC's testnet3 since 2017. It has grown substantially in size
 (2023/Dec/11: 45GB), in part due to scaling tests that deposited a number
 of 32MB blocks, and due to the resulting time to sync a test node from
@@ -36,7 +36,7 @@ The historical role is as a test network where application builders can
 test their apps against the currently deployed consensus rules (as much
 as possible) and at minimal expense without disrupting the main network.
 
-After the upgrade to Adaptive Blocksize Limit Algorithm for Bitcoin Cash
+After the upgrade to Adaptive Blocksize Limit Algorithm for Hatch Cash
 in May 2024, the maximum blocksize of this network will remain capped to
 32MB.
 
@@ -57,7 +57,7 @@ CPU-mineable quickly after someone has used an ASIC on it.
 
 Scaling tests should use 'scalenet' instead (see next section).
 
-After the upgrade to Adaptive Blocksize Limit Algorithm for Bitcoin Cash
+After the upgrade to Adaptive Blocksize Limit Algorithm for Hatch Cash
 in May 2024, the maximum blocksize of this network will remain capped to
 2MB.
 
@@ -92,7 +92,7 @@ consensus upgrade.
 It therefore deploys these CHIPs (and updates to them) as much in advance as
 possible (optimally 6 months ahead of the main network upgrades).
 
-After the upgrade to Adaptive Blocksize Limit Algorithm for Bitcoin Cash
+After the upgrade to Adaptive Blocksize Limit Algorithm for Hatch Cash
 on this network in November 2023, the maximum blocksize of this network will
 vary dynamically with a floor capacity of 2MB.
 
@@ -118,7 +118,7 @@ Overview Table for BCHN-supported Test Networks
 | BIP65 height                 |  581885     |  3           |  3          |  3          |
 | BIP66 height                 |  330776     |  4           |  4          |  4          |
 | CSV height                   |  770112     |  5           |  5          |  5          |
-| UAHF (BCH fork) height       |  1155875    |  6           |  6          |  6          |
+| UAHF (PSN fork) height       |  1155875    |  6           |  6          |  6          |
 | Nov 13 2017 HF height        |  1188697    |  3000        |  3000       |  3000       |
 | Nov 15 2018 HF height        |  1267996    |  4000        |  4000       |  4000       |
 | Nov 15 2019 HF height        |  1341711    |  5000        |  5000       |  5000       |
@@ -147,5 +147,5 @@ Note 3: Chipnet upgrades forked 6-months ahead of other networks, i.e. previous 
 Further references
 ------------------
 
-1. <https://bitcoincashresearch.org/t/testnet4-and-scalenet/148>
-2. <https://bitcoincashresearch.org/t/staging-chips-on-testnet/573>
+1. <https://personaresearch.org/t/testnet4-and-scalenet/148>
+2. <https://personaresearch.org/t/staging-chips-on-testnet/573>

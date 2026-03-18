@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2023 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2017-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -16,6 +16,7 @@
 #include <dsproof/dspid.h>
 #include <extversion.h>
 #include <hash.h>
+#include <fs.h>
 #include <net_nodeid.h>
 #include <net_permissions.h>
 #include <netaddress.h>
@@ -657,6 +658,9 @@ class CNetMessage {
 private:
     mutable CHash256 hasher;
     mutable uint256 data_hash;
+    bool m_use_file{false};
+    fs::path m_file_path;
+    FILE *m_file{nullptr};
 
 public:
     // Parsing header (false) or data (true)
@@ -666,11 +670,11 @@ public:
     CDataStream hdrbuf;
     // Complete header.
     CMessageHeader hdr;
-    uint32_t nHdrPos;
+    size_t nHdrPos;
 
     // Received message data.
     CDataStream vRecv;
-    uint32_t nDataPos;
+    uint64_t nDataPos;
 
     // Time (in microseconds) of message receipt.
     int64_t nTime;
@@ -679,12 +683,19 @@ public:
                 int nTypeIn, int nVersionIn)
         : hdrbuf(nTypeIn, nVersionIn), hdr(pchMessageStartIn),
           vRecv(nTypeIn, nVersionIn) {
-        hdrbuf.resize(24);
+        hdrbuf.resize(CMessageHeader::HEADER_SIZE);
         in_data = false;
         nHdrPos = 0;
         nDataPos = 0;
         nTime = 0;
     }
+
+    ~CNetMessage();
+
+    bool UsesFileBuffer() const { return m_use_file; }
+    const fs::path &GetFilePath() const { return m_file_path; }
+    void CloseFile();
+    void ClearFilePath() { m_file_path.clear(); m_use_file = false; }
 
     bool complete() const {
         if (!in_data) {

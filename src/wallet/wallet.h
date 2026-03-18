@@ -1,7 +1,7 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2018-2023 The Bitcoin developers
-// Copyright (c) 2024 The Bitcoin Cash Node developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2018-2023 The Hatch developers
+// Copyright (c) 2024 The Persona Chain developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -80,11 +80,11 @@ static constexpr unsigned int DEFAULT_KEYPOOL_SIZE = 1000;
 //! -paytxfee default
 constexpr Amount DEFAULT_PAY_TX_FEE = Amount::zero();
 //! -fallbackfee default
-static constexpr Amount DEFAULT_FALLBACK_FEE(20000 * SATOSHI);
+static constexpr Amount DEFAULT_FALLBACK_FEE(20000 * SPECK);
 //! -mintxfee default
-static constexpr Amount DEFAULT_TRANSACTION_MINFEE_PER_KB = 1000 * SATOSHI;
+static constexpr Amount DEFAULT_TRANSACTION_MINFEE_PER_KB = 1000 * SPECK;
 //! minimum recommended increment for BIP 125 replacement txs
-static constexpr Amount WALLET_INCREMENTAL_RELAY_FEE(5000 * SATOSHI);
+static constexpr Amount WALLET_INCREMENTAL_RELAY_FEE(5000 * SPECK);
 //! Default for -spendzeroconfchange
 static constexpr bool DEFAULT_SPEND_ZEROCONF_CHANGE = true;
 //! Default for -avoidpartialspends
@@ -157,7 +157,7 @@ enum WalletFlags : uint64_t {
     //! initialization that should only happen on first run.
     //!
     //! This flag is also a mandatory flag to prevent previous versions of
-    //! bitcoin from opening the wallet, thinking it was newly created, and
+    //! hatch from opening the wallet, thinking it was newly created, and
     //! then improperly reinitializing it.
     WALLET_FLAG_BLANK_WALLET = (1ULL << 33),
 };
@@ -400,7 +400,7 @@ public:
     unsigned int nTimeSmart;
     /**
      * From me flag is set to 1 for transactions that were created by the wallet
-     * on this bitcoin node, and set to 0 for transactions that were created
+     * on this hatch node, and set to 0 for transactions that were created
      * externally and came in through the network or sendrawtransaction RPC.
      */
     char fFromMe;
@@ -914,7 +914,7 @@ public:
     void AvailableCoins(interfaces::Chain::Lock &locked_chain,
                         std::vector<COutput> &vCoins, bool fOnlySafe = true,
                         const CCoinControl *coinControl = nullptr,
-                        const Amount nMinimumAmount = SATOSHI,
+                        const Amount nMinimumAmount = SPECK,
                         const Amount nMaximumAmount = MAX_MONEY,
                         const Amount nMinimumSumAmount = MAX_MONEY,
                         const uint64_t nMaximumCount = 0,

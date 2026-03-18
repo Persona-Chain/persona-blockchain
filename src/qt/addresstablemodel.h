@@ -1,5 +1,5 @@
-// Copyright (c) 2011-2015 The Bitcoin Core developers
-// Copyright (c) 2021 The Bitcoin developers
+// Copyright (c) 2011-2015 The Hatch Core developers
+// Copyright (c) 2021 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -31,7 +31,7 @@ public:
     enum ColumnIndex {
         /** User specified label */
         Label = 0,
-        /** Bitcoin Cash address */
+        /** Persona Chain address */
         Address = 1
     };
 

@@ -8,7 +8,7 @@
 final class LocaleDependenceLinter extends ArcanistLinter {
 
   const KNOWN_VIOLATIONS = array(
-    "src/bitcoin-tx.cpp" => [
+    "src/hatch-tx.cpp" => [
       "stoul",
       "trim_right",
     ],

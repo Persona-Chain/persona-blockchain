@@ -1,6 +1,6 @@
-# Copyright (c) 2020 The Bitcoin developers
+# Copyright (c) 2020 The Hatch developers
 
-project(bitcoin-lint)
+project(hatch-lint)
 
 include(TestSuite)
 create_test_suite(lint)

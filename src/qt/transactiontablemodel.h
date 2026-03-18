@@ -1,11 +1,11 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2021 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2017-2021 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #pragma once
 
-#include <qt/bitcoinunits.h>
+#include <qt/hatchunits.h>
 
 #include <QAbstractTableModel>
 #include <QStringList>
@@ -111,8 +111,8 @@ private:
     QString formatTxToAddress(const TransactionRecord *wtx, bool tooltip) const;
     QString formatTxAmount(const TransactionRecord *wtx,
                            bool showUnconfirmed = true,
-                           BitcoinUnits::SeparatorStyle separators =
-                               BitcoinUnits::separatorStandard) const;
+                           HatchUnits::SeparatorStyle separators =
+                               HatchUnits::separatorStandard) const;
     QString formatTooltip(const TransactionRecord *rec) const;
     QVariant txStatusDecoration(const TransactionRecord *wtx) const;
     QVariant txWatchonlyDecoration(const TransactionRecord *wtx) const;

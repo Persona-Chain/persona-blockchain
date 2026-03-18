@@ -1,6 +1,6 @@
-// Copyright (c) 2015-2016 The Bitcoin Core developers
+// Copyright (c) 2015-2016 The Hatch Core developers
 // Copyright (c) 2017 The Zcash developers
-// Copyright (c) 2017-2024 The Bitcoin developers
+// Copyright (c) 2025-2026 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -450,7 +450,7 @@ static bool WriteBinaryFile(const fs::path &filename, const std::string &data) {
     return true;
 }
 
-/****** Bitcoin specific TorController implementation ********/
+/****** Hatch specific TorController implementation ********/
 
 /**
  * Controller that connects to Tor control socket, authenticate, then create

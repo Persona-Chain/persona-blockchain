@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2023-2024 The Bitcoin developers
+# Copyright (c) 2023-2024 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test support for ABLA EBAA which activates with Upgrade10."""
@@ -8,7 +8,7 @@ from test_framework.cdefs import (
     BLOCK_MAXBYTES_MAXSIGCHECKS_RATIO,
     DEFAULT_CONSENSUS_BLOCK_SIZE,
 )
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import (
     assert_equal,
     assert_greater_than,
@@ -19,7 +19,7 @@ from test_framework.util import (
 )
 
 
-class AblaTest(BitcoinTestFramework):
+class AblaTest(HatchTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 2

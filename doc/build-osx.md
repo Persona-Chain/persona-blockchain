@@ -14,7 +14,7 @@ brew install berkeley-db boost cmake libevent librsvg miniupnpc libnatpmp ninja 
 ```
 
 You can do without the `miniupnpc`, `libnatpmp`,  `zeromq`, and `help2man` packages, then you
-just need to respectively pass `-DENABLE_UPNP=OFF`, ``-DENABLE_NATPMP=OFF``, `-DBUILD_BITCOIN_ZMQ=OFF`,
+just need to respectively pass `-DENABLE_UPNP=OFF`, ``-DENABLE_NATPMP=OFF``, `-DBUILD_HATCH_ZMQ=OFF`,
 or `-DENABLE_MAN=OFF` on the `cmake` command line.
 
 You can do without the `librsvg`, `qrencode` and `qt5` packages, if you don't
@@ -41,16 +41,16 @@ If you want to run ZMQ tests with the test framework, you need the zmq python mo
 pip3 install pyzmq
 ```
 
-Build Bitcoin Cash Node
+Build Persona Chain
 ------------------------
 
 Before you start building, please make sure that your compiler supports C++17.
 
-Clone the Bitcoin Cash Node source code and cd into `bitcoin-cash-node`
+Clone the Persona Chain source code and cd into `hatch-cash-node`
 
 ```
-git clone https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node.git
-cd bitcoin-cash-node
+git clone https://gitlab.com/hatch-cash-node/hatch-cash-node.git
+cd hatch-cash-node
 ```
 
 Create a build directory to build out-of-tree.
@@ -60,9 +60,9 @@ mkdir build
 cd build
 ```
 
-Configure and build the headless Bitcoin Cash Node binaries, as well as the GUI.
+Configure and build the headless Persona Chain binaries, as well as the GUI.
 
-You can disable the GUI build by passing `-DBUILD_BITCOIN_QT=OFF` to `cmake`.
+You can disable the GUI build by passing `-DBUILD_HATCH_QT=OFF` to `cmake`.
 
 ```
 cmake -GNinja ..
@@ -81,8 +81,8 @@ You can create a .dmg that contains the .app bundle (optional):
 ninja osx-dmg
 ```
 
-After building the Bitcoin Cash Node binaries are available
-at `./src/bitcoind`. You can install to the system with
+After building the Persona Chain binaries are available
+at `./src/hatchd`. You can install to the system with
 
 ```
 sudo ninja install
@@ -91,11 +91,11 @@ sudo ninja install
 Disable-wallet mode
 --------------------
 
-When the intention is to run only a P2P node without a wallet, Bitcoin Cash Node
+When the intention is to run only a P2P node without a wallet, Persona Chain
 may be compiled in disable-wallet mode with:
 
 ```
-cmake -GNinja .. -DBUILD_BITCOIN_WALLET=OFF -DBUILD_BITCOIN_QT=OFF
+cmake -GNinja .. -DBUILD_HATCH_WALLET=OFF -DBUILD_HATCH_QT=OFF
 ninja
 ninja check
 ```
@@ -108,30 +108,30 @@ Running
 Before running, it's recommended that you create an RPC configuration file:
 
 ```
-echo -e "rpcuser=bitcoinrpc\nrpcpassword=$(xxd -l 16 -p /dev/urandom)" > "/Users/${USER}/Library/Application Support/Bitcoin/bitcoin.conf"
-chmod 600 "/Users/${USER}/Library/Application Support/Bitcoin/bitcoin.conf"
+echo -e "rpcuser=hatchrpc\nrpcpassword=$(xxd -l 16 -p /dev/urandom)" > "/Users/${USER}/Library/Application Support/Hatch/hatch.conf"
+chmod 600 "/Users/${USER}/Library/Application Support/Hatch/hatch.conf"
 ```
 
-The first time you run `bitcoind` or the GUI, it will start downloading the blockchain.
+The first time you run `hatchd` or the GUI, it will start downloading the blockchain.
 This process could take many hours, or even days on slower than average systems.
 
 You can monitor the download process by looking at the debug.log file:
 
 ```
-tail -f $HOME/Library/Application\ Support/Bitcoin/debug.log
+tail -f $HOME/Library/Application\ Support/Hatch/debug.log
 ```
 
 Other commands
 --------------
 
 ```
-bitcoind -daemon # Starts the bitcoin daemon.
-bitcoin-cli --help # Outputs a list of command-line options.
-bitcoin-cli help # Outputs a list of RPC commands when the daemon is running.
+hatchd -daemon # Starts the hatch daemon.
+hatch-cli --help # Outputs a list of command-line options.
+hatch-cli help # Outputs a list of RPC commands when the daemon is running.
 ```
 
 Notes
 -----
 
 * Building with downloaded Qt binaries is not officially supported. See the
-  notes in [#7714](https://github.com/bitcoin/bitcoin/issues/7714)
+  notes in [#7714](https://github.com/hatch/hatch/issues/7714)

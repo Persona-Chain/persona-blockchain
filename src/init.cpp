@@ -1,11 +1,11 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2018 The Bitcoin Core developers
-// Copyright (c) 2020-2024 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2018 The Hatch Core developers
+// Copyright (c) 2020-2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #if defined(HAVE_CONFIG_H)
-#include <config/bitcoin-config.h>
+#include <config/hatch-config.h>
 #endif
 
 #include <init.h>
@@ -113,11 +113,11 @@ static const char *const DEFAULT_ASMAP_FILENAME = "ip_asn.map";
 /**
  * The PID file facilities.
  */
-static const char *BITCOIN_PID_FILENAME = "bitcoind.pid";
+static const char *HATCH_PID_FILENAME = "hatchd.pid";
 
 static fs::path GetPidFile() {
     return AbsPathForConfigVal(
-        fs::path(gArgs.GetArg("-pid", BITCOIN_PID_FILENAME)));
+        fs::path(gArgs.GetArg("-pid", HATCH_PID_FILENAME)));
 }
 
 [[nodiscard]] static bool CreatePidFile() {
@@ -162,7 +162,7 @@ static fs::path GetPidFile() {
 /**
  * This is a minimally invasive approach to shutdown on LevelDB read errors from
  * the chainstate, while keeping user interface out of the common library, which
- * is shared between bitcoind, and bitcoin-qt and non-server tools.
+ * is shared between hatchd, and hatch-qt and non-server tools.
  */
 class CCoinsViewErrorCatcher final : public CCoinsViewBacked {
 public:
@@ -453,7 +453,7 @@ void SetupServerArgs() {
     gArgs.AddArg("-conf=<file>",
                  strprintf("Specify configuration file. Relative paths will be "
                            "prefixed by datadir location. (default: %s)",
-                           BITCOIN_CONF_FILENAME),
+                           HATCH_CONF_FILENAME),
                  ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
     gArgs.AddArg("-datadir=<dir>", "Specify data directory", ArgsManager::ALLOW_ANY,
                  OptionsCategory::OPTIONS);
@@ -582,7 +582,7 @@ void SetupServerArgs() {
     gArgs.AddArg("-pid=<file>",
                  strprintf("Specify pid file. Relative paths will be prefixed "
                            "by a net-specific datadir location. (default: %s)",
-                           BITCOIN_PID_FILENAME),
+                           HATCH_PID_FILENAME),
                  ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
     gArgs.AddArg(
         "-prune=<n>",
@@ -967,13 +967,13 @@ void SetupServerArgs() {
 
     gArgs.AddArg(
         "-axionactivationtime=<n>",
-        strprintf("Activation time of the November 2020 Bitcoin Cash Network Upgrade (<n> seconds since epoch, "
+        strprintf("Activation time of the November 2020 Persona Chain Network Upgrade (<n> seconds since epoch, "
                   "default: %d). This option only has an effect on regtest or scalenet.",
                   defaultChainParams->GetConsensus().axionActivationTime),
         ArgsManager::ALLOW_ANY | ArgsManager::DEBUG_ONLY, OptionsCategory::DEBUG_TEST);
     gArgs.AddArg(
         "-upgrade9activationheight=<n>",
-        strprintf("Activation height of the May 2023 Bitcoin Cash Network Upgrade; first block using new rules will be"
+        strprintf("Activation height of the May 2023 Persona Chain Network Upgrade; first block using new rules will be"
                   " after this height (default: %d, testnet: %d, testnet4: %d, scalenet: %d, chipnet: %d, regtest: %d)",
                   defaultChainParams->GetConsensus().upgrade9Height,
                   testnetChainParams->GetConsensus().upgrade9Height,
@@ -984,7 +984,7 @@ void SetupServerArgs() {
         true, OptionsCategory::DEBUG_TEST);
     gArgs.AddArg(
         "-upgrade10activationheight=<n>",
-        strprintf("Activation height of the May 2024 Bitcoin Cash Network Upgrade; first block using new rules will be"
+        strprintf("Activation height of the May 2024 Persona Chain Network Upgrade; first block using new rules will be"
                   " after this height (default: %d, testnet: %d, testnet4: %d, scalenet: %d, chipnet: %d, regtest: %d)",
                   defaultChainParams->GetConsensus().upgrade10Height,
                   testnetChainParams->GetConsensus().upgrade10Height,
@@ -995,14 +995,14 @@ void SetupServerArgs() {
         true, OptionsCategory::DEBUG_TEST);
     gArgs.AddArg(
         "-upgrade11activationtime=<n>",
-        strprintf("Activation time of the May 2025 Bitcoin Cash Network Upgrade (<n> seconds since epoch, "
+        strprintf("Activation time of the May 2025 Persona Chain Network Upgrade (<n> seconds since epoch, "
                   "default: %d, chipnet: %d)",
                   defaultChainParams->GetConsensus().upgrade11ActivationTime,
                   chipnetChainParams->GetConsensus().upgrade11ActivationTime),
         true, OptionsCategory::DEBUG_TEST);
     gArgs.AddArg(
         "-upgrade12activationtime=<n>",
-        strprintf("Activation time of the tentative May 2026 Bitcoin Cash Network Upgrade (<n> seconds since epoch, "
+        strprintf("Activation time of the tentative May 2026 Persona Chain Network Upgrade (<n> seconds since epoch, "
                   "default: %d, chipnet: %d)",
                   defaultChainParams->GetConsensus().upgrade12ActivationTime,
                   chipnetChainParams->GetConsensus().upgrade12ActivationTime),
@@ -1264,8 +1264,8 @@ void SetupServerArgs() {
 }
 
 std::string LicenseInfo() {
-    constexpr auto URL_SOURCE_CODE = "<https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node>";
-    constexpr auto URL_WEBSITE = "<https://bitcoincashnode.org>";
+    constexpr auto URL_SOURCE_CODE = "<https://gitlab.com/hatch-cash-node/hatch-cash-node>";
+    constexpr auto URL_WEBSITE = "<https://personachain.org>";
 
     return CopyrightHolders(strprintf(_("Copyright (C) %i-%i"), 2009, COPYRIGHT_YEAR) + " ") +
            "\n\n" +
@@ -1318,7 +1318,7 @@ static void BlockNotifyGenesisWait(bool, const CBlockIndex *pBlockIndex) {
 }
 
 /** Sanity checks
- *  Ensure that Bitcoin is running in a usable environment with all
+ *  Ensure that Hatch is running in a usable environment with all
  *  necessary library support.
  */
 static bool InitSanityCheck() {
@@ -1768,7 +1768,7 @@ bool AppInitParameterInteraction(Config &config) {
         gArgs.GetArg("-excessiveblocksize", chainparams.GetConsensus().nDefaultConsensusBlockSize);
     if (!config.SetConfiguredMaxBlockSize(nProposedMaxBlockSize)) {
         return InitError(
-            _("Excessive block size must be > 1,000,000 bytes (1MB) and <= 2,000,000,000 bytes (2GB)."));
+            _("Excessive block size must be > 1,000,000 bytes (1MB) and <= 1,000,000,000,000 bytes (1TB)."));
     }
 
     // Pick one of -blockmaxsize or -percentblockmaxsize, but not both. If neither specified, default to the
@@ -1952,10 +1952,10 @@ bool AppInitParameterInteraction(Config &config) {
         nLocalServices = ServiceFlags(nLocalServices | NODE_BLOOM);
     }
 
-    // Signal Bitcoin Cash support.
+    // Signal Persona Chain support.
     // TODO: remove some time after the hardfork when no longer needed
     // to differentiate the network nodes.
-    nLocalServices = ServiceFlags(nLocalServices | NODE_BITCOIN_CASH);
+    nLocalServices = ServiceFlags(nLocalServices | NODE_HATCH_CASH);
 
     // option to use extversion
     // we do not use extversion by default
@@ -1994,7 +1994,7 @@ bool AppInitParameterInteraction(Config &config) {
 }
 
 static bool LockDataDirectory(bool probeOnly) {
-    // Make sure only a single Bitcoin process is using the data directory.
+    // Make sure only a single Hatch process is using the data directory.
     fs::path datadir = GetDataDir();
     if (!DirIsWritable(datadir)) {
         return InitError(strprintf(
@@ -2079,7 +2079,7 @@ bool AppInitMain(Config &config, RPCServer &rpcServer,
 
     // Only log conf file usage message if conf file actually exists.
     fs::path config_file_path =
-        GetConfigFile(gArgs.GetArg("-conf", BITCOIN_CONF_FILENAME));
+        GetConfigFile(gArgs.GetArg("-conf", HATCH_CONF_FILENAME));
     if (fs::exists(config_file_path)) {
         LogPrintf("Config file: %s\n", config_file_path.string());
     } else if (gArgs.IsArgSet("-conf")) {
@@ -2105,10 +2105,10 @@ bool AppInitMain(Config &config, RPCServer &rpcServer,
         !fs::path(gArgs.GetArg("-datadir", "")).is_absolute()) {
         LogPrintf("Warning: relative datadir option '%s' specified, which will "
                   "be interpreted relative to the current working directory "
-                  "'%s'. This is fragile, because if bitcoin is started in the "
+                  "'%s'. This is fragile, because if hatch is started in the "
                   "future from a different location, it will be unable to "
                   "locate the current data files. There could also be data "
-                  "loss if bitcoin is started while in a temporary "
+                  "loss if hatch is started while in a temporary "
                   "directory.\n",
                   gArgs.GetArg("-datadir", ""), fs::current_path().string());
     }

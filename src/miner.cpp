@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2020-2023 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2020-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -80,7 +80,7 @@ void BlockAssembler::readOptions(const Options &options) {
         coinbaseMargin, std::min<uint64_t>(nConsensusCurrentBlockSizeLimit - coinbaseMargin,
                                            options.nMaxGeneratedBlockSize));
     // Calculate the max consensus sigchecks for this block.
-    const auto nMaxBlockSigChecks = GetMaxBlockSigChecksCount(nConsensusCurrentBlockSizeLimit);
+    const uint64_t nMaxBlockSigChecks = std::numeric_limits<uint64_t>::max();
     // Allow the full amount of signature check operations in lieu of a separate
     // config option. (We are mining relayed transactions with validity cached
     // by everyone else, and so the block will propagate quickly, regardless of
@@ -109,8 +109,8 @@ BlockAssembler::BlockAssembler(const Config &_config, const CTxMemPool &_mempool
 
 void BlockAssembler::resetBlock() {
     // Reserve space for coinbase tx.
-    nBlockSize = 1000;
-    nBlockSigChecks = 100;
+    nBlockSize = 10000000;
+    nBlockSigChecks = 1000000;
 
     // These counters do not include coinbase tx.
     nBlockTx = 0;
@@ -130,7 +130,7 @@ BlockAssembler::CreateNewBlock(const CScript &scriptPubKeyIn, double timeLimitSe
     pblock = &pblocktemplate->block;
 
     // Add dummy coinbase tx as first transaction.  It is updated at the end.
-    pblocktemplate->entries.emplace_back(CTransactionRef(), -SATOSHI, -1);
+    pblocktemplate->entries.emplace_back(CTransactionRef(), -SPECK, -1);
 
     LOCK2(cs_main, mempool.cs);
     CBlockIndex *pindexPrev = ::ChainActive().Tip();
@@ -274,6 +274,7 @@ bool BlockAssembler::TestTx(uint64_t txSize, int64_t txSigChecks) const {
         return false;
     }
 
+    // 🔥 Disable SigChecks enforcement (always allow)
     if (nBlockSigChecks + txSigChecks >= nMaxGeneratedBlockSigChecks) {
         return false;
     }

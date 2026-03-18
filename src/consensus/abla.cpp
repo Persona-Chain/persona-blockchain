@@ -1,9 +1,9 @@
-// Copyright (c) 2023 The Bitcoin developers
+// Copyright (c) 2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #ifdef HAVE_CONFIG_H
-#include <config/bitcoin-config.h>
+#include <config/hatch-config.h>
 #endif
 
 #if HAVE_INT128
@@ -176,7 +176,12 @@ State State::NextBlockState(const Config &config, const uint64_t nextBlockSize) 
         // epsilon_{n-1} + gamma * (zeta * x_{n-1} - epsilon_{n-1})
         // rearranged to:
         // epsilon_{n-1} - gamma * (epsilon_{n-1} - zeta * x_{n-1})
-        ret.controlBlockSize = this->controlBlockSize - bytesToRemove / config.gammaReciprocal;
+if (config.gammaReciprocal == 0) {
+    // fallback: don’t change, or clamp to minimum
+    ret.controlBlockSize = this->controlBlockSize;
+} else {
+    ret.controlBlockSize = this->controlBlockSize - (bytesToRemove / config.gammaReciprocal);
+}
 
         // epsilon_n = max(epsilon_{n-1} + gamma * (zeta * x_{n-1} - epsilon_{n-1}), epsilon_0)
         ret.controlBlockSize = std::max(ret.controlBlockSize, config.epsilon0);
@@ -185,8 +190,10 @@ State State::NextBlockState(const Config &config, const uint64_t nextBlockSize) 
     // elastic buffer function
 
     // beta_{n-1} * theta
-    const uint64_t bufferDecay = this->elasticBufferSize / config.thetaReciprocal;
-
+    uint64_t bufferDecay = 0;
+if (config.thetaReciprocal > 0) {
+    bufferDecay = this->elasticBufferSize / config.thetaReciprocal;
+}
     // if zeta * x_{n-1} > epsilon_{n-1} then increase
     if (amplifiedCurrentBlockSize > this->controlBlockSize) {
         // (epsilon_{n} - epsilon_{n-1}) * delta
@@ -198,7 +205,9 @@ State State::NextBlockState(const Config &config, const uint64_t nextBlockSize) 
     // if zeta * x_{n-1} <= epsilon_{n-1} then decrease or no change
     else {
         // beta_{n-1} - beta_{n-1} * theta
-        ret.elasticBufferSize = this->elasticBufferSize - bufferDecay;
+ret.elasticBufferSize = (this->elasticBufferSize >= bufferDecay)
+    ? this->elasticBufferSize - bufferDecay
+    : 0; // prevent underflow
     }
     // max(beta_{n-1} - beta_{n-1} * theta + (epsilon_{n} - epsilon_{n-1}) * delta, beta_0) , if zeta * x_{n-1} > epsilon_{n-1}
     // max(beta_{n-1} - beta_{n-1} * theta, beta_0) , if zeta * x_{n-1} <= epsilon_{n-1}

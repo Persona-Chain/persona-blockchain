@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2017-2023 The Bitcoin developers
+# Copyright (c) 2017-2023 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """
@@ -57,6 +57,8 @@ _policy_h_fh.close()
 
 # This constant is currently needed to evaluate some that are formulas
 ONE_MEGABYTE = 1000000
+ONE_GIGABYTE = 1000 * ONE_MEGABYTE
+ONE_TERABYTE = 1000 * ONE_GIGABYTE
 
 # Extract relevant default values parameters
 
@@ -110,14 +112,14 @@ MIN_TX_SIZE_UPGRADE9 = 65
 MAX_TXOUT_PUBKEY_SCRIPT = 10000
 
 # From consensus/consensus.h
-MAX_CONSENSUS_BLOCK_SIZE = 2000 * ONE_MEGABYTE
+MAX_CONSENSUS_BLOCK_SIZE = ONE_TERABYTE
 
 # The following are some node policy values, but also useful in tests.
 
 # Default setting for maximum generated size of block (soft limit)
 # This is a per-chain limit and is specified in src/chainparams.cpp
 # Please ensure this value matches the setting for CRegTestParams.
-DEFAULT_MAX_GENERATED_BLOCK_SIZE = 8 * ONE_MEGABYTE
+DEFAULT_MAX_GENERATED_BLOCK_SIZE = DEFAULT_CONSENSUS_BLOCK_SIZE
 
 # Limit for -txbroadcastrate
 MAX_INV_BROADCAST_RATE = 1_000_000

@@ -43,7 +43,7 @@ for file in "${files[@]}"; do
   fi
 
   /usr/bin/env python3 contrib/devtools/copyright_header.py insert "$file"
-  inserted_year=$(grep -F 'The Bitcoin developers' "$file" | head -1 | cut -d ' ' -f 4)
+  inserted_year=$(grep -F 'The Hatch developers' "$file" | head -1 | cut -d ' ' -f 4)
   printf '%-53s' "$file" >&2
   if [ -z "$inserted_year" ]; then
     echo "Not updated." >&2

@@ -1,6 +1,6 @@
 // Copyright (C) 2019-2020 Tom Zander <tomz@freedommail.ch>
 // Copyright (C) 2020 Calin Culianu <calin.culianu@gmail.com>
-// Copyright (c) 2021-2024 The Bitcoin developers
+// Copyright (c) 2021-2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -27,7 +27,7 @@ std::vector<uint8_t> getP2PKHSignature(const CScript &script)
         throw std::runtime_error("scriptSig has no signature");
     const auto hashType = vchRet.back();
     if (!(hashType & SIGHASH_FORKID))
-        throw std::runtime_error("Tx is not a Bitcoin Cash P2PKH transaction");
+        throw std::runtime_error("Tx is not a Persona Chain P2PKH transaction");
     if (hashType & SIGHASH_UTXOS)
         throw std::runtime_error("SIGHASH_UTXOS is not currently supported by dsproof");
     return vchRet;
@@ -94,7 +94,7 @@ std::vector<uint8_t> DoubleSpendProof::getP2PKHSignature(const CTransaction &tx,
         throw std::runtime_error("scriptSig has no signature");
     const auto hashType = vchRet.back();
     if (!(hashType & SIGHASH_FORKID))
-        throw std::runtime_error("Tx is not a Bitcoin Cash P2PKH transaction");
+        throw std::runtime_error("Tx is not a Persona Chain P2PKH transaction");
     if (hashType & SIGHASH_UTXOS)
         throw std::runtime_error("SIGHASH_UTXOS is not currently supported by dsproof");
 

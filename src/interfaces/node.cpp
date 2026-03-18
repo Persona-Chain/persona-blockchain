@@ -1,6 +1,6 @@
-// Copyright (c) 2018 The Bitcoin Core developers
-// Copyright (c) 2021-2023 The Bitcoin developers
-// Copyright (c) 2024 The Bitcoin Cash Node developers
+// Copyright (c) 2018 The Hatch Core developers
+// Copyright (c) 2021-2023 The Hatch developers
+// Copyright (c) 2024 The Persona Chain developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -36,7 +36,7 @@
 #include <warnings.h>
 
 #if defined(HAVE_CONFIG_H)
-#include <config/bitcoin-config.h>
+#include <config/hatch-config.h>
 #endif
 
 #include <univalue.h>

@@ -1,5 +1,5 @@
-// Copyright (c) 2012-2015 The Bitcoin Core developers
-// Copyright (c) 2017-2020 The Bitcoin developers
+// Copyright (c) 2012-2015 The Hatch Core developers
+// Copyright (c) 2017-2020 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -41,14 +41,14 @@ static bool TestPair(Amount dec, uint64_t enc) {
 
 BOOST_AUTO_TEST_CASE(compress_amounts) {
     BOOST_CHECK(TestPair(Amount::zero(), 0x0));
-    BOOST_CHECK(TestPair(SATOSHI, 0x1));
+    BOOST_CHECK(TestPair(SPECK, 0x1));
     BOOST_CHECK(TestPair(CENT, 0x7));
     BOOST_CHECK(TestPair(COIN, 0x9));
     BOOST_CHECK(TestPair(50 * COIN, 0x32));
     BOOST_CHECK(TestPair(21000000 * COIN, 0x1406f40));
 
     for (int64_t i = 1; i <= NUM_MULTIPLES_UNIT; i++) {
-        BOOST_CHECK(TestEncode(i * SATOSHI));
+        BOOST_CHECK(TestEncode(i * SPECK));
     }
 
     for (int64_t i = 1; i <= NUM_MULTIPLES_CENT; i++) {

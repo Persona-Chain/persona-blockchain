@@ -1,10 +1,10 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2020 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2017-2020 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #if defined(HAVE_CONFIG_H)
-#include <config/bitcoin-config.h>
+#include <config/hatch-config.h>
 #endif
 
 #include <qt/askpassphrasedialog.h>
@@ -116,7 +116,7 @@ void AskPassphraseDialog::accept() {
             QMessageBox::StandardButton retval = QMessageBox::question(
                 this, tr("Confirm wallet encryption"),
                 tr("Warning: If you encrypt your wallet and lose your "
-                   "passphrase, you will <b>LOSE ALL OF YOUR BITCOINS</b>!") +
+                   "passphrase, you will <b>LOSE ALL OF YOUR HATCHS</b>!") +
                     "<br><br>" +
                     tr("Are you sure you wish to encrypt your wallet?"),
                 QMessageBox::Yes | QMessageBox::Cancel, QMessageBox::Cancel);
@@ -128,7 +128,7 @@ void AskPassphraseDialog::accept() {
                             "<qt>" +
                                 tr("Your wallet is now encrypted. "
                                    "Remember that encrypting your wallet "
-                                   "cannot fully protect your bitcoins from "
+                                   "cannot fully protect your hatchs from "
                                    "being stolen by malware infecting your "
                                    "computer.") +
                                 "<br><br><b>" +

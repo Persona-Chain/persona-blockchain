@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Copyright (c) 2014-2019 The Bitcoin Core developers
-# Copyright (c) 2021-2023 The Bitcoin developers
+# Copyright (c) 2014-2019 The Hatch Core developers
+# Copyright (c) 2021-2023 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -27,7 +27,7 @@ import subprocess
 import string
 from io import BytesIO
 
-from test_framework.test_framework import BitcoinTestFramework, get_datadir_path
+from test_framework.test_framework import HatchTestFramework, get_datadir_path
 from test_framework.util import (
     assert_equal,
     assert_fee_amount,
@@ -53,7 +53,7 @@ from test_framework.p2p import (
 )
 
 
-class BlockchainTest(BitcoinTestFramework):
+class BlockchainTest(HatchTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 1

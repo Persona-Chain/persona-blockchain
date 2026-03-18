@@ -1,6 +1,6 @@
-# Copyright (c) 2018-2024 The Bitcoin developers
+# Copyright (c) 2018-2024 The Hatch developers
 
-project(bitcoin-qt)
+project(hatch-qt)
 
 include(BrewHelper)
 find_brew_prefix(QT5_PREFIX qt5)
@@ -15,23 +15,23 @@ find_package(Qt5 5.5.1 COMPONENTS ${QT_REQUIRED_COMPONENTS} REQUIRED HINTS "${QT
 # Localisation
 add_subdirectory(locale)
 
-add_custom_command(OUTPUT temp_bitcoin_locale.qrc
+add_custom_command(OUTPUT temp_hatch_locale.qrc
 	COMMAND cmake
 	ARGS
 		-E copy
-		"${CMAKE_CURRENT_SOURCE_DIR}/bitcoin_locale.qrc"
-		temp_bitcoin_locale.qrc
-	MAIN_DEPENDENCY bitcoin_locale.qrc
+		"${CMAKE_CURRENT_SOURCE_DIR}/hatch_locale.qrc"
+		temp_hatch_locale.qrc
+	MAIN_DEPENDENCY hatch_locale.qrc
 	VERBATIM
 )
 
-add_custom_command(OUTPUT qrc_bitcoin_locale.cpp
+add_custom_command(OUTPUT qrc_hatch_locale.cpp
 	COMMAND Qt5::rcc
 	ARGS
-		temp_bitcoin_locale.qrc
-		-name bitcoin_locale
-		-o qrc_bitcoin_locale.cpp
-	MAIN_DEPENDENCY temp_bitcoin_locale.qrc
+		temp_hatch_locale.qrc
+		-name hatch_locale
+		-o qrc_hatch_locale.cpp
+	MAIN_DEPENDENCY temp_hatch_locale.qrc
 	DEPENDS locales
 	VERBATIM
 )
@@ -77,15 +77,15 @@ set(CMAKE_CURRENT_BINARY_DIR ${SAVE_CMAKE_CURRENT_BINARY_DIR})
 set(CMAKE_AUTOMOC ON)
 
 # Handle qrc resources
-qt5_add_resources(QRC_BITCOIN_CPP bitcoin.qrc)
+qt5_add_resources(QRC_HATCH_CPP hatch.qrc)
 
-add_library(bitcoin-qt-base
+add_library(hatch-qt-base
 	bantablemodel.cpp
-	bitcoin.cpp
-	bitcoinaddressvalidator.cpp
-	bitcoinamountfield.cpp
-	bitcoingui.cpp
-	bitcoinunits.cpp
+	hatch.cpp
+	hatchaddressvalidator.cpp
+	hatchamountfield.cpp
+	hatchgui.cpp
+	hatchunits.cpp
 	clientmodel.cpp
 	csvmodelwriter.cpp
 	guiutil.cpp
@@ -108,11 +108,11 @@ add_library(bitcoin-qt-base
 	${UI_GENERATED_HEADERS}
 
 	# Translations
-	${BITCOIN_QM_FILES}
+	${HATCH_QM_FILES}
 
 	# Handle qrc files
-	${QRC_BITCOIN_CPP}
-	qrc_bitcoin_locale.cpp
+	${QRC_HATCH_CPP}
+	qrc_hatch_locale.cpp
 )
 
 # Add the minimal integration plugin, and other plugins according to the target
@@ -131,7 +131,7 @@ if(${CMAKE_SYSTEM_NAME} MATCHES "Windows")
 	list(APPEND QT_PLUGIN_COMPONENTS QWindowsIntegrationPlugin)
 	list(APPEND QT_PLUGIN_PLATFORM_DEFINITIONS -DQT_QPA_PLATFORM_WINDOWS=1)
 
-	target_sources(bitcoin-qt-base PRIVATE winshutdownmonitor.cpp)
+	target_sources(hatch-qt-base PRIVATE winshutdownmonitor.cpp)
 endif()
 
 # OSX support
@@ -139,14 +139,14 @@ if(${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
 	list(APPEND QT_PLUGIN_COMPONENTS QCocoaIntegrationPlugin)
 	list(APPEND QT_PLUGIN_PLATFORM_DEFINITIONS -DQT_QPA_PLATFORM_COCOA=1)
 
-	target_sources(bitcoin-qt-base PRIVATE
+	target_sources(hatch-qt-base PRIVATE
 		macdockiconhandler.mm
 		macnotificationhandler.mm
 	)
 
-	set_property(TARGET bitcoin-qt-base PROPERTY AUTOMOC_MOC_OPTIONS "-DQ_OS_MAC")
+	set_property(TARGET hatch-qt-base PROPERTY AUTOMOC_MOC_OPTIONS "-DQ_OS_MAC")
 
-	target_link_libraries(bitcoin-qt-base
+	target_link_libraries(hatch-qt-base
 		"-framework Foundation"
 		"-framework ApplicationServices"
 		"-framework AppKit"
@@ -208,37 +208,37 @@ if(QT_STATIC_BUILD)
 	# including Qt's predefined plugins."
 	# So if the Qt build is static, the plugins should also be static and we
 	# need to define QT_STATICPLUGIN to tell the code to import <QTPlugin>.
-	target_compile_definitions(bitcoin-qt-base PUBLIC -DQT_STATICPLUGIN=1)
+	target_compile_definitions(hatch-qt-base PUBLIC -DQT_STATICPLUGIN=1)
 
 	# Add the platform plugin definition if required
 	# Setting this definition tells the code what is the target for Q_IMPORT_PLUGIN().
 	foreach(qt_platform_definition ${QT_PLUGIN_PLATFORM_DEFINITIONS})
-		target_compile_definitions(bitcoin-qt-base PUBLIC "${qt_platform_definition}")
+		target_compile_definitions(hatch-qt-base PUBLIC "${qt_platform_definition}")
 	endforeach()
 
 	# Link the required plugins
 	foreach(qt_plugin ${QT_PLUGIN_COMPONENTS})
-		target_link_libraries(bitcoin-qt-base Qt5::${qt_plugin})
+		target_link_libraries(hatch-qt-base Qt5::${qt_plugin})
 	endforeach()
 endif()
 
-target_link_libraries(bitcoin-qt-base
+target_link_libraries(hatch-qt-base
 	server
 	rpcclient
 	Qt5::Widgets
 	Qt5::Network
 )
 if(ENABLE_DBUS_NOTIFICATIONS)
-	target_link_libraries(bitcoin-qt-base Qt5::DBus)
+	target_link_libraries(hatch-qt-base Qt5::DBus)
 endif()
 
 # Wallet
-if(BUILD_BITCOIN_WALLET)
+if(BUILD_HATCH_WALLET)
 	# Automoc option.
 	set(AUTOMOC_MOC_OPTIONS -DENABLE_WALLET=1)
 
-	# Add wallet functionality to bitcoin-qt
-	target_sources(bitcoin-qt-base
+	# Add wallet functionality to hatch-qt
+	target_sources(hatch-qt-base
 		PRIVATE
 			addressbookpage.cpp
 			addresstablemodel.cpp
@@ -270,32 +270,32 @@ if(BUILD_BITCOIN_WALLET)
 			walletview.cpp
 	)
 
-	target_link_libraries(bitcoin-qt-base wallet)
+	target_link_libraries(hatch-qt-base wallet)
 
 	if(ENABLE_QRCODE)
 		find_package(QREncode REQUIRED)
-		target_link_libraries(bitcoin-qt-base QREncode::qrencode)
+		target_link_libraries(hatch-qt-base QREncode::qrencode)
 	endif()
 endif()
 
 # The executable
-add_executable(bitcoin-qt WIN32 main.cpp)
+add_executable(hatch-qt WIN32 main.cpp)
 if(${CMAKE_SYSTEM_NAME} MATCHES "Windows")
-	target_sources(bitcoin-qt PRIVATE res/bitcoin-qt-res.rc)
+	target_sources(hatch-qt PRIVATE res/hatch-qt-res.rc)
 endif()
-target_link_libraries(bitcoin-qt bitcoin-qt-base)
+target_link_libraries(hatch-qt hatch-qt-base)
 
 include(BinaryTest)
-add_to_symbols_check(bitcoin-qt)
-add_to_security_check(bitcoin-qt)
+add_to_symbols_check(hatch-qt)
+add_to_security_check(hatch-qt)
 
 include(InstallationHelper)
-install_target(bitcoin-qt)
+install_target(hatch-qt)
 
 if(${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
-	set(BITCOINQT_BUNDLE_ICON "res/icons/bitcoin.icns")
-	get_filename_component(BITCOINQT_BUNDLE_ICON_NAME
-		"${BITCOINQT_BUNDLE_ICON}"
+	set(HATCHQT_BUNDLE_ICON "res/icons/hatch.icns")
+	get_filename_component(HATCHQT_BUNDLE_ICON_NAME
+		"${HATCHQT_BUNDLE_ICON}"
 		NAME
 	)
 
@@ -309,29 +309,29 @@ if(${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
 	set(EMPTY_LPROJ_FILE "${CMAKE_CURRENT_BINARY_DIR}/empty.lproj")
 	file(TOUCH "${EMPTY_LPROJ_FILE}")
 
-	target_sources(bitcoin-qt PRIVATE
-		"${BITCOINQT_BUNDLE_ICON}"
+	target_sources(hatch-qt PRIVATE
+		"${HATCHQT_BUNDLE_ICON}"
 		"${INFO_PLIST_STRINGS_PATH}"
 		"${EMPTY_LPROJ_FILE}"
 	)
 
-	string(JOIN ";" BITCOINQT_BUNDLE_RESOURCES
-		"${BITCOINQT_BUNDLE_ICON}"
+	string(JOIN ";" HATCHQT_BUNDLE_RESOURCES
+		"${HATCHQT_BUNDLE_ICON}"
 		"${EMPTY_LPROJ_FILE}"
 	)
 
-	set_target_properties(bitcoin-qt PROPERTIES
+	set_target_properties(hatch-qt PROPERTIES
 		MACOSX_BUNDLE ON
-		OUTPUT_NAME "${BITCOIN_QT_OSX_BUNDLE_NAME}"
+		OUTPUT_NAME "${HATCH_QT_OSX_BUNDLE_NAME}"
 		MACOSX_BUNDLE_INFO_PLIST "${CMAKE_SOURCE_DIR}/share/qt/Info.plist.cmake.in"
-		MACOSX_BUNDLE_BUNDLE_NAME "${BITCOIN_QT_OSX_BUNDLE_NAME}"
-		MACOSX_BUNDLE_BUNDLE_VERSION "${bitcoin-cash-node_VERSION}"
-		MACOSX_BUNDLE_GUI_IDENTIFIER "org.bitcoincashnode.${BITCOIN_QT_OSX_BUNDLE_NAME}"
-		MACOSX_BUNDLE_ICON_FILE "${BITCOINQT_BUNDLE_ICON_NAME}"
-		MACOSX_BUNDLE_INFO_STRING "${bitcoin-cash-node_VERSION}, Copyright © 2009-${COPYRIGHT_YEAR} ${COPYRIGHT_HOLDERS_FINAL}"
-		MACOSX_BUNDLE_LONG_VERSION_STRING "${bitcoin-cash-node_VERSION}"
-		MACOSX_BUNDLE_SHORT_VERSION_STRING "${bitcoin-cash-node_VERSION}"
-		RESOURCE "${BITCOINQT_BUNDLE_RESOURCES}"
+		MACOSX_BUNDLE_BUNDLE_NAME "${HATCH_QT_OSX_BUNDLE_NAME}"
+		MACOSX_BUNDLE_BUNDLE_VERSION "${hatch-cash-node_VERSION}"
+		MACOSX_BUNDLE_GUI_IDENTIFIER "org.personachain.${HATCH_QT_OSX_BUNDLE_NAME}"
+		MACOSX_BUNDLE_ICON_FILE "${HATCHQT_BUNDLE_ICON_NAME}"
+		MACOSX_BUNDLE_INFO_STRING "${hatch-cash-node_VERSION}, Copyright © 2009-${COPYRIGHT_YEAR} ${COPYRIGHT_HOLDERS_FINAL}"
+		MACOSX_BUNDLE_LONG_VERSION_STRING "${hatch-cash-node_VERSION}"
+		MACOSX_BUNDLE_SHORT_VERSION_STRING "${hatch-cash-node_VERSION}"
+		RESOURCE "${HATCHQT_BUNDLE_RESOURCES}"
 	)
 	# The InfoPlist.strings files should be located in a resource subdirectory.
 	# This is not supported by the RESOURCE property and require the use of the
@@ -354,16 +354,16 @@ if(${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
 	# an application bundle is well-known and specified by Apple. Note that this
 	# will only work for building MacOS application bundle as the IOS structure
 	# is slightly different.
-	set(STRIPPED_BUNDLE "${CMAKE_CURRENT_BINARY_DIR}/stripped/${BITCOIN_QT_OSX_BUNDLE_NAME}.app")
+	set(STRIPPED_BUNDLE "${CMAKE_CURRENT_BINARY_DIR}/stripped/${HATCH_QT_OSX_BUNDLE_NAME}.app")
 	add_custom_command(
 		OUTPUT
 			"${STRIPPED_BUNDLE}"
 		COMMAND
-			${CMAKE_COMMAND} -E copy_directory "$<TARGET_BUNDLE_DIR:bitcoin-qt>" "${STRIPPED_BUNDLE}"
+			${CMAKE_COMMAND} -E copy_directory "$<TARGET_BUNDLE_DIR:hatch-qt>" "${STRIPPED_BUNDLE}"
 		COMMAND
-			${CMAKE_STRIP} -u -r "${STRIPPED_BUNDLE}/Contents/MacOS/${BITCOIN_QT_OSX_BUNDLE_NAME}"
+			${CMAKE_STRIP} -u -r "${STRIPPED_BUNDLE}/Contents/MacOS/${HATCH_QT_OSX_BUNDLE_NAME}"
 		DEPENDS
-			bitcoin-qt
+			hatch-qt
 	)
 
 	include(DoOrFail)

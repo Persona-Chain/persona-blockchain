@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2023 The Bitcoin Cash Node developers
+# Copyright (c) 2023 The Persona Chain developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """ Test for the ImportWallet RPC progress bar display when run from GUI """
@@ -13,7 +13,7 @@ from test_framework.script import (
     hash160,
     OP_CHECKSIG, OP_DUP, OP_EQUALVERIFY, OP_HASH160,
 )
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.ui import RunTestPlan
 
 
@@ -30,7 +30,7 @@ def privkey_to_wif(private_key):
     return byte_to_base58(private_key, version)
 
 
-class UIImportWalletTestFramework(BitcoinTestFramework):
+class UIImportWalletTestFramework(HatchTestFramework):
     def set_test_params(self):
         self.num_nodes = 1
         self.extra_args = [["-splash=0", "-ui"]]

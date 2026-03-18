@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # Copyright (c) 2010 ArtForz -- public domain half-a-node
 # Copyright (c) 2012 Jeff Garzik
-# Copyright (c) 2010-2019 The Bitcoin Core developers
-# Copyright (c) 2024 The Bitcoin developers
+# Copyright (c) 2010-2019 The Hatch Core developers
+# Copyright (c) 2024 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
-"""Test objects for interacting with a bitcoind node over the p2p protocol.
+"""Test objects for interacting with a hatchd node over the p2p protocol.
 
-The P2PInterface objects interact with the bitcoind nodes under test using the
+The P2PInterface objects interact with the hatchd nodes under test using the
 node's p2p interface. They can be used to send messages to the node, and
 callbacks can be registered that execute when messages are received from the
 node. Messages are sent to/received from the node on an asyncio event loop.
@@ -153,7 +153,7 @@ class P2PConnection(asyncio.Protocol):
         self.peer_connect_helper(dstaddr, dstport, net=net)
 
         loop = NetworkThread.network_event_loop
-        logger.debug('Connecting to Bitcoin Node: {}:{}'.format(self.dstaddr, self.dstport))
+        logger.debug('Connecting to Hatch Node: {}:{}'.format(self.dstaddr, self.dstport))
         coroutine = loop.create_connection(lambda: self, host=self.dstaddr, port=self.dstport)
         def conn_gen(): return loop.call_soon_threadsafe(loop.create_task, coroutine)
         return conn_gen
@@ -161,7 +161,7 @@ class P2PConnection(asyncio.Protocol):
     def peer_accept_connection(self, connect_id, connect_cb=lambda: None, *, net):
         self.peer_connect_helper('0', 0, net=net)
 
-        logger.debug('Listening for Bitcoin Node with id: {}'.format(connect_id))
+        logger.debug('Listening for Hatch Node with id: {}'.format(connect_id))
         def listener(): return NetworkThread.listen(self, connect_cb, idx=connect_id)
         return listener
 
@@ -316,7 +316,7 @@ class P2PConnection(asyncio.Protocol):
 
 
 class P2PInterface(P2PConnection):
-    """A high-level P2P interface class for communicating with a Bitcoin Cash node.
+    """A high-level P2P interface class for communicating with a Persona Chain.
 
     This class provides high-level callbacks for processing P2P message
     payloads, as well as convenience methods for interacting with the

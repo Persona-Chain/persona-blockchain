@@ -1,7 +1,7 @@
-// Copyright (c) 2017-2022 The Bitcoin developers
+// Copyright (c) 2017-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
-// Copyright (c) 2015 The Bitcoin Core developers
+// Copyright (c) 2015 The Hatch Core developers
 // Distributed under the MIT/X11 software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -787,7 +787,7 @@ BOOST_AUTO_TEST_CASE(asert_activation_anchor_test) {
         gArgs.GetArg("-axionactivationtime", params.axionActivationTime);
     CBlockHeader blkHeaderDummy;
 
-    // an arbitrary compact target for our chain (based on BCH chain ~ Aug 10 2020).
+    // an arbitrary compact target for our chain (based on PSN chain ~ Aug 10 2020).
     uint32_t initialBits = 0x1802a842;
 
     // Block store for anonymous blocks; needs to be big enough to fit all generated

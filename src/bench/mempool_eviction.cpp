@@ -1,5 +1,5 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2021-2022 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2021-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -106,13 +106,13 @@ static void MempoolEviction(benchmark::State &state) {
     const CTransactionRef tx7_r{MakeTransactionRef(tx7)};
 
     BENCHMARK_LOOP {
-        AddTx(tx1_r, 10000 * SATOSHI, pool);
-        AddTx(tx2_r,  5000 * SATOSHI, pool);
-        AddTx(tx3_r, 20000 * SATOSHI, pool);
-        AddTx(tx4_r,  7000 * SATOSHI, pool);
-        AddTx(tx5_r,  1000 * SATOSHI, pool);
-        AddTx(tx6_r,  1100 * SATOSHI, pool);
-        AddTx(tx7_r,  9000 * SATOSHI, pool);
+        AddTx(tx1_r, 10000 * SPECK, pool);
+        AddTx(tx2_r,  5000 * SPECK, pool);
+        AddTx(tx3_r, 20000 * SPECK, pool);
+        AddTx(tx4_r,  7000 * SPECK, pool);
+        AddTx(tx5_r,  1000 * SPECK, pool);
+        AddTx(tx6_r,  1100 * SPECK, pool);
+        AddTx(tx7_r,  9000 * SPECK, pool);
         pool.TrimToSize(pool.DynamicMemoryUsage() * 3 / 4);
         pool.TrimToSize(GetSerializeSize(*tx1_r, PROTOCOL_VERSION));
     }

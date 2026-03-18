@@ -1,4 +1,4 @@
-// Copyright (c) 2022-2024 The Bitcoin developers
+// Copyright (c) 2022-2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -594,7 +594,7 @@ void LibauthTestingSetup::ProcessExpectedReasonsTable() {
     const std::string jsonOut = StringifyArrayCompact(outputJson);
     const auto msg = "Some unexpected test failure reasons occurred; saving an updated BCHN error message lookup table"
                      " to: \"" + path + "\". You may inspect this file and if it seems ok, copy it to src/test/data/"
-                     " and rebuild test_bitcoin to fix this warning.";
+                     " and rebuild test_hatch to fix this warning.";
     // output to both stdout and boost logs, to ensure user sees this.
     std::cerr << msg << "\n";
     BOOST_TEST_WARN(false, msg);
@@ -637,7 +637,7 @@ void LibauthTestingSetup::ProcessExpectedMetricsTable() {
     const std::string jsonOut = StringifyArrayCompact(outputJson);
     const auto msg = "Some unexpected test metrics occurred; saving an updated BCHN test metrics table to: \""
                      + path + "\". You may inspect this file and if it seems ok, copy it to src/test/data/ and"
-                     " rebuild test_bitcoin to fix this warning.";
+                     " rebuild test_hatch to fix this warning.";
     // output to both stdout and boost logs, to ensure user sees this.
     std::cerr << msg << "\n";
     BOOST_TEST_WARN(false, msg);

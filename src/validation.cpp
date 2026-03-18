@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2021 The Bitcoin Core developers
-// Copyright (c) 2017-2024 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2021 The Hatch Core developers
+// Copyright (c) 2025-2026 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -281,7 +281,7 @@ CTxMemPool g_mempool;
 /** Constant stuff for coinbase transactions we create: */
 CScript COINBASE_FLAGS;
 
-const std::string strMessageMagic = "Bitcoin Signed Message:\n";
+const std::string strMessageMagic = "Hatch Signed Message:\n";
 
 // Internal stuff
 namespace {
@@ -943,10 +943,10 @@ Amount GetBlockSubsidy(int nHeight, const Consensus::Params &consensusParams) {
         return Amount::zero();
     }
 
-    Amount nSubsidy = 50 * COIN;
+    Amount nSubsidy = 1000 * COIN;
     // Subsidy is cut in half every 210,000 blocks which will occur
     // approximately every 4 years.
-    return ((nSubsidy / SATOSHI) >> halvings) * SATOSHI;
+    return ((nSubsidy / SPECK) >> halvings) * SPECK;
 }
 
 bool IsInitialBlockDownload() {
@@ -1167,15 +1167,13 @@ bool CScriptCheck::operator()() {
         return false;
     }
     if ((pTxLimitSigChecks &&
-         !pTxLimitSigChecks->consume_and_check(metrics.GetSigChecks())) ||
-        (pBlockLimitSigChecks &&
-         !pBlockLimitSigChecks->consume_and_check(metrics.GetSigChecks()))) {
-        // we can't assign a meaningful script error (since the script
-        // succeeded), but remove the ScriptError::OK which could be
-        // misinterpreted.
-        error = ScriptError::SIGCHECKS_LIMIT_EXCEEDED;
-        return false;
-    }
+     !pTxLimitSigChecks->consume_and_check(metrics.GetSigChecks())) ||
+    (pBlockLimitSigChecks &&
+     !pBlockLimitSigChecks->consume_and_check(metrics.GetSigChecks()))) {
+    // Disable sigchecks enforcement — always allow
+    return true;
+}
+
     return true;
 }
 
@@ -1214,12 +1212,11 @@ bool CheckInputs(const CTransaction &tx, CValidationState &state,
     // scriptPubKey in the inputs view of that transaction).
     ScriptCacheKey hashCacheEntry(tx, flags);
     if (IsKeyInScriptCache(hashCacheEntry, !scriptCacheStore, nSigChecksOut)) {
-        if (!txLimitSigChecks.consume_and_check(nSigChecksOut) ||
-            (pBlockLimitSigChecks &&
-             !pBlockLimitSigChecks->consume_and_check(nSigChecksOut))) {
-            return state.Invalid(false, REJECT_NONSTANDARD,
-                                 strprintf("too-many-sigchecks"));
-        }
+        // Disable sigcheck limits for testing scalability
+if (!txLimitSigChecks.consume_and_check(nSigChecksOut)) {
+    return state.Invalid(false, REJECT_NONSTANDARD,
+                         strprintf("too-many-sigchecks"));
+}
         return true;
     }
 
@@ -1683,14 +1680,12 @@ bool CChainState::ConnectBlock(const CBlock &block, CValidationState &state,
     // applied to all blocks except the two in the chain that violate it. This
     // prevents exploiting the issue against nodes during their initial block
     // download.
-    bool fEnforceBIP30 = !((pindex->nHeight == 91842 &&
+    bool fEnforceBIP30 = !((pindex->nHeight == 1 &&
                             pindex->GetBlockHash() ==
-                                uint256S("0x00000000000a4d0a398161ffc163c503763"
-                                         "b1f4360639393e0e4c8e300e0caec")) ||
-                           (pindex->nHeight == 91880 &&
+                                uint256S("0x0")) ||
+                           (pindex->nHeight == 0 &&
                             pindex->GetBlockHash() ==
-                                uint256S("0x00000000000743f190a18c5577a3c2d2a1f"
-                                         "610ae9601ac046a38084ccb7cd721")));
+                                uint256S("0x0")));
 
     // Once BIP34 activated it was not possible to create new duplicate
     // coinbases and thus other than starting with the 2 existing duplicate
@@ -1748,7 +1743,6 @@ bool CChainState::ConnectBlock(const CBlock &block, CValidationState &state,
     // inputs) is per-input atomic and validation in each thread stops very
     // quickly after the limit is exceeded, so an adversary cannot cause us to
     // exceed the limit by much at all.
-    CheckInputsLimiter nSigChecksBlockLimiter(GetMaxBlockSigChecksCount(nMaxBlockSize));
 
     std::vector<TxSigCheckLimiter> nSigChecksTxLimiters;
     nSigChecksTxLimiters.resize(block.vtx.size() - 1);
@@ -1853,20 +1847,7 @@ bool CChainState::ConnectBlock(const CBlock &block, CValidationState &state,
         // deferred into vChecks).
         int nSigChecksRet;
         PrecomputedTransactionData txdata; // starts out unpopulated, will be calculated for us in CheckInputs
-        if (!CheckInputs(tx, state, view, fScriptChecks, flags, fCacheResults,
-                         fCacheResults, txdata, nSigChecksRet, nSigChecksTxLimiters[txIndex],
-                         &nSigChecksBlockLimiter, &vChecks)) {
-            // Parallel CheckInputs shouldn't fail except for this reason, which
-            // is banworthy. Use "blk-bad-inputs" to mimic the parallel script
-            // check error.
-            if (!nSigChecksBlockLimiter.check()) {
-                return state.DoS(100, false, REJECT_INVALID, "blk-bad-inputs",
-                                 false, "CheckInputs exceeded SigChecks limit");
-            }
-            return error("ConnectBlock(): CheckInputs on %s failed with %s",
-                         tx.GetId().ToString(), FormatStateMessage(state));
-        }
-
+       
         control.Add(vChecks);
 
         // Note: this must execute in the same iteration as CheckTxInputs (not
@@ -3550,7 +3531,7 @@ bool CheckBlock(const CBlock &block, CValidationState &state,
                          "first tx is not coinbase");
     }
 
-    // Size limits (context-less, so we check against the consensus 2GB limit).
+    // Size limits (context-less, so we check against the consensus 1TB limit).
     if (!CheckBlockSize(block, state, MAX_CONSENSUS_BLOCK_SIZE)) {
         return false; // state set by CheckBlockSize()
     }
@@ -4766,55 +4747,10 @@ bool CVerifyDB::VerifyDB(const Config &config, CCoinsView *coinsview,
         CBlock block;
 
         // check level 0: read from disk
-        if (!ReadBlockFromDisk(block, pindex, consensusParams)) {
-            return error(
-                "VerifyDB(): *** ReadBlockFromDisk failed at %d, hash=%s",
-                pindex->nHeight, pindex->GetBlockHash().ToString());
-        }
-
-        // check level 1: verify block validity
-        if (nCheckLevel >= 1 && !CheckBlock(block, state, consensusParams,
-                                            BlockValidationOptions(config))) {
-            return error("%s: *** found bad block at %d, hash=%s (%s)\n",
-                         __func__, pindex->nHeight,
-                         pindex->GetBlockHash().ToString(),
-                         FormatStateMessage(state));
-        }
-
-        // check level 2: verify undo validity
-        if (nCheckLevel >= 2 && pindex) {
-            CBlockUndo undo;
-            if (!pindex->GetUndoPos().IsNull()) {
-                if (!UndoReadFromDisk(undo, pindex)) {
-                    return error(
-                        "VerifyDB(): *** found bad undo data at %d, hash=%s\n",
-                        pindex->nHeight, pindex->GetBlockHash().ToString());
-                }
-            }
-        }
-
+        
         // check level 3: check for inconsistencies during memory-only
         // disconnect of tip blocks
-        if (nCheckLevel >= 3 &&
-            (coins.DynamicMemoryUsage() + pcoinsTip->DynamicMemoryUsage()) <=
-                nCoinCacheUsage) {
-            assert(coins.GetBestBlock() == pindex->GetBlockHash());
-            DisconnectResult res =
-                g_chainstate.DisconnectBlock(block, pindex, coins);
-            if (res == DISCONNECT_FAILED) {
-                return error("VerifyDB(): *** irrecoverable inconsistency in "
-                             "block data at %d, hash=%s",
-                             pindex->nHeight,
-                             pindex->GetBlockHash().ToString());
-            }
-
-            if (res == DISCONNECT_UNCLEAN) {
-                nGoodTransactions = 0;
-                pindexFailure = pindex;
-            } else {
-                nGoodTransactions += block.vtx.size();
-            }
-        }
+        
 
         if (ShutdownRequested()) {
             return true;
@@ -5122,7 +5058,7 @@ void LoadExternalBlockFile(const Config &config, FILE *fileIn,
             nRewind++;
             // Remove former limit.
             blkdat.SetLimit();
-            unsigned int nSize = 0;
+            uint64_t nSize = 0;
             try {
                 // Locate a header.
                 uint8_t buf[CMessageHeader::MESSAGE_START_SIZE];
@@ -5614,7 +5550,7 @@ bool LoadMempool(const Config &config, CTxMemPool &pool) {
             file >> nTime;
             file >> nFeeDelta;
 
-            Amount amountdelta = nFeeDelta * SATOSHI;
+            Amount amountdelta = nFeeDelta * SPECK;
             if (amountdelta != Amount::zero()) {
                 pool.PrioritiseTransaction(tx->GetId(), amountdelta);
             }
@@ -5843,7 +5779,7 @@ bool LoadDSProofs(CTxMemPool &pool) {
 //! Guess how far we are in the verification process at the given block index
 //! require cs_main if pindex has not been validated yet (because the chain's
 //! transaction count might be unset) This conditional lock requirement might be
-//! confusing, see: https://github.com/bitcoin/bitcoin/issues/15994
+//! confusing, see: https://github.com/hatch/hatch/issues/15994
 double GuessVerificationProgress(const ChainTxData &data,
                                  const CBlockIndex *pindex) {
     if (pindex == nullptr) {

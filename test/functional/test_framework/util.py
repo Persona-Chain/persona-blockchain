@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2014-2019 The Bitcoin Core developers
+# Copyright (c) 2014-2019 The Hatch Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Helpful routines for regression testing."""
@@ -38,10 +38,10 @@ def assert_fee_amount(fee, tx_size, fee_per_kB, wiggleroom=2):
     target_fee = round(tx_size * fee_per_kB / 1000, 8)
     if fee < (tx_size - wiggleroom) * fee_per_kB / 1000:
         raise AssertionError(
-            "Fee of {} BCH too low! (Should be {} BCH)".format(str(fee), str(target_fee)))
+            "Fee of {} PSN too low! (Should be {} PSN)".format(str(fee), str(target_fee)))
     if fee > (tx_size + wiggleroom) * fee_per_kB / 1000:
         raise AssertionError(
-            "Fee of {} BCH too high! (Should be {} BCH)".format(str(fee), str(target_fee)))
+            "Fee of {} PSN too high! (Should be {} PSN)".format(str(fee), str(target_fee)))
 
 
 def assert_equal(thing1, thing2, *args):
@@ -229,10 +229,10 @@ def assert_blocktemplate_equal(blocktemplate0, blocktemplate1):
 
 
 def check_json_precision():
-    """Make sure json library being used does not lose precision converting BCH values"""
+    """Make sure json library being used does not lose precision converting PSN values"""
     n = Decimal("20000000.00000003")
-    satoshis = int(json.loads(json.dumps(float(n))) * 1.0e8)
-    if satoshis != 2000000000000003:
+    specks = int(json.loads(json.dumps(float(n))) * 1.0e8)
+    if specks != 2000000000000003:
         raise RuntimeError("JSON encode/decode loses precision")
 
 
@@ -257,7 +257,7 @@ def str_to_b64str(string):
     return b64encode(string.encode('utf-8')).decode('ascii')
 
 
-def satoshi_round(amount):
+def speck_round(amount):
     return Decimal(amount).quantize(Decimal('0.00000001'), rounding=ROUND_DOWN)
 
 
@@ -386,7 +386,7 @@ def initialize_datadir(dirname, n, chain):
     # Translate chain name to config name
     chain_name_conf_arg = get_chain_conf_arg(chain)
     chain_name_conf_section = get_chain_conf_section(chain)
-    with open(os.path.join(datadir, "bitcoin.conf"), 'w', encoding='utf8') as f:
+    with open(os.path.join(datadir, "hatch.conf"), 'w', encoding='utf8') as f:
         if chain_name_conf_arg:
             f.write("{}=1\n".format(chain_name_conf_arg))
             f.write("[{}]\n".format(chain_name_conf_section))
@@ -408,7 +408,7 @@ def get_datadir_path(dirname, n):
 
 
 def append_config(datadir, options):
-    with open(os.path.join(datadir, "bitcoin.conf"), 'a', encoding='utf8') as f:
+    with open(os.path.join(datadir, "hatch.conf"), 'a', encoding='utf8') as f:
         for option in options:
             f.write(option + "\n")
 
@@ -416,8 +416,8 @@ def append_config(datadir, options):
 def get_auth_cookie(datadir, chain):
     user = None
     password = None
-    if os.path.isfile(os.path.join(datadir, "bitcoin.conf")):
-        with open(os.path.join(datadir, "bitcoin.conf"), 'r', encoding='utf8') as f:
+    if os.path.isfile(os.path.join(datadir, "hatch.conf")):
+        with open(os.path.join(datadir, "hatch.conf"), 'r', encoding='utf8') as f:
             for line in f:
                 if line.startswith("rpcuser="):
                     assert user is None  # Ensure that there is only one rpcuser line
@@ -594,7 +594,7 @@ def create_lots_of_big_transactions(node, txouts, utxos, num, fee):
         inputs = [{"txid": t["txid"], "vout": t["vout"]}]
         outputs = {}
         change = t['amount'] - fee
-        outputs[addr] = satoshi_round(change)
+        outputs[addr] = speck_round(change)
         rawtx = node.createrawtransaction(inputs, outputs)
         newtx = rawtx[0:92]
         newtx = newtx + txouts

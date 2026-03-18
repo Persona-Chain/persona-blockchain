@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2022-2023 The Bitcoin developers
+# Copyright (c) 2022-2023 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test the wallet sending to p2sh32 addresses.  This should fail as non-standard pre-activation, and work ok
@@ -14,11 +14,11 @@ from test_framework.script import (
     hash160, hash256,
     OP_CHECKSIG, OP_DUP, OP_EQUAL, OP_EQUALVERIFY, OP_HASH160, OP_HASH256,
 )
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import assert_equal, connect_nodes_bi, wait_until
 
 
-class WalletP2SH32Test(BitcoinTestFramework):
+class WalletP2SH32Test(HatchTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 2

@@ -1,5 +1,5 @@
 ---
-name: "bitcoin-cash-node-osx"
+name: "hatch-cash-node-osx"
 enable_cache: true
 distro: "debian"
 suites:
@@ -48,8 +48,8 @@ packages:
 - "qttools5-dev"
 - "zlib1g-dev"
 remotes:
-- "url": "https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node.git"
-  "dir": "bitcoin"
+- "url": "https://gitlab.com/hatch-cash-node/hatch-cash-node.git"
+  "dir": "hatch"
 files:
 - "MacOSX10.15.sdk.tar.xz"
 script: |
@@ -60,7 +60,7 @@ script: |
   declare -A CMAKE_TOOLCHAIN_FILE
   CMAKE_TOOLCHAIN_FILE[x86_64-apple-darwin16]=OSX.cmake
 
-  INSTALL_COMPONENTS="bitcoind bitcoin-qt bitcoin-seeder"
+  INSTALL_COMPONENTS="hatchd hatch-qt hatch-seeder"
 
   FAKETIME_HOST_PROGS=""
   FAKETIME_PROGS="ar ranlib date dmg genisoimage"
@@ -110,7 +110,7 @@ script: |
   create_per-host_faketime_wrappers "2000-01-01 12:00:00"
   export PATH=${WRAP_DIR}:${PATH}
 
-  cd bitcoin
+  cd hatch
   SOURCEDIR=`pwd`
   BASEPREFIX=`pwd`/depends
 
@@ -131,13 +131,13 @@ script: |
   mkdir -p source_package
   pushd source_package
   cmake -GNinja .. \
-    -DBUILD_LIBBITCOINCONSENSUS=OFF \
+    -DBUILD_LIBHATCHCONSENSUS=OFF \
     -DENABLE_CLANG_TIDY=OFF \
     -DENABLE_NATPMP=OFF
 
   # Also generate manpages here, because they cannot be generated during cross-compilation
   ninja package_source doc-man
-  SOURCEDIST=`echo bitcoin-cash-node-*.tar.gz`
+  SOURCEDIST=`echo hatch-cash-node-*.tar.gz`
   mv ${SOURCEDIST} ..
   mkdir ../doc/man
   mv doc/man/*.1 ../doc/man
@@ -148,7 +148,7 @@ script: |
   mkdir -p temp
   pushd temp
   tar xf ../$SOURCEDIST
-  find bitcoin-cash-node-* | sort | tar --no-recursion --mode='u+rw,go+r-w,a+X' --owner=0 --group=0 -c -T - | gzip -9n > ../$SOURCEDIST
+  find hatch-cash-node-* | sort | tar --no-recursion --mode='u+rw,go+r-w,a+X' --owner=0 --group=0 -c -T - | gzip -9n > ../$SOURCEDIST
   popd
 
   ORIGPATH="$PATH"
@@ -200,7 +200,7 @@ script: |
     # parameters when an Apple strip tool is used. This is fixed starting with
     # CMake versions >= 3.14, see:
     # https://gitlab.kitware.com/cmake/cmake/merge_requests/2892
-    find -path "*.app*" -type f -executable -exec mv {} ${DISTNAME}/bin/bitcoin-qt \;
+    find -path "*.app*" -type f -executable -exec mv {} ${DISTNAME}/bin/hatch-qt \;
     find ${DISTNAME}/bin -type f -executable -exec ${i}-strip -u -r {} \;
     find ${DISTNAME}/lib -type f -executable -exec ${i}-strip -x {} \;
     find ${DISTNAME} -not -path "*.app*" | sort | tar --no-recursion --mode='u+rw,go+r-w,a+X' --owner=0 --group=0 -c -T - | gzip -9n > ${OUTDIR}/${DISTNAME}-${i}.tar.gz

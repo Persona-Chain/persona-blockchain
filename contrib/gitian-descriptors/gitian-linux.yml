@@ -1,5 +1,5 @@
 ---
-name: "bitcoin-cash-node-linux"
+name: "hatch-cash-node-linux"
 enable_cache: true
 distro: "debian"
 suites:
@@ -29,15 +29,15 @@ packages:
 - "python3"
 # FIXME: these dependencies are only required to make CMake happy when building
 # native tools. They can be removed when the `NativeExecutable.cmake` gets
-# improved to avoid requiring all the bitcoin-cash-node dependencies.
+# improved to avoid requiring all the hatch-cash-node dependencies.
 - "libboost-all-dev"
 - "libevent-dev"
 - "libgmp-dev"
 - "libssl-dev"
 - "zlib1g-dev"
 remotes:
-- "url": "https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node.git"
-  "dir": "bitcoin"
+- "url": "https://gitlab.com/hatch-cash-node/hatch-cash-node.git"
+  "dir": "hatch"
 files: []
 script: |
 
@@ -54,7 +54,7 @@ script: |
   # Allow extra cmake option to be specified for each host
   declare -A CMAKE_EXTRA_OPTIONS
 
-  INSTALL_COMPONENTS="bitcoind bitcoin-qt bitcoin-seeder"
+  INSTALL_COMPONENTS="hatchd hatch-qt hatch-seeder"
 
   FAKETIME_HOST_PROGS=""
   FAKETIME_PROGS="date ar ranlib nm"
@@ -105,7 +105,7 @@ script: |
   create_per-host_faketime_wrappers "2000-01-01 12:00:00"
   export PATH=${WRAP_DIR}:${PATH}
 
-  cd bitcoin
+  cd hatch
   SOURCEDIR=`pwd`
   BASEPREFIX=`pwd`/depends
   # Build dependencies for each host
@@ -122,20 +122,20 @@ script: |
   mkdir -p source_package
   pushd source_package
   cmake -GNinja .. \
-    -DBUILD_BITCOIN_WALLET=OFF \
-    -DBUILD_BITCOIN_ZMQ=OFF \
-    -DBUILD_BITCOIN_SEEDER=OFF \
-    -DBUILD_BITCOIN_CLI=OFF \
-    -DBUILD_BITCOIN_TX=OFF \
-    -DBUILD_BITCOIN_QT=OFF \
-    -DBUILD_LIBBITCOINCONSENSUS=OFF \
+    -DBUILD_HATCH_WALLET=OFF \
+    -DBUILD_HATCH_ZMQ=OFF \
+    -DBUILD_HATCH_SEEDER=OFF \
+    -DBUILD_HATCH_CLI=OFF \
+    -DBUILD_HATCH_TX=OFF \
+    -DBUILD_HATCH_QT=OFF \
+    -DBUILD_LIBHATCHCONSENSUS=OFF \
     -DENABLE_CLANG_TIDY=OFF \
     -DENABLE_QRCODE=OFF \
     -DENABLE_UPNP=OFF \
     -DENABLE_NATPMP=OFF
 
   ninja package_source
-  SOURCEDIST=`echo bitcoin-cash-node-*.tar.gz`
+  SOURCEDIST=`echo hatch-cash-node-*.tar.gz`
   mv ${SOURCEDIST} ..
   popd
   DISTNAME=`echo ${SOURCEDIST} | sed 's/.tar.*//'`
@@ -144,7 +144,7 @@ script: |
   mkdir -p temp
   pushd temp
   tar xf ../$SOURCEDIST
-  find bitcoin-cash-node-* | sort | tar --no-recursion --mode='u+rw,go+r-w,a+X' --owner=0 --group=0 -c -T - | gzip -9n > ../$SOURCEDIST
+  find hatch-cash-node-* | sort | tar --no-recursion --mode='u+rw,go+r-w,a+X' --owner=0 --group=0 -c -T - | gzip -9n > ../$SOURCEDIST
   popd
 
   ORIGPATH="$PATH"

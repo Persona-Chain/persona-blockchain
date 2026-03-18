@@ -72,11 +72,11 @@ cd ..
 
 **Note**: When sudo asks for a password, enter the password for the user `gitianuser` not for `root`.
 
-Clone the git repositories for Bitcoin Cash Node and copy `gitian-builder` up to the top level.
+Clone the git repositories for Persona Chain and copy `gitian-builder` up to the top level.
 
 ```bash
-git clone https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node.git
-cp -fpra bitcoin-cash-node/contrib/gitian-builder .
+git clone https://gitlab.com/hatch-cash-node/hatch-cash-node.git
+cp -fpra hatch-cash-node/contrib/gitian-builder .
 ```
 
 ## Setting up the Gitian image
@@ -108,7 +108,7 @@ Execute the following as user `gitianuser`:
 
 ```bash
 cd gitian-builder
-make -C ../bitcoin-cash-node/depends download SOURCES_PATH=`pwd`/cache/common
+make -C ../hatch-cash-node/depends download SOURCES_PATH=`pwd`/cache/common
 ```
 
 ## Resuming the setup

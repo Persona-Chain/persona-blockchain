@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-# Copyright (c) 2014-2019 The Bitcoin Core developers
-# Copyright (c) 2021 The Bitcoin developers
+# Copyright (c) 2014-2019 The Hatch Core developers
+# Copyright (c) 2021 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test descendant package tracking code."""
 
 from decimal import Decimal
 
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import (
     assert_equal,
-    satoshi_round,
+    speck_round,
 )
 
 OLD_MAX_ANCESTORS = 50
 OLD_MAX_DESCENDANTS = 50
 
 
-class MempoolPackagesTest(BitcoinTestFramework):
+class MempoolPackagesTest(HatchTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 2
@@ -32,7 +32,7 @@ class MempoolPackagesTest(BitcoinTestFramework):
     # Return amount sent
     def chain_transaction(self, node, parent_txid, vout,
                           value, fee, num_outputs):
-        send_value = satoshi_round((value - fee) / num_outputs)
+        send_value = speck_round((value - fee) / num_outputs)
         inputs = [{'txid': parent_txid, 'vout': vout}]
         outputs = {}
         for i in range(num_outputs):
@@ -143,7 +143,7 @@ class MempoolPackagesTest(BitcoinTestFramework):
 
         x = chain[-1]
         assert_equal(mempool[x]['fees']['modified'],
-                     mempool[x]['fees']['base'] + satoshi_round(0.00002))
+                     mempool[x]['fees']['base'] + speck_round(0.00002))
 
         # TODO: check that node1's mempool is as expected
 
@@ -213,7 +213,7 @@ class MempoolPackagesTest(BitcoinTestFramework):
         value = utxo[0]['amount']
         vout = utxo[0]['vout']
 
-        send_value = satoshi_round((value - fee) / 2)
+        send_value = speck_round((value - fee) / 2)
         inputs = [{'txid': txid, 'vout': vout}]
         outputs = {}
         for i in range(2):

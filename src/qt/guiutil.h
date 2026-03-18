@@ -1,5 +1,5 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2021 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2017-2021 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -37,7 +37,7 @@ class QWidget;
 QT_END_NAMESPACE
 
 /**
- * Utility functions used by the Bitcoin Qt UI.
+ * Utility functions used by the Hatch Qt UI.
  */
 namespace GUIUtil {
 
@@ -66,14 +66,14 @@ QString convertToCashAddr(const CChainParams &params, const QString &addr);
 // Set up widget for address
 void setupAddressWidget(QValidatedLineEdit *widget, QWidget *parent);
 
-// Parse "bitcoincash:" URI into recipient object, return true on successful
+// Parse "persona:" URI into recipient object, return true on successful
 // parsing
-bool parseBitcoinURI(const QString &scheme, const QUrl &uri,
+bool parseHatchURI(const QString &scheme, const QUrl &uri,
                      SendCoinsRecipient *out);
-bool parseBitcoinURI(const QString &scheme, QString uri,
+bool parseHatchURI(const QString &scheme, QString uri,
                      SendCoinsRecipient *out);
-QString formatBitcoinURI(const SendCoinsRecipient &info);
-QString formatBitcoinURI(const CChainParams &params,
+QString formatHatchURI(const SendCoinsRecipient &info);
+QString formatHatchURI(const CChainParams &params,
                          const SendCoinsRecipient &info);
 
 // Returns true if given address+amount meets "dust" definition
@@ -159,7 +159,7 @@ void bringToFront(QWidget *w);
 void openDebugLogfile();
 
 // Open the config file
-bool openBitcoinConf();
+bool openHatchConf();
 
 // Split a QString using given separator, skipping the empty parts
 QStringList splitSkipEmptyParts(const QString &s, const QString &separator);

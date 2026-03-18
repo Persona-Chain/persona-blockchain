@@ -1,6 +1,6 @@
-// Copyright (c) 2018 The Bitcoin Core developers
-// Copyright (c) 2022 The Bitcoin Cash Node developers
-// Copyright (c) 2019-2022 The Bitcoin developers
+// Copyright (c) 2018 The Hatch Core developers
+// Copyright (c) 2022 The Persona Chain developers
+// Copyright (c) 2019-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 

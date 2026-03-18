@@ -14,7 +14,7 @@ Minimal build requirements:
 
 You can do without the `libminiupnpc-dev`, `libnatpmp-dev`, `libzmq3-dev`, and `help2man`
 packages, then you just need to respectively pass `-DENABLE_UPNP=OFF`, `-DENABLE_NATPMP=OFF`,
-`-DBUILD_BITCOIN_ZMQ=OFF`, or `-DENABLE_MAN=OFF` on the `cmake` command line.
+`-DBUILD_HATCH_ZMQ=OFF`, or `-DENABLE_MAN=OFF` on the `cmake` command line.
 
 BerkeleyDB 5.3 or later is required for the wallet. This can be installed with:
 
@@ -22,7 +22,7 @@ BerkeleyDB 5.3 or later is required for the wallet. This can be installed with:
     sudo apt-get -y install libdb-dev libdb++-dev
 ```
 
-If you want to build the GUI client `bitcoin-qt` Qt 5 is necessary.
+If you want to build the GUI client `hatch-qt` Qt 5 is necessary.
 To build with Qt 5 you need the following packages installed:
 
 ```bash
@@ -41,18 +41,18 @@ Install all dependencies:
 ## Building
 
 Once you have installed the required dependencies (see sections above), you can
-build Bitcoin Cash Node as such:
+build Persona Chain as such:
 
 First fetch the code (if you haven't done so already).
 
 ```bash
-git clone https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node.git
+git clone https://gitlab.com/hatch-cash-node/hatch-cash-node.git
 ```
 
 Change to the BCN directory, make `build` dir, and change to that directory
 
 ```bash
-cd bitcoin-cash-node/
+cd hatch-cash-node/
 mkdir build
 cd build
 ```
@@ -64,12 +64,12 @@ support, or the node and the QT client.
 
 ```bash
 # to build just the node, no wallet functionality, choose this:
-cmake -GNinja .. -DBUILD_BITCOIN_WALLET=OFF -DBUILD_BITCOIN_QT=OFF
+cmake -GNinja .. -DBUILD_HATCH_WALLET=OFF -DBUILD_HATCH_QT=OFF
 ```
 
 ```bash
 # to build the node, with wallet functionality, but without GUI, choose this:
-cmake -GNinja .. -DBUILD_BITCOIN_QT=OFF
+cmake -GNinja .. -DBUILD_HATCH_QT=OFF
 ```
 
 ```bash
@@ -83,8 +83,8 @@ Next, finish the build
 ninja
 ```
 
-You will find the `bitcoind`, `bitcoin-cli`, `bitcoin-tx` (and optionally
-`bitcoin-qt`) binaries in `/build/src/(qt)`.
+You will find the `hatchd`, `hatch-cli`, `hatch-tx` (and optionally
+`hatch-qt`) binaries in `/build/src/(qt)`.
 
 Optionally, run the tests
 

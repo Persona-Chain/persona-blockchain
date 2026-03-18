@@ -7,14 +7,14 @@ Here we give an overview and methodology of property tests in [`/src/tests/bigin
 Make a `build` folder at the repository root, `cd` into it, then run:
 
 ```
-ninja test_bitcoin
-src/test/test_bitcoin -t bigint_script_property_tests
+ninja test_hatch
+src/test/test_hatch -t bigint_script_property_tests
 ```
 
 To run a specific test, append the test case name, e.g.:
 
 ```
-src/test/test_bitcoin -t bigint_script_property_tests/op_1add_tests
+src/test/test_hatch -t bigint_script_property_tests/op_1add_tests
 ```
 
 ## Assumptions

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2023-2024 The Bitcoin developers
+# Copyright (c) 2023-2024 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test support for ABLA-related p2p 'block' message size limits."""
@@ -13,7 +13,7 @@ from test_framework.cdefs import (
 )
 from test_framework.messages import msg_block
 from test_framework.p2p import P2PDataStore
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import (
     assert_equal,
     assert_greater_than,
@@ -57,7 +57,7 @@ class MyP2P(P2PDataStore):
         self.send_message(self.fake_msg_block(size))
 
 
-class P2PAblaMessageSizeLimitTest(BitcoinTestFramework):
+class P2PAblaMessageSizeLimitTest(HatchTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 1

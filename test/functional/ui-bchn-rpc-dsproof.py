@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2021-2022 The Bitcoin Cash Node developers
+# Copyright (c) 2021-2022 The Persona Chain developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """ Test for the DoubleSpend Proof UI """
@@ -7,11 +7,11 @@
 import time
 from decimal import Decimal
 from test_framework.blocktools import create_raw_transaction
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import find_output
 
 
-class DoubleSpendProofUITest(BitcoinTestFramework):
+class DoubleSpendProofUITest(HatchTestFramework):
     def set_test_params(self):
         self.num_nodes = 2
         self.extra_args = [["-splash=0", "-ui", "-txindex"],[]]

@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2018 The Bitcoin Core developers
-// Copyright (c) 2018-2022 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2018 The Hatch Core developers
+// Copyright (c) 2018-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -27,7 +27,7 @@ void InitLogging();
 void InitParameterInteraction();
 
 /**
- * Initialize bitcoin: Basic context setup.
+ * Initialize hatch: Basic context setup.
  * @note This can be done before daemonization.
  * Do not call Shutdown() if this function fails.
  * @pre Parameters should be parsed and config file should be read.
@@ -50,7 +50,7 @@ bool AppInitParameterInteraction(Config &config);
  */
 bool AppInitSanityChecks();
 /**
- * Lock bitcoin data directory.
+ * Lock hatch data directory.
  * @note This should only be done after daemonization.
  * Do not call Shutdown() if this function fails.
  * @pre Parameters should be parsed and config file should be read,
@@ -58,7 +58,7 @@ bool AppInitSanityChecks();
  */
 bool AppInitLockDataDirectory();
 /**
- * Bitcoin main initialization.
+ * Hatch main initialization.
  * @note This should only be done after daemonization.
  * @pre Parameters should be parsed and config file should be read,
  * AppInitLockDataDirectory should have been called.

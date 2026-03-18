@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2022 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2017-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -37,7 +37,7 @@ std::string CTxIn::ToString(bool fVerbose) const {
 std::string CTxOut::ToString(bool fVerbose) const {
     const std::string::size_type cutoff = fVerbose ? std::string::npos : 30;
     return strprintf("CTxOut(nValue=%d.%08d, scriptPubKey=%s%s)", nValue / COIN,
-                     (nValue % COIN) / SATOSHI,
+                     (nValue % COIN) / SPECK,
                      HexStr(scriptPubKey).substr(0, cutoff),
                      tokenDataPtr ? (" " + tokenDataPtr->ToString(fVerbose)) : "");
 }

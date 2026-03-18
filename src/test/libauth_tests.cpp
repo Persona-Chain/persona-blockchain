@@ -1,4 +1,4 @@
-// Copyright (c) 2022-2024 The Bitcoin developers
+// Copyright (c) 2022-2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -105,7 +105,7 @@ BOOST_FIXTURE_TEST_CASE(upgrade11_2025, Upgrade11OverrideTestingSetup) {
 }
 
 // Precondition: This test *requires* that all Libauth test packs have previously completed as part of this
-// test_bitcoin run.
+// test_hatch run.
 BOOST_FIXTURE_TEST_CASE(test_lookup_table, TestingSetup) {
     BOOST_REQUIRE(ran2022 && ran2023 && ran2025);
     LibauthTestingSetup::ProcessExpectedReasonsTable();

@@ -1,5 +1,5 @@
 # Fuzzer test harness
-add_custom_target(bitcoin-fuzzers)
+add_custom_target(hatch-fuzzers)
 
 macro(add_fuzz_target TARGET EXE_NAME)
 	add_executable(${TARGET} EXCLUDE_FROM_ALL
@@ -12,7 +12,7 @@ macro(add_fuzz_target TARGET EXE_NAME)
 	target_compile_definitions(${TARGET} PRIVATE NO_BOOST)
 	target_link_libraries(${TARGET} server common)
 
-	add_dependencies(bitcoin-fuzzers ${TARGET})
+	add_dependencies(hatch-fuzzers ${TARGET})
 endmacro()
 
 include(SanitizeHelper)

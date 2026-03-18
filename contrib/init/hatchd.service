@@ -1,0 +1,22 @@
+[Unit]
+Description=Persona Chain Daemon
+After=network.target
+
+[Service]
+User=hatch
+Group=hatch
+
+Type=forking
+PIDFile=/var/lib/hatchd/hatchd.pid
+ExecStart=/usr/bin/hatchd -daemon -pid=/var/lib/hatchd/hatchd.pid \
+-conf=/etc/hatch/hatch.conf -datadir=/var/lib/hatchd -disablewallet
+
+Restart=always
+PrivateTmp=true
+TimeoutStopSec=60s
+TimeoutStartSec=2s
+StartLimitInterval=120s
+StartLimitBurst=5
+
+[Install]
+WantedBy=multi-user.target

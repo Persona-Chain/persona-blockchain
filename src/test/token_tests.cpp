@@ -1,4 +1,4 @@
-// Copyright (c) 2022-2024 The Bitcoin developers
+// Copyright (c) 2022-2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -367,7 +367,7 @@ BOOST_AUTO_TEST_CASE(prefix_token_encoding_test_vectors_valid) {
 
         // Test that the CTxOut compressor works ok. Note that for now, CTxOut's with tokens in them do not get their
         // scriptPubKey portion compressed
-        CTxOut txo{int64_t(InsecureRandRange(21 * 1e8)) * Amount::satoshi(), spk, pdata};
+        CTxOut txo{int64_t(InsecureRandRange(21 * 1e8)) * Amount::speck(), spk, pdata};
         BOOST_TEST_MESSAGE("Generated txo: " + txo.ToString());
 
         std::vector<uint8_t> vch;
@@ -439,7 +439,7 @@ BOOST_AUTO_TEST_CASE(txout_compressor_edge_case) {
     // - However, if the spk payload is past 10000 bytes it will get modified to a short "OP_RETURN" script
     for (int i = 0; i < 2; ++i) {
         CTxOut txo, txo2;
-        txo.nValue = 123 * SATOSHI;
+        txo.nValue = 123 * SPECK;
         txo.scriptPubKey = spk;
         if (i) txo.scriptPubKey.resize(MAX_SCRIPT_SIZE + 1, 0xff);
         txo.tokenDataPtr = pdata;
@@ -483,7 +483,7 @@ BOOST_AUTO_TEST_CASE(prefix_token_encoding_test_vectors_invalid) {
             // a token, but just like an unwrapped scriptPubKey.  We should be able to read it back
             // out again without any exceptions being thrown.
             std::vector<uint8_t> compressedTxoVec;
-            const CTxOut txo(int64_t(InsecureRand32()) * SATOSHI, CScript(payloadVec.begin(), payloadVec.end()), {});
+            const CTxOut txo(int64_t(InsecureRand32()) * SPECK, CScript(payloadVec.begin(), payloadVec.end()), {});
             {
                 BOOST_CHECK(!txo.tokenDataPtr);
                 BOOST_CHECK(!txo.IsNull());
@@ -656,7 +656,7 @@ BOOST_AUTO_TEST_CASE(check_consensus_misc_activation) {
         const std::vector<uint8_t> randvec{randhash.begin(), randhash.end()};
         tx.vin.emplace_back(COutPoint(TxId{InsecureRand256()}, InsecureRand32()), CScript() << randvec << randvec);
         const auto spkvec = ParseHex(GenRandomScriptPubKeyHexForAStandardDestination());
-        tx.vout.emplace_back(int64_t(InsecureRand32()) * SATOSHI, CScript{spkvec.begin(), spkvec.end()});
+        tx.vout.emplace_back(int64_t(InsecureRand32()) * SPECK, CScript{spkvec.begin(), spkvec.end()});
         tx.nLockTime = 0;
         CKey inputKey;
         inputKey.MakeNewKey(true /* compressed */);
@@ -1369,8 +1369,8 @@ static CMutableTransaction CreateAndSignTx(const CKey senderKey, const CTransact
     tx.vin[0].prevout = COutPoint(inputTx->GetId(), 0 /* n */);
     tx.vout = vout;
     for (auto &output : tx.vout) {
-        if (output.nValue == -SATOSHI) { // This is how a null CTxOut value is determined
-            output.nValue = inputCoin.nValue / int64_t(tx.vout.size()) - int64_t(500) * SATOSHI;
+        if (output.nValue == -SPECK) { // This is how a null CTxOut value is determined
+            output.nValue = inputCoin.nValue / int64_t(tx.vout.size()) - int64_t(500) * SPECK;
         }
         output.scriptPubKey = scriptPubKey;
     }
@@ -1638,7 +1638,7 @@ BOOST_FIXTURE_TEST_CASE(sighash_utxos_test, TestChain100Setup) {
         spend_tx.vout.resize(1);
         spend_tx.vout[0].nValue =   m_coinbase_txns[coinbase_txn_idx - 2u]->vout[0].nValue
                                   + m_coinbase_txns[coinbase_txn_idx - 1u]->vout[0].nValue
-                                  - (1000 * SATOSHI);
+                                  - (1000 * SPECK);
         spend_tx.vout[0].scriptPubKey = p2pk_scriptPubKey;
 
         const auto real_contexts = [&] {

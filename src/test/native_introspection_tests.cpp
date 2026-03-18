@@ -1,4 +1,4 @@
-// Copyright (c) 2021-2024 The Bitcoin developers
+// Copyright (c) 2021-2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -148,7 +148,7 @@ BOOST_AUTO_TEST_CASE(opcodes_basic) {
 
 
     constexpr auto vals = genArr<Amount, std::size(ins)>([](auto inNum) {
-        return (2000 + int(inNum) * 1000) * Amount::satoshi();
+        return (2000 + int(inNum) * 1000) * Amount::speck();
     });
     auto const coinScriptPubKeys = genArr<CScript, std::size(ins)>([&oversized_in](auto inNum) {
         CScript ret;
@@ -217,21 +217,21 @@ BOOST_AUTO_TEST_CASE(opcodes_basic) {
     }
 
     tx.vout.resize(7);
-    tx.vout[0].nValue = 1000 * Amount::satoshi();
+    tx.vout[0].nValue = 1000 * Amount::speck();
     tx.vout[0].scriptPubKey = CScript() << OP_2;
-    tx.vout[1].nValue = 1900 * Amount::satoshi();
+    tx.vout[1].nValue = 1900 * Amount::speck();
     tx.vout[1].scriptPubKey = CScript() << OP_3;
-    tx.vout[2].nValue = 2100 * Amount::satoshi();
+    tx.vout[2].nValue = 2100 * Amount::speck();
     tx.vout[2].scriptPubKey = CScript() << OP_4;
-    tx.vout[3].nValue = 3100 * Amount::satoshi();
+    tx.vout[3].nValue = 3100 * Amount::speck();
     // We append OP_CODESEPARATOR to the scriptPubKey to check that OP_OUTPUTBYTECODE ignores this op-code.
     tx.vout[3].scriptPubKey = MakeOversizedScript() << OP_CODESEPARATOR;
-    tx.vout[4].nValue = 4240 * Amount::satoshi();
+    tx.vout[4].nValue = 4240 * Amount::speck();
     tx.vout[4].scriptPubKey = CScript() << OP_5;
-    tx.vout[5].nValue = 4241 * Amount::satoshi();
+    tx.vout[5].nValue = 4241 * Amount::speck();
     tx.vout[5].scriptPubKey = CScript() << OP_6;
     // no token on [6]
-    tx.vout[6].nValue = 4242 * Amount::satoshi();
+    tx.vout[6].nValue = 4242 * Amount::speck();
     tx.vout[6].scriptPubKey = CScript() << OP_7;
     tx.nVersion = 101;
     tx.nLockTime = 10;
@@ -392,12 +392,12 @@ BOOST_AUTO_TEST_CASE(opcodes_basic) {
     // OP_UTXOVALUE (unary)
     {
         BOOST_TEST_MESSAGE("Testing OP_UTXOVALUE ...");
-        valtype const expected0 (CScriptNum::fromInt(val0 / SATOSHI).value().getvch());
+        valtype const expected0 (CScriptNum::fromInt(val0 / SPECK).value().getvch());
         CheckPassWithFlags(flags, {}, CScript() << OP_0 << OP_UTXOVALUE, context[0], {expected0});
         CheckPassWithFlags(flags, {}, CScript() << OP_0 << OP_UTXOVALUE, context[1], {expected0});
         CheckPassWithFlags(flags, {}, CScript() << OP_0 << OP_UTXOVALUE, limited_context[0], {expected0});
 
-        valtype const expected1 (CScriptNum::fromInt(val1 / SATOSHI).value().getvch());
+        valtype const expected1 (CScriptNum::fromInt(val1 / SPECK).value().getvch());
         CheckPassWithFlags(flags, {}, CScript() << OP_1 << OP_UTXOVALUE, context[0], {expected1});
         CheckPassWithFlags(flags, {}, CScript() << OP_1 << OP_UTXOVALUE, context[1], {expected1});
         CheckPassWithFlags(flags, {}, CScript() << OP_1 << OP_UTXOVALUE, limited_context[1], {expected1});
@@ -585,15 +585,15 @@ BOOST_AUTO_TEST_CASE(opcodes_basic) {
     // OP_OUTPUTVALUE (unary)
     {
         BOOST_TEST_MESSAGE("Testing OP_OUTPUTVALUE ...");
-        valtype const expected0 (CScriptNum::fromInt(tx.vout[0].nValue / SATOSHI).value().getvch());
+        valtype const expected0 (CScriptNum::fromInt(tx.vout[0].nValue / SPECK).value().getvch());
         CheckPassWithFlags(flags, {}, CScript() << OP_0 << OP_OUTPUTVALUE, context[0], {expected0});
         CheckPassWithFlags(flags, {}, CScript() << OP_0 << OP_OUTPUTVALUE, context[1], {expected0});
 
-        valtype const expected1 (CScriptNum::fromInt(tx.vout[1].nValue / SATOSHI).value().getvch());
+        valtype const expected1 (CScriptNum::fromInt(tx.vout[1].nValue / SPECK).value().getvch());
         CheckPassWithFlags(flags, {}, CScript() << OP_1 << OP_OUTPUTVALUE, context[0], {expected1});
         CheckPassWithFlags(flags, {}, CScript() << OP_1 << OP_OUTPUTVALUE, context[1], {expected1});
 
-        valtype const expected2 (CScriptNum::fromInt(tx.vout[2].nValue / SATOSHI).value().getvch());
+        valtype const expected2 (CScriptNum::fromInt(tx.vout[2].nValue / SPECK).value().getvch());
         CheckPassWithFlags(flags, {}, CScript() << OP_2 << OP_OUTPUTVALUE, context[0], {expected2});
         CheckPassWithFlags(flags, {}, CScript() << OP_2 << OP_OUTPUTVALUE, context[1], {expected2});
 

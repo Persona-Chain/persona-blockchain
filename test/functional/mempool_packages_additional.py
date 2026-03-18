@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-# Copyright (c) 2020 The Bitcoin Cash Node developers
+# Copyright (c) 2020 The Persona Chain developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Additional tests of ancestor/descendant limit & counting scenarios.
-Refers to BCHN GitLab https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node/-/issues/225
+Refers to BCHN GitLab https://gitlab.com/hatch-cash-node/hatch-cash-node/-/issues/225
 and scenarios raised for investigation by TG @readdotcash in
-https://bitcoincashresearch.org/t/specific-needs-for-increasing-or-removing-chained-tx-limit/240"""
+https://personaresearch.org/t/specific-needs-for-increasing-or-removing-chained-tx-limit/240"""
 
 from decimal import Decimal
 
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import (
     assert_equal,
-    satoshi_round,
+    speck_round,
 )
 
 
-class MempoolPackagesAdditionalTest(BitcoinTestFramework):
+class MempoolPackagesAdditionalTest(HatchTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 2
@@ -31,7 +31,7 @@ class MempoolPackagesAdditionalTest(BitcoinTestFramework):
     # Return amount sent
     def chain_transaction(self, node, parent_txid, vout,
                           value, fee, num_outputs):
-        send_value = satoshi_round((value - fee) / num_outputs)
+        send_value = speck_round((value - fee) / num_outputs)
         inputs = [{'txid': parent_txid, 'vout': vout}]
         outputs = {}
         for i in range(num_outputs):

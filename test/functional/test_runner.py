@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# Copyright (c) 2014-2019 The Bitcoin Core developers
-# Copyright (c) 2017-2022 The Bitcoin developers
-# Copyright (c) 2023 The Bitcoin Cash Node developers
+# Copyright (c) 2014-2019 The Hatch Core developers
+# Copyright (c) 2017-2022 The Hatch developers
+# Copyright (c) 2023 The Persona Chain developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Run regression test suite.
@@ -12,7 +12,7 @@ forward all unrecognized arguments onto the individual test scripts.
 Functional tests are disabled on Windows by default. Use --force to run them anyway.
 
 For a description of arguments recognized by test scripts, see
-`test/functional/test_framework/test_framework.py:BitcoinTestFramework.main`.
+`test/functional/test_framework/test_framework.py:HatchTestFramework.main`.
 
 """
 
@@ -192,7 +192,7 @@ def main():
         help='stop execution after the first test failure')
     parser.add_argument('--junitoutput', '-J', default='junit_results.xml',
                         help="File that will store JUnit formatted test results. If no absolute path is given it is treated as relative to the temporary directory.")
-    parser.add_argument('--testsuitename', '-n', default='Bitcoin Cash Node functional tests',
+    parser.add_argument('--testsuitename', '-n', default='Persona Chain functional tests',
                         help="Name of the test suite, as it will appear in the logs and in the JUnit report.")
     args, unknown_args = parser.parse_known_args()
 
@@ -208,7 +208,7 @@ def main():
     logging.info("Starting {}".format(args.testsuitename))
 
     # Create base test directory
-    tmpdir = os.path.join("{}", "bitcoin_test_runner_{:%Y%m%d_%H%M%S}").format(
+    tmpdir = os.path.join("{}", "hatch_test_runner_{:%Y%m%d_%H%M%S}").format(
         args.tmpdirprefix, datetime.datetime.now())
     os.makedirs(tmpdir)
 
@@ -217,16 +217,16 @@ def main():
     if not os.path.isabs(args.junitoutput):
         args.junitoutput = os.path.join(tmpdir, args.junitoutput)
 
-    enable_bitcoind = config["components"].getboolean("ENABLE_BITCOIND")
+    enable_hatchd = config["components"].getboolean("ENABLE_HATCHD")
 
     if config["environment"]["EXEEXT"] == ".exe" and not args.force:
-        # https://github.com/bitcoin/bitcoin/commit/d52802551752140cf41f0d9a225a43e84404d3e9
-        # https://github.com/bitcoin/bitcoin/pull/5677#issuecomment-136646964
+        # https://github.com/hatch/hatch/commit/d52802551752140cf41f0d9a225a43e84404d3e9
+        # https://github.com/hatch/hatch/pull/5677#issuecomment-136646964
         print(
             "Tests currently disabled on Windows by default. Use --force option to enable")
         sys.exit(0)
 
-    if not enable_bitcoind:
+    if not enable_hatchd:
         print("No functional tests to run.")
         print("Rerun ./configure with --with-daemon and then make")
         sys.exit(0)
@@ -345,11 +345,11 @@ def run_tests(test_list, build_dir, tests_dir, junitoutput, tmpdir, num_jobs, te
               enable_coverage=False, args=None, combined_logs_len=0, build_timings=None, failfast=False):
     args = args or []
 
-    # Warn if bitcoind is already running (unix only)
+    # Warn if hatchd is already running (unix only)
     try:
-        pidofOutput = subprocess.check_output(["pidof", "bitcoind"])
+        pidofOutput = subprocess.check_output(["pidof", "hatchd"])
         if pidofOutput is not None and pidofOutput != b'':
-            print("{}WARNING!{} There is already a bitcoind process running on this system. Tests may fail unexpectedly due to resource contention!".format(
+            print("{}WARNING!{} There is already a hatchd process running on this system. Tests may fail unexpectedly due to resource contention!".format(
                 BOLD[1], BOLD[0]))
     except (OSError, subprocess.SubprocessError):
         pass
@@ -418,7 +418,7 @@ def execute_test_processes(
     failfast_event = threading.Event()
     test_results = []
     poll_timeout = 10  # seconds
-    # In case there is a graveyard of zombie bitcoinds, we can apply a
+    # In case there is a graveyard of zombie hatchds, we can apply a
     # pseudorandom offset to hopefully jump over them.
     # (625 is PORT_RANGE/MAX_NODES)
     portseed_offset = int(time.time() * 1000) % 625
@@ -707,7 +707,7 @@ class RPCCoverage():
     Coverage calculation works by having each test script subprocess write
     coverage files into a particular directory. These files contain the RPC
     commands invoked during testing, as well as a complete listing of RPC
-    commands per `bitcoin-cli help` (`rpc_interface.txt`).
+    commands per `hatch-cli help` (`rpc_interface.txt`).
 
     After all tests complete, the commands run are combined and diff'd against
     the complete list to calculate uncovered RPC commands.

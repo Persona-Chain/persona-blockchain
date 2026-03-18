@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2018-2019 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2018-2019 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -9,12 +9,12 @@
 #include <policy/fees.h>
 
 FeeFilterRounder::FeeFilterRounder(const CFeeRate &minIncrementalFee) {
-    Amount minFeeLimit = std::max(SATOSHI, minIncrementalFee.GetFeePerK() / 2);
+    Amount minFeeLimit = std::max(SPECK, minIncrementalFee.GetFeePerK() / 2);
     feeset.insert(Amount::zero());
-    for (double bucketBoundary = minFeeLimit / SATOSHI;
-         bucketBoundary <= double(MAX_FEERATE / SATOSHI);
+    for (double bucketBoundary = minFeeLimit / SPECK;
+         bucketBoundary <= double(MAX_FEERATE / SPECK);
          bucketBoundary *= FEE_SPACING) {
-        feeset.insert(int64_t(bucketBoundary) * SATOSHI);
+        feeset.insert(int64_t(bucketBoundary) * SPECK);
     }
 }
 

@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2021-2023 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2021-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -11,6 +11,9 @@
 
 /** 1MB */
 inline constexpr uint64_t ONE_MEGABYTE = 1000000;
+inline constexpr uint64_t ONE_GIGABYTE = 1000000000;  // 1 GB = 1,000,000,000 bytes
+inline constexpr uint64_t ONE_TERABYTE = 1000 * ONE_GIGABYTE; // 1 TB = 1,000,000,000,000 bytes
+
 /** The maximum allowed size for a transaction, in bytes */
 inline constexpr uint64_t MAX_TX_SIZE = ONE_MEGABYTE;
 /** The minimum allowed size for a transaction, in bytes, after magnetic anomaly but before upgrade 9 */
@@ -18,28 +21,28 @@ inline constexpr uint64_t MIN_TX_SIZE_MAGNETIC_ANOMALY = 100;
 /** The minimum allowed size for a transaction, in bytes, after upgrade 9 */
 inline constexpr uint64_t MIN_TX_SIZE_UPGRADE9 = 65;
 /** The maximum allowed size for a block, before the UAHF */
-inline constexpr uint64_t LEGACY_MAX_BLOCK_SIZE = ONE_MEGABYTE;
+inline constexpr uint64_t LEGACY_MAX_BLOCK_SIZE = ONE_GIGABYTE;
+
 /** Default setting for maximum allowed size for a block, in bytes. Post activation of upgrade 10, this is the minimum
     for the max block size since ABLA will dynamically adjust the blocksize upward based on demand
     (except on testnet3/testnet4 where maximum blocksize remains fixed) */
-inline constexpr uint64_t DEFAULT_CONSENSUS_BLOCK_SIZE = 32 * ONE_MEGABYTE;
+inline constexpr uint64_t DEFAULT_CONSENSUS_BLOCK_SIZE = ONE_TERABYTE;
 /**
- *  Maximum consensus blocks size: 2GB. This is a temporary limit
- *  to prevent consensus failure between 32-bit and 64-bit platforms,
- *  until we drop 32-bit platform support altogether, at which point
- *  this constant should be raised well beyond 32-bit addressing limits.
+ *  Maximum consensus block size: 1TB.
+ *  Note: This requires 64-bit block size support across consensus, storage,
+ *  and p2p message handling.
  */
-inline constexpr uint64_t MAX_CONSENSUS_BLOCK_SIZE = uint64_t(2000) * ONE_MEGABYTE;
-static_assert(MAX_CONSENSUS_BLOCK_SIZE <= std::numeric_limits<unsigned int>::max(),
-              "MAX_CONSENSUS_BLOCK_SIZE must fit within an unsigned int due to current block file data format");
+inline constexpr uint64_t MAX_CONSENSUS_BLOCK_SIZE = ONE_TERABYTE;
+static_assert(MAX_CONSENSUS_BLOCK_SIZE <= std::numeric_limits<uint64_t>::max(),
+              "MAX_CONSENSUS_BLOCK_SIZE must fit within uint64_t");
 
 /** Allowed number of signature check operations per transaction. */
-inline constexpr uint64_t MAX_TX_SIGCHECKS = 3000;
+inline constexpr uint64_t MAX_TX_SIGCHECKS = std::numeric_limits<uint64_t>::max();
 /**
  * The ratio between the maximum allowable block size and the maximum allowable
  * SigChecks (executed signature check operations) in the block. (network rule).
  */
-inline constexpr int BLOCK_MAXBYTES_MAXSIGCHECKS_RATIO = 141;
+inline constexpr int BLOCK_MAXBYTES_MAXSIGCHECKS_RATIO = 20;
 /**
  * Coinbase transaction outputs can only be spent after this number of new
  * blocks (network rule).

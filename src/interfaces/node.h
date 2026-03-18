@@ -1,6 +1,6 @@
-// Copyright (c) 2018 The Bitcoin Core developers
-// Copyright (c) 2021-2022 The Bitcoin developers
-// Copyright (c) 2022 The Bitcoin Cash Node developers
+// Copyright (c) 2018 The Hatch Core developers
+// Copyright (c) 2021-2022 The Hatch developers
+// Copyright (c) 2022 The Persona Chain developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -39,7 +39,7 @@ namespace interfaces {
 class Handler;
 class Wallet;
 
-//! Top-level interface for a bitcoin node (bitcoind process).
+//! Top-level interface for a hatch node (hatchd process).
 class Node {
 public:
     virtual ~Node() {}

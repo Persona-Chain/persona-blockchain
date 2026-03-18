@@ -1,5 +1,5 @@
-// Copyright (c) 2009-2020 The Bitcoin Core developers
-// Copyright (c) 2024 The Bitcoin developers
+// Copyright (c) 2009-2020 The Hatch Core developers
+// Copyright (c) 2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -42,6 +42,6 @@ inline std::optional<T> ConsumeDeserializable(FuzzedDataProvider& fuzzed_data_pr
 [[nodiscard]]
 inline Amount ConsumeMoney(FuzzedDataProvider& fuzzed_data_provider,
                            const std::optional<Amount> &max = std::nullopt) noexcept {
-    auto val = fuzzed_data_provider.ConsumeIntegralInRange<int64_t>(0, max.value_or(MAX_MONEY) / SATOSHI);
-    return val * SATOSHI;
+    auto val = fuzzed_data_provider.ConsumeIntegralInRange<int64_t>(0, max.value_or(MAX_MONEY) / SPECK);
+    return val * SPECK;
 }

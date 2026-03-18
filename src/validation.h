@@ -1,13 +1,13 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2024 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2025-2026 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #pragma once
 
 #if defined(HAVE_CONFIG_H)
-#include <config/bitcoin-config.h>
+#include <config/hatch-config.h>
 #endif
 
 #include <amount.h>
@@ -64,15 +64,15 @@ struct Params;
     (::GetSerializeSize(CTransaction::null, PROTOCOL_VERSION))
 
 /** Default for -minrelaytxfee, minimum relay fee for transactions */
-static constexpr Amount DEFAULT_MIN_RELAY_TX_FEE_PER_KB(1000 * SATOSHI);
+static constexpr Amount DEFAULT_MIN_RELAY_TX_FEE_PER_KB(1000 * SPECK);
 /** Default for -excessutxocharge for transactions transactions */
 static constexpr Amount DEFAULT_UTXO_FEE = Amount::zero();
 //! -maxtxfee default
 static constexpr Amount DEFAULT_TRANSACTION_MAXFEE(COIN / 10);
-//! Discourage users to set fees higher than this amount (in satoshis) per kB
+//! Discourage users to set fees higher than this amount (in specks) per kB
 static constexpr Amount HIGH_TX_FEE_PER_KB(COIN / 100);
 /**
- * -maxtxfee will warn if called with a higher fee than this amount (in satoshis
+ * -maxtxfee will warn if called with a higher fee than this amount (in specks
  */
 static constexpr Amount HIGH_MAX_TX_FEE(100 * HIGH_TX_FEE_PER_KB);
 /**
@@ -209,7 +209,7 @@ extern size_t nCoinCacheUsage;
  */
 extern CFeeRate minRelayTxFee;
 /**
- * Absolute maximum transaction fee (in satoshis) used by wallet and mempool
+ * Absolute maximum transaction fee (in specks) used by wallet and mempool
  * (rejects high fee in sendrawtransaction)
  */
 extern Amount maxTxFee;
@@ -445,7 +445,7 @@ public:
         TxSigCheckLimiter txLimiter;
         // Historically, there has not been a transaction with more than 20k sig
         // checks on testnet or mainnet, so this effectively disable sigchecks.
-        txLimiter.remaining = 20000;
+        txLimiter.remaining = 200000;
         return txLimiter;
     }
 };

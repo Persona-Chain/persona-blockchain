@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2017-2023 The Bitcoin developers
+# Copyright (c) 2017-2023 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """
@@ -14,7 +14,7 @@ import re
 from test_framework.cdefs import (LEGACY_MAX_BLOCK_SIZE,
                                   DEFAULT_MAX_GENERATED_BLOCK_SIZE, MAX_CONSENSUS_BLOCK_SIZE,
                                   ONE_MEGABYTE)
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import assert_equal
 
 MAX_GENERATED_BLOCK_SIZE_ERROR = (
@@ -23,7 +23,7 @@ MAX_GENERATED_BLOCK_SIZE_ERROR = (
 INVALID_GENERATED_BLOCK_SIZE_ERROR = (
     'Invalid value specified for -blockmaxsize')
 
-class ABC_CmdLine_Test (BitcoinTestFramework):
+class ABC_CmdLine_Test (HatchTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 1
@@ -54,7 +54,7 @@ class ABC_CmdLine_Test (BitcoinTestFramework):
             DEFAULT_MAX_GENERATED_BLOCK_SIZE)])
         self.check_excessive(DEFAULT_MAX_GENERATED_BLOCK_SIZE)
         # Check for EB correctness in the subver string
-        self.check_subversion(r"/Bitcoin Cash Node:.*\(EB"
+        self.check_subversion(r"/Persona Chain:.*\(EB"
                               + str(DEFAULT_MAX_GENERATED_BLOCK_SIZE // ONE_MEGABYTE)
                               + r"\.0; .*\)/")
 
@@ -63,7 +63,7 @@ class ABC_CmdLine_Test (BitcoinTestFramework):
         self.start_node(0, self.extra_args[0] + ["-excessiveblocksize={}".format(MAX_CONSENSUS_BLOCK_SIZE)])
         self.check_excessive(MAX_CONSENSUS_BLOCK_SIZE)
         # Check for EB correctness in the subver string
-        self.check_subversion(r"/Bitcoin Cash Node:.*\(EB" + str(MAX_CONSENSUS_BLOCK_SIZE // ONE_MEGABYTE)
+        self.check_subversion(r"/Persona Chain:.*\(EB" + str(MAX_CONSENSUS_BLOCK_SIZE // ONE_MEGABYTE)
                               + r"\.0; .*\)/")
 
         self.log.info("  Attempt to set below legacy limit of 1MB - try {} bytes".format(
@@ -71,13 +71,13 @@ class ABC_CmdLine_Test (BitcoinTestFramework):
         self.stop_node(0)
         self.nodes[0].assert_start_raises_init_error(
             self.extra_args[0] + ["-excessiveblocksize={}".format(LEGACY_MAX_BLOCK_SIZE)],
-            "Error: Excessive block size must be > 1,000,000 bytes (1MB) and <= 2,000,000,000 bytes (2GB).")
+            "Error: Excessive block size must be > 1,000,000 bytes (1MB) and <= 1,000,000,000,000 bytes (1TB).")
 
-        self.log.info("  Attempt to set above limit of 2GB - try {} bytes".format(MAX_CONSENSUS_BLOCK_SIZE + 1))
+        self.log.info("  Attempt to set above limit of 1TB - try {} bytes".format(MAX_CONSENSUS_BLOCK_SIZE + 1))
         self.stop_node(0)
         self.nodes[0].assert_start_raises_init_error(
             self.extra_args[0] + ["-excessiveblocksize={}".format(MAX_CONSENSUS_BLOCK_SIZE + 1)],
-            "Error: Excessive block size must be > 1,000,000 bytes (1MB) and <= 2,000,000,000 bytes (2GB).")
+            "Error: Excessive block size must be > 1,000,000 bytes (1MB) and <= 1,000,000,000,000 bytes (1TB).")
 
         self.log.info("  Attempt to set below blockmaxsize (mining limit)")
         self.nodes[0].assert_start_raises_init_error(

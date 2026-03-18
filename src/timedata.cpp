@@ -1,10 +1,10 @@
-// Copyright (c) 2014-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2020 The Bitcoin developers
+// Copyright (c) 2014-2016 The Hatch Core developers
+// Copyright (c) 2017-2020 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #if defined(HAVE_CONFIG_H)
-#include <config/bitcoin-config.h>
+#include <config/hatch-config.h>
 #endif
 
 #include <timedata.h>
@@ -37,13 +37,13 @@ int64_t GetAdjustedTime() {
     return GetTime() + GetTimeOffset();
 }
 
-#define BITCOIN_TIMEDATA_MAX_SAMPLES 200
+#define HATCH_TIMEDATA_MAX_SAMPLES 200
 
 void AddTimeData(const CNetAddr &ip, int64_t nOffsetSample) {
     LOCK(cs_nTimeOffset);
     // Ignore duplicates
     static std::set<CNetAddr> setKnown GUARDED_BY(cs_nTimeOffset);
-    if (setKnown.size() == BITCOIN_TIMEDATA_MAX_SAMPLES) {
+    if (setKnown.size() == HATCH_TIMEDATA_MAX_SAMPLES) {
         return;
     }
     if (!setKnown.insert(ip).second) {
@@ -51,7 +51,7 @@ void AddTimeData(const CNetAddr &ip, int64_t nOffsetSample) {
     }
 
     // Add data
-    static CMedianFilter<int64_t> vTimeOffsets GUARDED_BY(cs_nTimeOffset) {BITCOIN_TIMEDATA_MAX_SAMPLES, 0};
+    static CMedianFilter<int64_t> vTimeOffsets GUARDED_BY(cs_nTimeOffset) {HATCH_TIMEDATA_MAX_SAMPLES, 0};
     vTimeOffsets.input(nOffsetSample);
     LogPrint(BCLog::NET,
              "added time data, samples %d, offset %+d (%+d minutes)\n",

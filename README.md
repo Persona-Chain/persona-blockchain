@@ -1,36 +1,36 @@
-Bitcoin Cash Node
+Persona Chain
 =================
 
-The goal of Bitcoin Cash Node is to create sound money that is usable by everyone
+The goal of Persona Chain is to create sound money that is usable by everyone
 in the world. We believe this is a civilization-changing technology which will
 dramatically increase human flourishing, freedom, and prosperity. The project
 aims to achieve this goal by implementing a series of optimizations and
 protocol upgrades that will enable peer-to-peer digital cash to scale many
 orders of magnitude beyond current limits.
 
-What is Bitcoin Cash?
+What is Hatch Cash?
 ---------------------
 
-Bitcoin Cash is a digital currency that enables instant payments to anyone,
+Persona Chain is a digital currency that enables instant payments to anyone,
 anywhere in the world. It uses peer-to-peer technology to operate with no
 central authority: managing transactions and issuing money are carried out
-collectively by the network. Bitcoin Cash is a descendant of Bitcoin. It became
-a separate currency from the version supported by Bitcoin Core when the two
-split on August 1, 2017. Bitcoin Cash and the Bitcoin Core version of Bitcoin
+collectively by the network. Persona Chain is a descendant of Hatch. It became
+a separate currency from the version supported by Hatch Core when the two
+split on August 1, 2017. Persona Chain and the Hatch Core version of Hatch
 share the same transaction history up until the split.
 
-What is Bitcoin Cash Node?
+What is Persona Chain?
 --------------------------
 
-[Bitcoin Cash Node](https://www.bitcoincashnode.org) is the name of open-source
-software which enables the use of Bitcoin Cash. It is a descendant of the
-[Bitcoin Core](https://bitcoincore.org) and [Bitcoin ABC](https://www.bitcoinabc.org)
+[Persona Chain](https://www.personachain.org) is the name of open-source
+software which enables the use of Hatch Cash. It is a descendant of the
+[Hatch Core](https://hatchcore.org) and [Hatch ABC](https://www.hatchabc.org)
 software projects.
 
 License
 -------
 
-Bitcoin Cash Node is released under the terms of the MIT license. See
+Persona Chain is released under the terms of the MIT license. See
 [COPYING](COPYING) for more information or see
 [https://opensource.org/licenses/MIT](https://opensource.org/licenses/MIT).
 
@@ -42,12 +42,12 @@ Bernard.
 Development Process
 -------------------
 
-Bitcoin Cash Node development takes place at [https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node](https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node)
+Persona Chain development takes place at [https://gitlab.com/hatch-cash-node/hatch-cash-node](https://gitlab.com/hatch-cash-node/hatch-cash-node)
 
-There is also a source-only mirror of Bitcoin Cash Node on Github at [https://github.com/bitcoin-cash-node/bitcoin-cash-node](https://github.com/bitcoin-cash-node/bitcoin-cash-node).
+There is also a source-only mirror of Persona Chain on Github at [https://github.com/hatch-cash-node/hatch-cash-node](https://github.com/hatch-cash-node/hatch-cash-node).
 
-If you would like to contribute, please read our [contribution guide](https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node/-/blob/master/CONTRIBUTING.md) and feel
-free to contact us directly at [bitcoincashnode.slack.com](https://bitcoincashnode.slack.com) or [t.me/bitcoincashnode](https://t.me/bitcoincashnode).
+If you would like to contribute, please read our [contribution guide](https://gitlab.com/hatch-cash-node/hatch-cash-node/-/blob/master/CONTRIBUTING.md) and feel
+free to contact us directly at [personachain.slack.com](https://personachain.slack.com) or [t.me/personachain](https://t.me/personachain).
 
 Disclosure Policy
 -----------------

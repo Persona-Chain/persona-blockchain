@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2023 The Bitcoin developers
+# Copyright (c) 2023 The Hatch developers
 
 """The contents of this file mainly match what's on the C++ side in src/consensus/abla.*."""
 

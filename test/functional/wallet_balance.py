@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2018 The Bitcoin Core developers
+# Copyright (c) 2018 The Hatch Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test the wallet balance RPC methods."""
@@ -7,7 +7,7 @@ from test_framework.util import (
     assert_equal,
     assert_raises_rpc_error,
 )
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from decimal import Decimal
 
 RANDOM_COINBASE_ADDRESS = 'mneYUmWYsuk7kySiURxCi3AGxrAqZxLgPZ'
@@ -42,7 +42,7 @@ def create_transactions(node, address, amt, fees):
     return txs
 
 
-class WalletTest(BitcoinTestFramework):
+class WalletTest(HatchTestFramework):
     def set_test_params(self):
         self.num_nodes = 2
         self.setup_clean_chain = True
@@ -114,7 +114,7 @@ class WalletTest(BitcoinTestFramework):
         assert_equal(self.nodes[1].getunconfirmedbalance(), Decimal('0'))
 
         # In the original Core version of this test, Node 1 would've bumped
-        # the fee by 0.01 here to resend, but this is BCH, so it has 0.01 BCH
+        # the fee by 0.01 here to resend, but this is PSN, so it has 0.01 PSN
         # left to spend on goods and services
         self.sync_all()
 

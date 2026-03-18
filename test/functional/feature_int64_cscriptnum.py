@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2021-2022 The Bitcoin developers
+# Copyright (c) 2021-2022 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """
@@ -47,7 +47,7 @@ from test_framework.script import (
     SIGHASH_FORKID,
     SignatureHashForkId,
 )
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import assert_equal
 
 # Overflow failure
@@ -59,7 +59,7 @@ IMPOSSIBLE_ENCODING_ERROR = 'mandatory-script-verify-flag-failed (The requested 
 INVALID_STACK_OPERATION = 'mandatory-script-verify-flag-failed (Operation not valid with the current stack size)'
 
 
-class Int64CScriptNum(BitcoinTestFramework):
+class Int64CScriptNum(HatchTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 1

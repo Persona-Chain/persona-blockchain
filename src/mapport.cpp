@@ -1,10 +1,10 @@
-// Copyright (c) 2011-2020 The Bitcoin Core developers
-// Copyright (c) 2024 The Bitcoin Cash Node developers
+// Copyright (c) 2011-2020 The Hatch Core developers
+// Copyright (c) 2024 The Persona Chain developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #if defined(HAVE_CONFIG_H)
-#include <config/bitcoin-config.h>
+#include <config/hatch-config.h>
 #endif
 
 #include <mapport.h>

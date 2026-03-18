@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2013-2017 The Bitcoin Core developers
+# Copyright (c) 2013-2017 The Hatch Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 #
@@ -35,12 +35,12 @@ PATTERN_ONION = re.compile(
     r"^([abcdefghijklmnopqrstuvwxyz234567]{56}\.onion):(\d+)$")
 
 # Used to only select nodes with a user agent string compatible with the
-# Bitcoin Cash specification.
+# Persona Chain specification.
 PATTERN_AGENT = re.compile(
-    r"^(/Bitcoin Cash Node:2[567]\.(\d+)\.(\d+)[^/]*/"
+    r"^(/Persona Chain:2[567]\.(\d+)\.(\d+)[^/]*/"
     r"|/kth-bch:0\.3[2-9]\.(\d+)[^/]*/"
-    r"|/Bitcoin Verde:2\.4\.(\d+)[^/]*/"
-    r"|/BCH Unlimited:2\.(\d+)\.(\d+)[^/]*/)")
+    r"|/Hatch Verde:2\.4\.(\d+)[^/]*/"
+    r"|/PSN HUB:2\.(\d+)\.(\d+)[^/]*/)")
 
 
 def parseline(line):
@@ -206,7 +206,7 @@ def main():
     ips.sort(key=lambda x:
              (x['uptime'], x['lastsuccess'], x['ip']), reverse=True)
 
-    # Filter out hosts with multiple bitcoin ports, these are likely abusive
+    # Filter out hosts with multiple hatch ports, these are likely abusive
     ips = filtermultiport(ips)
 
     # Look up ASNs and limit results, both per ASN and globally.

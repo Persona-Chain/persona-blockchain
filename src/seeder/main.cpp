@@ -1,4 +1,4 @@
-// Copyright (c) 2017-2024 The Bitcoin developers
+// Copyright (c) 2025-2026 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -8,7 +8,7 @@
 #include <logging.h>
 #include <protocol.h>
 #include <random.h>
-#include <seeder/bitcoin.h>
+#include <seeder/hatch.h>
 #include <seeder/db.h>
 #include <seeder/dns.h>
 #include <seeder/util.h>
@@ -86,7 +86,7 @@ public:
                 PACKAGE_NAME " Seeder " + FormatFullVersion() + "\n";
             if (HelpRequested(gArgs)) {
                 strUsage +=
-                    "\nUsage:  bitcoin-seeder -host=<host> -ns=<ns> "
+                    "\nUsage:  hatch-seeder -host=<host> -ns=<ns> "
                     "[-mbox=<mbox>] [-threads=<threads>] [-port=<port>]\n\n" +
                     gArgs.GetHelpMessage();
             }

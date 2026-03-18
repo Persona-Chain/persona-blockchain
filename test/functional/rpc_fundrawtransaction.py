@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-# Copyright (c) 2014-2019 The Bitcoin Core developers
-# Copyright (c) 2021 The Bitcoin developers
+# Copyright (c) 2014-2019 The Hatch Core developers
+# Copyright (c) 2021 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 from decimal import Decimal
 
 from test_framework.messages import CTransaction, FromHex
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import (
     assert_equal,
     assert_fee_amount,
@@ -27,7 +27,7 @@ def get_unspent(listunspent, amount):
         'Could not find unspent with amount={}'.format(amount))
 
 
-class RawTransactionsTest(BitcoinTestFramework):
+class RawTransactionsTest(HatchTestFramework):
     def set_test_params(self):
         self.num_nodes = 4
         self.setup_clean_chain = True
@@ -260,7 +260,7 @@ class RawTransactionsTest(BitcoinTestFramework):
         assert_equal(utx['txid'], dec_tx['vin'][0]['txid'])
 
         assert_raises_rpc_error(
-            -5, "changeAddress must be a valid Bitcoin Cash address",
+            -5, "changeAddress must be a valid Persona Chain address",
             self.nodes[2].fundrawtransaction, rawTx, {'changeAddress': 'foobar'})
 
         #
@@ -498,7 +498,7 @@ class RawTransactionsTest(BitcoinTestFramework):
         mSigObj = self.nodes[2].addmultisigaddress(
             2, [addr1Obj['pubkey'], addr2Obj['pubkey']])['address']
 
-        # send 1.2 BCH to msig addr
+        # send 1.2 PSN to msig addr
         txId = self.nodes[0].sendtoaddress(mSigObj, 1.2)
         self.sync_all()
         self.generate(self.nodes[1], 1)
@@ -729,7 +729,7 @@ class RawTransactionsTest(BitcoinTestFramework):
             rawTx, {"feeRate": 10 * min_relay_tx_fee})
         # allow this transaction to be underfunded by 10 bytes.  This is due
         # to the first transaction possibly being overfunded by up to .9
-        # satoshi due to  fee ceilings being used.
+        # speckdue to  fee ceilings being used.
         assert_fee_amount(
             result3['fee'], FromHex(CTransaction(), result3['hex']).billable_size(), 10 * result_fee_rate, 10)
 
@@ -817,7 +817,7 @@ class RawTransactionsTest(BitcoinTestFramework):
         assert_equal(share[2], share[3])
 
         # output 0 takes at least as much share of the fee, and no more than 2
-        # satoshis more, than outputs 2 and 3
+        # specks more, than outputs 2 and 3
         assert_greater_than_or_equal(share[0], share[2])
         assert_greater_than_or_equal(share[2] + Decimal(2e-8), share[0])
 

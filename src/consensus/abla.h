@@ -1,4 +1,4 @@
-// Copyright (c) 2023 The Bitcoin developers
+// Copyright (c) 2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -14,10 +14,10 @@
 
 /// ABLA, the Adaptive Blocksize-Limit Algorithm
 ///
-/// Algorithm and data types for dynamically adjusting the block size limit permitted on the Bitcoin Cash
+/// Algorithm and data types for dynamically adjusting the block size limit permitted on the Hatch Cash
 /// network.
 ///
-/// Originally written by bitcoincashautist but adapted to C++ and to fit into the BCHN sources by Calin Culianu.
+/// Originally written by personaautist but adapted to C++ and to fit into the BCHN sources by Calin Culianu.
 namespace abla {
 
 /// Algorithm configuration -- this should be a part of a chain's consensus params.
@@ -82,7 +82,7 @@ public:
     State(const Config &config, uint64_t blkSize)
         : blockSize(blkSize), controlBlockSize(config.epsilon0), elasticBufferSize(config.beta0) {}
 
-    /// Get the block size limit for this block -- note this is capped at MAX_CONSENSUS_BLOCK_SIZE == 2GB unless
+    /// Get the block size limit for this block -- note this is capped at MAX_CONSENSUS_BLOCK_SIZE (1TB) unless
     /// `disable2GBCap` is set to true.
     uint64_t GetBlockSizeLimit(bool disable2GBCap = false) const {
         if (disable2GBCap) {

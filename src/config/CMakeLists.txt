@@ -1,4 +1,4 @@
-# Copyright (c) 2017-2021 The Bitcoin developers
+# Copyright (c) 2017-2021 The Hatch developers
 
 # This generates config.h which provides numerous defines
 # about the state of the plateform we are building on.
@@ -9,9 +9,9 @@ include(CheckCXXSourceCompiles)
 include(CheckCXXCompilerFlag)
 
 # Version
-set(CLIENT_VERSION_MAJOR ${bitcoin-cash-node_VERSION_MAJOR})
-set(CLIENT_VERSION_MINOR ${bitcoin-cash-node_VERSION_MINOR})
-set(CLIENT_VERSION_REVISION ${bitcoin-cash-node_VERSION_PATCH})
+set(CLIENT_VERSION_MAJOR ${hatch-cash-node_VERSION_MAJOR})
+set(CLIENT_VERSION_MINOR ${hatch-cash-node_VERSION_MINOR})
+set(CLIENT_VERSION_REVISION ${hatch-cash-node_VERSION_PATCH})
 
 option(CLIENT_VERSION_IS_RELEASE "Build a release version" OFF)
 
@@ -219,14 +219,14 @@ else()
 endif()
 
 # Activate wallet
-set(ENABLE_WALLET ${BUILD_BITCOIN_WALLET})
+set(ENABLE_WALLET ${BUILD_HATCH_WALLET})
 
 # Activate ZeroMQ
-set(ENABLE_ZMQ ${BUILD_BITCOIN_ZMQ})
+set(ENABLE_ZMQ ${BUILD_HATCH_ZMQ})
 
 # Try to find libqrencode
 # Only used in the wallet GUI
-if(ENABLE_QRCODE AND BUILD_BITCOIN_WALLET AND BUILD_BITCOIN_QT)
+if(ENABLE_QRCODE AND BUILD_HATCH_WALLET AND BUILD_HATCH_QT)
 	set(USE_QRCODE 1 CACHE INTERNAL "QR code is enabled")
 endif()
 
@@ -255,4 +255,4 @@ if(ENABLE_DBUS_NOTIFICATIONS)
 endif()
 
 # Generate the config
-configure_file(bitcoin-config.h.cmake.in bitcoin-config.h ESCAPE_QUOTES)
+configure_file(hatch-config.h.cmake.in hatch-config.h ESCAPE_QUOTES)

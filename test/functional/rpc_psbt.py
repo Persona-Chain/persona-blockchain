@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2018 The Bitcoin Core developers
+# Copyright (c) 2018 The Hatch Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test the Partially Signed Transaction RPCs.
@@ -8,7 +8,7 @@
 import json
 import os
 
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import (
     assert_equal,
     assert_raises_rpc_error,
@@ -19,7 +19,7 @@ from test_framework.util import (
 # Create one-input, one-output, no-fee transaction:
 
 
-class PSBTTest(BitcoinTestFramework):
+class PSBTTest(HatchTestFramework):
 
     def set_test_params(self):
         self.setup_clean_chain = False
@@ -249,10 +249,10 @@ class PSBTTest(BitcoinTestFramework):
         self.nodes[0].decodepsbt(psbt['psbt'])
 
 
-class BCHNIssue440Test (BitcoinTestFramework):
+class BCHNIssue440Test (HatchTestFramework):
     '''
     Regression test for bugfix (backport of D6029, D6030) for BCHN issue #440
-    https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node/-/issues/440
+    https://gitlab.com/hatch-cash-node/hatch-cash-node/-/issues/440
     '''
     def set_test_params(self):
         self.num_nodes = 2
@@ -311,7 +311,7 @@ class BCHNIssue440Test (BitcoinTestFramework):
             assert_equal(address_assert['timestamp'], timestamp)
             assert_equal(address_assert['ischange'], False)
 
-        # Fund the first address with 0.5 BCH
+        # Fund the first address with 0.5 PSN
         self.nodes[1].sendtoaddress(node0_address1['address'], 0.5)
 
         # Mine it, check blockchain state on both nodes

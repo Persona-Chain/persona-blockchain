@@ -1,5 +1,5 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2021-2024 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2021-2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -34,7 +34,7 @@ BOOST_AUTO_TEST_CASE(MempoolRemoveTest) {
     txParent.vout.resize(3);
     for (int i = 0; i < 3; i++) {
         txParent.vout[i].scriptPubKey = CScript() << OP_11 << OP_EQUAL;
-        txParent.vout[i].nValue = 33000 * SATOSHI;
+        txParent.vout[i].nValue = 33000 * SPECK;
     }
     CMutableTransaction txChild[3];
     for (int i = 0; i < 3; i++) {
@@ -43,7 +43,7 @@ BOOST_AUTO_TEST_CASE(MempoolRemoveTest) {
         txChild[i].vin[0].prevout = COutPoint(txParent.GetId(), i);
         txChild[i].vout.resize(1);
         txChild[i].vout[0].scriptPubKey = CScript() << OP_11 << OP_EQUAL;
-        txChild[i].vout[0].nValue = 11000 * SATOSHI;
+        txChild[i].vout[0].nValue = 11000 * SPECK;
     }
     CMutableTransaction txGrandChild[3];
     for (int i = 0; i < 3; i++) {
@@ -52,7 +52,7 @@ BOOST_AUTO_TEST_CASE(MempoolRemoveTest) {
         txGrandChild[i].vin[0].prevout = COutPoint(txChild[i].GetId(), 0);
         txGrandChild[i].vout.resize(1);
         txGrandChild[i].vout[0].scriptPubKey = CScript() << OP_11 << OP_EQUAL;
-        txGrandChild[i].vout[0].nValue = 11000 * SATOSHI;
+        txGrandChild[i].vout[0].nValue = 11000 * SPECK;
     }
 
     CTxMemPool testPool;
@@ -118,7 +118,7 @@ BOOST_AUTO_TEST_CASE(MempoolClearTest) {
     txParent.vout.resize(3);
     for (int i = 0; i < 3; i++) {
         txParent.vout[i].scriptPubKey = CScript() << OP_11 << OP_EQUAL;
-        txParent.vout[i].nValue = 33000 * SATOSHI;
+        txParent.vout[i].nValue = 33000 * SPECK;
     }
 
     CTxMemPool testPool;
@@ -183,7 +183,7 @@ BOOST_AUTO_TEST_CASE(MempoolIndexingTest) {
     tx2.vout.resize(1);
     tx2.vout[0].scriptPubKey = CScript() << OP_11 << OP_EQUAL;
     tx2.vout[0].nValue = 2 * COIN;
-    pool.addUnchecked(entry.Fee(20000 * SATOSHI).FromTx(tx2));
+    pool.addUnchecked(entry.Fee(20000 * SPECK).FromTx(tx2));
 
     /* lowest fee */
     CMutableTransaction tx3 = CMutableTransaction();
@@ -197,15 +197,15 @@ BOOST_AUTO_TEST_CASE(MempoolIndexingTest) {
     tx4.vout.resize(1);
     tx4.vout[0].scriptPubKey = CScript() << OP_11 << OP_EQUAL;
     tx4.vout[0].nValue = 6 * COIN;
-    pool.addUnchecked(entry.Fee(15000 * SATOSHI).FromTx(tx4));
+    pool.addUnchecked(entry.Fee(15000 * SPECK).FromTx(tx4));
 
     /* equal fee rate to tx1, but arrived later to the mempool */
     CMutableTransaction tx5 = CMutableTransaction();
     tx5.vout.resize(1);
     tx5.vout[0].scriptPubKey = CScript() << OP_11 << OP_EQUAL;
     tx5.vout[0].nValue = 11 * COIN;
-    pool.addUnchecked(entry.Fee(10000 * SATOSHI).Time(100).FromTx(tx1));
-    pool.addUnchecked(entry.Fee(10000 * SATOSHI).Time(200).FromTx(tx5));
+    pool.addUnchecked(entry.Fee(10000 * SPECK).Time(100).FromTx(tx1));
+    pool.addUnchecked(entry.Fee(10000 * SPECK).Time(200).FromTx(tx5));
     BOOST_CHECK_EQUAL(pool.size(), 5UL);
 
     std::vector<std::string> sortedOrder;
@@ -230,7 +230,7 @@ BOOST_AUTO_TEST_CASE(MempoolSizeLimitTest) {
     tx1.vout.resize(1);
     tx1.vout[0].scriptPubKey = CScript() << OP_1 << OP_EQUAL;
     tx1.vout[0].nValue = 10 * COIN;
-    pool.addUnchecked(entry.Fee(10000 * SATOSHI).FromTx(tx1));
+    pool.addUnchecked(entry.Fee(10000 * SPECK).FromTx(tx1));
 
     CMutableTransaction tx2 = CMutableTransaction();
     tx2.vin.resize(1);
@@ -238,7 +238,7 @@ BOOST_AUTO_TEST_CASE(MempoolSizeLimitTest) {
     tx2.vout.resize(1);
     tx2.vout[0].scriptPubKey = CScript() << OP_2 << OP_EQUAL;
     tx2.vout[0].nValue = 10 * COIN;
-    pool.addUnchecked(entry.Fee(5000 * SATOSHI).FromTx(tx2));
+    pool.addUnchecked(entry.Fee(5000 * SPECK).FromTx(tx2));
 
     // should do nothing
     pool.TrimToSize(pool.DynamicMemoryUsage());
@@ -258,7 +258,7 @@ BOOST_AUTO_TEST_CASE(MempoolSizeLimitTest) {
     tx3.vout.resize(1);
     tx3.vout[0].scriptPubKey = CScript() << OP_3 << OP_EQUAL;
     tx3.vout[0].nValue = 10 * COIN;
-    pool.addUnchecked(entry.Fee(20000 * SATOSHI).FromTx(tx3));
+    pool.addUnchecked(entry.Fee(20000 * SPECK).FromTx(tx3));
 
     // tx2 should be removed, tx3 is a child of tx2, so it should be removed
     // even though it has highest fee.
@@ -280,7 +280,7 @@ BOOST_AUTO_TEST_CASE(MempoolSizeLimitTest) {
 
     // maxFeeRateRemoved was set by the transaction with the highest fee,
     // that was not removed because it was a child of another tx.
-    CFeeRate maxFeeRateRemoved(10000 * SATOSHI,
+    CFeeRate maxFeeRateRemoved(10000 * SPECK,
                                CTransaction(tx1).GetTotalSize());
     BOOST_CHECK_EQUAL(pool.GetMinFee(1).GetFeePerK(),
                       maxFeeRateRemoved.GetFeePerK() + feeIncrement);
@@ -333,10 +333,10 @@ BOOST_AUTO_TEST_CASE(MempoolSizeLimitTest) {
     tx7.vout[1].scriptPubKey = CScript() << OP_7 << OP_EQUAL;
     tx7.vout[1].nValue = 10 * COIN;
 
-    pool.addUnchecked(entry.Fee(7000 * SATOSHI).FromTx(tx4));
-    pool.addUnchecked(entry.Fee(1000 * SATOSHI).FromTx(tx5));
-    pool.addUnchecked(entry.Fee(1100 * SATOSHI).FromTx(tx6));
-    pool.addUnchecked(entry.Fee(9000 * SATOSHI).FromTx(tx7));
+    pool.addUnchecked(entry.Fee(7000 * SPECK).FromTx(tx4));
+    pool.addUnchecked(entry.Fee(1000 * SPECK).FromTx(tx5));
+    pool.addUnchecked(entry.Fee(1100 * SPECK).FromTx(tx6));
+    pool.addUnchecked(entry.Fee(9000 * SPECK).FromTx(tx7));
 
     // we only require this to remove, at max, 2 txn, because it's not clear
     // what we're really optimizing for aside from that
@@ -346,9 +346,9 @@ BOOST_AUTO_TEST_CASE(MempoolSizeLimitTest) {
     BOOST_CHECK(!pool.exists(tx7.GetId()));
 
     if (!pool.exists(tx5.GetId())) {
-        pool.addUnchecked(entry.Fee(1000 * SATOSHI).FromTx(tx5));
+        pool.addUnchecked(entry.Fee(1000 * SPECK).FromTx(tx5));
     }
-    pool.addUnchecked(entry.Fee(9000 * SATOSHI).FromTx(tx7));
+    pool.addUnchecked(entry.Fee(9000 * SPECK).FromTx(tx7));
 
     // should maximize mempool size by only removing 5/7
     pool.TrimToSize(pool.DynamicMemoryUsage() / 2);
@@ -357,8 +357,8 @@ BOOST_AUTO_TEST_CASE(MempoolSizeLimitTest) {
     BOOST_CHECK(pool.exists(tx6.GetId()));
     BOOST_CHECK(!pool.exists(tx7.GetId()));
 
-    pool.addUnchecked(entry.Fee(1000 * SATOSHI).FromTx(tx5));
-    pool.addUnchecked(entry.Fee(9000 * SATOSHI).FromTx(tx7));
+    pool.addUnchecked(entry.Fee(1000 * SPECK).FromTx(tx5));
+    pool.addUnchecked(entry.Fee(9000 * SPECK).FromTx(tx7));
 
     std::vector<CTransactionRef> vtx;
     SetMockTime(42);
@@ -377,11 +377,11 @@ BOOST_AUTO_TEST_CASE(MempoolSizeLimitTest) {
 
     // GetMinFee ceils the value, in this case, we also need to do so.
     const int64_t expectedMinFee = std::ceil(
-            static_cast<double>(((maxFeeRateRemoved.GetFeePerK() + feeIncrement) / SATOSHI) / 4.0));
+            static_cast<double>(((maxFeeRateRemoved.GetFeePerK() + feeIncrement) / SPECK) / 4.0));
 
      BOOST_CHECK_EQUAL(
          pool.GetMinFee(pool.DynamicMemoryUsage() * 5 / 2).GetFeePerK(),
-         expectedMinFee * SATOSHI);
+         expectedMinFee * SPECK);
     // ... with a 1/2 halflife when mempool is < 1/2 its target size
 
     SetMockTime(42 + 2 * CTxMemPool::ROLLING_FEE_HALFLIFE +
@@ -389,7 +389,7 @@ BOOST_AUTO_TEST_CASE(MempoolSizeLimitTest) {
                 CTxMemPool::ROLLING_FEE_HALFLIFE / 4);
     BOOST_CHECK_EQUAL(
         pool.GetMinFee(pool.DynamicMemoryUsage() * 9 / 2).GetFeePerK(),
-        (maxFeeRateRemoved.GetFeePerK() + feeIncrement) / 8 + SATOSHI);
+        (maxFeeRateRemoved.GetFeePerK() + feeIncrement) / 8 + SPECK);
     // ... with a 1/4 halflife when mempool is < 1/4 its target size
 
     SetMockTime(0);
@@ -421,7 +421,7 @@ BOOST_AUTO_TEST_CASE(TestImportMempool) {
     // Construct a chain of 5 transactions
     for (int i = 0; i < 5; i++) {
         chainedTxn[i].vin.emplace_back(lastOutpoint);
-        chainedTxn[i].vout.emplace_back(10 * SATOSHI, CScript() << OP_TRUE);
+        chainedTxn[i].vout.emplace_back(10 * SPECK, CScript() << OP_TRUE);
         correctlyOrderedIds.push_back(chainedTxn[i].GetId());
         lastOutpoint = COutPoint(correctlyOrderedIds[i], 0);
     }
@@ -563,7 +563,7 @@ BOOST_AUTO_TEST_CASE(MempoolAncestryTests) {
     // [tx1]
     //
     CTransactionRef tx1 = make_tx(/* output_values */ {10 * COIN});
-    pool.addUnchecked(entry.Fee(10000 * SATOSHI).FromTx(tx1));
+    pool.addUnchecked(entry.Fee(10000 * SPECK).FromTx(tx1));
 
     // Ancestors / descendants should be 1 / 1 (itself / itself)
     pool.GetTransactionAncestry_deprecated_slow(tx1->GetId(), ancestors, descendants);
@@ -576,7 +576,7 @@ BOOST_AUTO_TEST_CASE(MempoolAncestryTests) {
     //
     CTransactionRef tx2 =
         make_tx(/* output_values */ {495 * CENT, 5 * COIN}, /* inputs */ {tx1});
-    pool.addUnchecked(entry.Fee(10000 * SATOSHI).FromTx(tx2));
+    pool.addUnchecked(entry.Fee(10000 * SPECK).FromTx(tx2));
 
     // Ancestors / descendants should be:
     // transaction  ancestors   descendants
@@ -596,7 +596,7 @@ BOOST_AUTO_TEST_CASE(MempoolAncestryTests) {
     //
     CTransactionRef tx3 = make_tx(/* output_values */ {290 * CENT, 200 * CENT},
                                   /* inputs */ {tx2});
-    pool.addUnchecked(entry.Fee(10000 * SATOSHI).FromTx(tx3));
+    pool.addUnchecked(entry.Fee(10000 * SPECK).FromTx(tx3));
 
     // Ancestors / descendants should be:
     // transaction  ancestors   descendants
@@ -622,7 +622,7 @@ BOOST_AUTO_TEST_CASE(MempoolAncestryTests) {
     //
     CTransactionRef tx4 = make_tx(/* output_values */ {290 * CENT, 250 * CENT},
                                   /* inputs */ {tx2}, /* input_indices */ {1});
-    pool.addUnchecked(entry.Fee(10000 * SATOSHI).FromTx(tx4));
+    pool.addUnchecked(entry.Fee(10000 * SPECK).FromTx(tx4));
 
     // Ancestors / descendants should be:
     // transaction  ancestors   descendants
@@ -662,14 +662,14 @@ BOOST_AUTO_TEST_CASE(MempoolAncestryTests) {
                           ? std::vector<CTransactionRef>{*ty[i - 1]}
                           : std::vector<CTransactionRef>{});
         v -= 50 * CENT;
-        pool.addUnchecked(entry.Fee(10000 * SATOSHI).FromTx(tyi));
+        pool.addUnchecked(entry.Fee(10000 * SPECK).FromTx(tyi));
         pool.GetTransactionAncestry_deprecated_slow(tyi->GetId(), ancestors, descendants);
         BOOST_CHECK_EQUAL(ancestors, i + 1);
         BOOST_CHECK_EQUAL(descendants, i + 1);
     }
     CTransactionRef ty6 =
         make_tx(/* output_values */ {5 * COIN}, /* inputs */ {tx3, ty5});
-    pool.addUnchecked(entry.Fee(10000 * SATOSHI).FromTx(ty6));
+    pool.addUnchecked(entry.Fee(10000 * SPECK).FromTx(ty6));
 
     // Ancestors / descendants should be:
     // transaction  ancestors           descendants
@@ -729,10 +729,10 @@ BOOST_AUTO_TEST_CASE(MempoolAncestryTests) {
     td = make_tx(/* output_values */ {6 * COIN}, /* inputs */ {tb, tc},
                  /* input_indices */ {0, 0});
     pool.clear();
-    pool.addUnchecked(entry.Fee(10000 * SATOSHI).FromTx(ta));
-    pool.addUnchecked(entry.Fee(10000 * SATOSHI).FromTx(tb));
-    pool.addUnchecked(entry.Fee(10000 * SATOSHI).FromTx(tc));
-    pool.addUnchecked(entry.Fee(10000 * SATOSHI).FromTx(td));
+    pool.addUnchecked(entry.Fee(10000 * SPECK).FromTx(ta));
+    pool.addUnchecked(entry.Fee(10000 * SPECK).FromTx(tb));
+    pool.addUnchecked(entry.Fee(10000 * SPECK).FromTx(tc));
+    pool.addUnchecked(entry.Fee(10000 * SPECK).FromTx(td));
 
     // Ancestors / descendants should be:
     // transaction  ancestors           descendants
@@ -769,21 +769,21 @@ BOOST_AUTO_TEST_CASE(GetModifiedFeeRateTest) {
 
     TestMemPoolEntryHelper entry;
 
-    auto entryNormal = entry.Fee(1000 * SATOSHI).FromTx(tx);
-    BOOST_CHECK_EQUAL(1000 * SATOSHI,
+    auto entryNormal = entry.Fee(1000 * SPECK).FromTx(tx);
+    BOOST_CHECK_EQUAL(1000 * SPECK,
                       entryNormal.GetModifiedFeeRate().GetFee(1000));
 
     // Add modified fee
-    CTxMemPoolEntry entryFeeModified = entry.Fee(1000 * SATOSHI).FromTx(tx);
-    entryFeeModified.UpdateFeeDelta(1000 * SATOSHI);
-    BOOST_CHECK_EQUAL(2000 * SATOSHI,
+    CTxMemPoolEntry entryFeeModified = entry.Fee(1000 * SPECK).FromTx(tx);
+    entryFeeModified.UpdateFeeDelta(1000 * SPECK);
+    BOOST_CHECK_EQUAL(2000 * SPECK,
                       entryFeeModified.GetModifiedFeeRate().GetFee(1000));
 
     // Excessive sigchecks count "modifies" size
-    CTxMemPoolEntry entrySizeModified = entry.Fee(1000 * SATOSHI)
+    CTxMemPoolEntry entrySizeModified = entry.Fee(1000 * SPECK)
                                              .SigChecks(2000 / DEFAULT_BYTES_PER_SIGCHECK)
                                              .FromTx(tx);
-    BOOST_CHECK_EQUAL(500 * SATOSHI,
+    BOOST_CHECK_EQUAL(500 * SPECK,
                       entrySizeModified.GetModifiedFeeRate().GetFee(1000));
 }
 
@@ -803,27 +803,27 @@ BOOST_AUTO_TEST_CASE(CompareTxMemPoolEntryByModifiedFeeRateTest) {
     auto After = [&compare](const auto &A, const auto &B) { return compare(B, A) && !compare(A, B); };
 
     // If the fees are the same, higher TxId and lowed TxId should compare equal
-    BOOST_CHECK(Equal(MkEntry().Fee(100 * SATOSHI).FromTx(a),
-                      MkEntry().Fee(100 * SATOSHI).FromTx(b)));
+    BOOST_CHECK(Equal(MkEntry().Fee(100 * SPECK).FromTx(a),
+                      MkEntry().Fee(100 * SPECK).FromTx(b)));
     // Earlier topological id, same fee, should sort before
-    BOOST_CHECK(Before(MkEntry().Fee(100 * SATOSHI).EntryId(1).FromTx(a),
-                       MkEntry().Fee(100 * SATOSHI).EntryId(2).FromTx(b)));
+    BOOST_CHECK(Before(MkEntry().Fee(100 * SPECK).EntryId(1).FromTx(a),
+                       MkEntry().Fee(100 * SPECK).EntryId(2).FromTx(b)));
     // Smaller fee, later topoligical id sorts after
-    BOOST_CHECK(After(MkEntry().Fee(100 * SATOSHI).EntryId(2).FromTx(a),
-                      MkEntry().Fee(101 * SATOSHI).EntryId(1).FromTx(b)));
+    BOOST_CHECK(After(MkEntry().Fee(100 * SPECK).EntryId(2).FromTx(a),
+                      MkEntry().Fee(101 * SPECK).EntryId(1).FromTx(b)));
 
     // Higher fee should be the correct order, even if topological id is after
-    BOOST_CHECK(Before(MkEntry().Fee(101 * SATOSHI).EntryId(2).FromTx(a),
-                       MkEntry().Fee(100 * SATOSHI).EntryId(1).FromTx(b)));
+    BOOST_CHECK(Before(MkEntry().Fee(101 * SPECK).EntryId(2).FromTx(a),
+                       MkEntry().Fee(100 * SPECK).EntryId(1).FromTx(b)));
 
     // Same with fee delta.
-    CTxMemPoolEntry entryA = MkEntry().Fee(100 * SATOSHI).FromTx(a);
-    CTxMemPoolEntry entryB = MkEntry().Fee(200 * SATOSHI).FromTx(b);
+    CTxMemPoolEntry entryA = MkEntry().Fee(100 * SPECK).FromTx(a);
+    CTxMemPoolEntry entryB = MkEntry().Fee(200 * SPECK).FromTx(b);
     // .. A and B have same modified fee, order should be considered "equal"
-    entryA.UpdateFeeDelta(100 * SATOSHI);
+    entryA.UpdateFeeDelta(100 * SPECK);
     BOOST_CHECK(Equal(entryA, entryB));
     // .. B has higher modified fee.
-    entryB.UpdateFeeDelta(1 * SATOSHI);
+    entryB.UpdateFeeDelta(1 * SPECK);
     BOOST_CHECK(After(entryA, entryB));
 }
 

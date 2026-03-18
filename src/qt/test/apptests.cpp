@@ -1,5 +1,5 @@
-// Copyright (c) 2018 The Bitcoin Core developers
-// Copyright (c) 2019-2023 The Bitcoin developers
+// Copyright (c) 2018 The Hatch Core developers
+// Copyright (c) 2019-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -8,8 +8,8 @@
 #include <chainparams.h>
 #include <config.h>
 #include <httprpc.h>
-#include <qt/bitcoin.h>
-#include <qt/bitcoingui.h>
+#include <qt/hatch.h>
+#include <qt/hatchgui.h>
 #include <qt/networkstyle.h>
 #include <qt/rpcconsole.h>
 #include <rpc/server.h>
@@ -17,7 +17,7 @@
 #include <validation.h>
 
 #if defined(HAVE_CONFIG_H)
-#include <config/bitcoin-config.h>
+#include <config/hatch-config.h>
 #endif
 #ifdef ENABLE_WALLET
 #include <wallet/db.h>
@@ -73,7 +73,7 @@ void TestRpcCommand(RPCConsole *console) {
 }
 } // namespace
 
-//! Entry point for BitcoinApplication tests.
+//! Entry point for HatchApplication tests.
 void AppTests::appTests() {
 #ifdef Q_OS_MAC
     if (QApplication::platformName() == "minimal") {
@@ -83,7 +83,7 @@ void AppTests::appTests() {
         // (https://bugreports.qt.io/browse/QTBUG-49686).
         QWARN("Skipping AppTests on mac build with 'minimal' platform set due "
               "to Qt bugs. To run AppTests, invoke "
-              "with 'test_bitcoin-qt -platform cocoa' on mac, or else use a "
+              "with 'test_hatch-qt -platform cocoa' on mac, or else use a "
               "linux or windows build.");
         return;
     }
@@ -97,7 +97,7 @@ void AppTests::appTests() {
         QString::fromStdString(Params().NetworkIDString())));
     m_app.setupPlatformStyle();
     m_app.createWindow(&config, style.data());
-    connect(&m_app, &BitcoinApplication::windowShown, this,
+    connect(&m_app, &HatchApplication::windowShown, this,
             &AppTests::guiTests);
     expectCallback("guiTests");
     m_app.baseInitialize(config);
@@ -114,10 +114,10 @@ void AppTests::appTests() {
     UnloadBlockIndex(config);
 }
 
-//! Entry point for BitcoinGUI tests.
-void AppTests::guiTests(BitcoinGUI *window) {
+//! Entry point for HatchGUI tests.
+void AppTests::guiTests(HatchGUI *window) {
     HandleCallback callback{"guiTests", *this};
-    connect(window, &BitcoinGUI::consoleShown, this, &AppTests::consoleTests);
+    connect(window, &HatchGUI::consoleShown, this, &AppTests::consoleTests);
     expectCallback("consoleTests");
     QAction *action = window->findChild<QAction *>("openRPCConsoleAction");
     action->activate(QAction::Trigger);

@@ -1,4 +1,4 @@
-// Copyright (c) 2018-2020 The Bitcoin developers
+// Copyright (c) 2018-2020 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -49,8 +49,8 @@ BOOST_AUTO_TEST_CASE(get_disk_positions) {
         for (int flags = 0; flags <= 0x03; flags++) {
             // Generate some values to test against
             const int expectedFile = flags * 123;
-            const unsigned int expectedDataPosition = flags * 234;
-            const unsigned int expectedUndoPosition = flags * 345;
+            const uint64_t expectedDataPosition = flags * 234;
+            const uint64_t expectedUndoPosition = flags * 345;
 
             CBlockIndex index;
             index.nStatus = index.nStatus.withValidity(BlockValidity(validity));

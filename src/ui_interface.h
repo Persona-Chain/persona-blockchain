@@ -1,7 +1,7 @@
-// Copyright (c) 2010 Satoshi Nakamoto
-// Copyright (c) 2012-2016 The Bitcoin Core developers
-// Copyright (c) 2022 The Bitcoin Cash Node developers
-// Copyright (c) 2017-2022 The Bitcoin developers
+// Copyright (c) 2010 Sphere of MyDAO
+// Copyright (c) 2012-2016 The Hatch Core developers
+// Copyright (c) 2022 The Persona Chain developers
+// Copyright (c) 2017-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 

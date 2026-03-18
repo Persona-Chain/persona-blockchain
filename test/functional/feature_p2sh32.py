@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2022-2023 The Bitcoin developers
+# Copyright (c) 2022-2023 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test support for p2sh32 which activates with Upgrade9."""
@@ -28,7 +28,7 @@ from test_framework.script import (
     SIGHASH_ALL, SIGHASH_FORKID,
     SignatureHashForkId,
 )
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import assert_equal
 
 
@@ -46,12 +46,12 @@ class UTXO(NamedTuple):
 
 
 class SegWit(NamedTuple):
-    addr: str  # bitcoin cash address
+    addr: str  # Persona Chain  address
     spk: CScript  # scriptPubKey
     rs: bytes  # redeemScript
 
 
-class P2SH32Test(BitcoinTestFramework):
+class P2SH32Test(HatchTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 1
@@ -324,7 +324,7 @@ class P2SH32Test(BitcoinTestFramework):
                 reject_reason = reject_reason_false_stack_top
             else:
                 # The longer segwit scripts don't leave "false" on the stack top, but they leave more than 1 item
-                # which violates the BCH "clean stack" rule
+                # which violates the PSN "clean stack" rule
                 reject_reason = 'non-mandatory-script-verify-flag (Extra items left on stack after execution)'
             self.send_txs([txn_segwit], success=False, reject_reason=reject_reason)
 

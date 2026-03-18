@@ -1,5 +1,5 @@
-// Copyright (c) 2017 The Bitcoin Core developers
-// Copyright (c) 2019-2020 The Bitcoin developers
+// Copyright (c) 2017 The Hatch Core developers
+// Copyright (c) 2019-2020 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -81,7 +81,7 @@ std::vector<fs::path> ListWalletDir() {
                 paths.emplace_back();
             } else {
                 // Found top-level btree file not called wallet.dat. Current
-                // bitcoin software will never create these files but will allow
+                // hatch software will never create these files but will allow
                 // them to be opened in a shared database environment for
                 // backwards compatibility. Add it to the list of available
                 // wallets.

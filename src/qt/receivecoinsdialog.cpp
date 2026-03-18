@@ -1,5 +1,5 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2020 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2017-2020 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -10,7 +10,7 @@
 
 #include <qt/addressbookpage.h>
 #include <qt/addresstablemodel.h>
-#include <qt/bitcoinunits.h>
+#include <qt/hatchunits.h>
 #include <qt/guiutil.h>
 #include <qt/optionsmodel.h>
 #include <qt/platformstyle.h>
@@ -288,7 +288,7 @@ void ReceiveCoinsDialog::copyURI() {
     const RecentRequestsTableModel *const submodel =
         model->getRecentRequestsTableModel();
     const QString uri =
-        GUIUtil::formatBitcoinURI(submodel->entry(sel.row()).recipient);
+        GUIUtil::formatHatchURI(submodel->entry(sel.row()).recipient);
     GUIUtil::setClipboard(uri);
 }
 

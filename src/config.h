@@ -1,5 +1,5 @@
 // Copyright (c) 2017 Amaury SÉCHET
-// Copyright (c) 2020-2023 The Bitcoin developers
+// Copyright (c) 2020-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -19,7 +19,7 @@
 #include <variant>
 
 /** Default for -usecashaddr */
-static constexpr bool DEFAULT_USE_CASHADDR = true;
+static constexpr bool DEFAULT_USE_CASHADDR = false;
 
 class CChainParams;
 
@@ -72,7 +72,7 @@ public:
 class GlobalConfig final : public Config {
 public:
     GlobalConfig();
-    //! Note: `maxBlockSize` must not be smaller than 1MB and cannot exceed 2GB
+    //! Note: `maxBlockSize` must not be smaller than 1MB and cannot exceed 1TB
     bool SetConfiguredMaxBlockSize(uint64_t maxBlockSize) override;
     uint64_t GetConfiguredMaxBlockSize() const override;
     uint64_t GetMaxBlockSizeLookAheadGuess() const override;

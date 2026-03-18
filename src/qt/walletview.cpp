@@ -1,6 +1,6 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2022 The Bitcoin Cash Node developers
-// Copyright (c) 2017-2022 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2022 The Persona Chain developers
+// Copyright (c) 2017-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -11,7 +11,7 @@
 #include <interfaces/node.h>
 #include <qt/addressbookpage.h>
 #include <qt/askpassphrasedialog.h>
-#include <qt/bitcoingui.h>
+#include <qt/hatchgui.h>
 #include <qt/clientmodel.h>
 #include <qt/guiutil.h>
 #include <qt/optionsmodel.h>
@@ -105,16 +105,16 @@ WalletView::WalletView(const PlatformStyle *_platformStyle,
 
 WalletView::~WalletView() {}
 
-void WalletView::setBitcoinGUI(BitcoinGUI *gui) {
+void WalletView::setHatchGUI(HatchGUI *gui) {
     if (gui) {
         // Clicking on a transaction on the overview page simply sends you to
         // transaction history page
         connect(overviewPage, &OverviewPage::transactionClicked, gui,
-                &BitcoinGUI::gotoHistoryPage);
+                &HatchGUI::gotoHistoryPage);
 
         // Navigate to transaction history page after send
         connect(sendCoinsPage, &SendCoinsDialog::coinsSent, gui,
-                &BitcoinGUI::gotoHistoryPage);
+                &HatchGUI::gotoHistoryPage);
 
         // Receive and report messages
         connect(
@@ -124,15 +124,15 @@ void WalletView::setBitcoinGUI(BitcoinGUI *gui) {
 
         // Pass through encryption status changed signals
         connect(this, &WalletView::encryptionStatusChanged, gui,
-                &BitcoinGUI::updateWalletStatus);
+                &HatchGUI::updateWalletStatus);
 
         // Pass through transaction notifications
         connect(this, &WalletView::incomingTransaction, gui,
-                &BitcoinGUI::incomingTransaction);
+                &HatchGUI::incomingTransaction);
 
         // Connect HD enabled state signal
         connect(this, &WalletView::hdEnabledStatusChanged, gui,
-                &BitcoinGUI::updateWalletStatus);
+                &HatchGUI::updateWalletStatus);
     }
 }
 
@@ -242,7 +242,7 @@ void WalletView::processNewTransaction(const QModelIndex &parent, int start,
 
     Q_EMIT incomingTransaction(date,
                                walletModel->getOptionsModel()->getDisplayUnit(),
-                               int64_t(amount) * SATOSHI, type, address, label,
+                               int64_t(amount) * SPECK, type, address, label,
                                walletModel->getWalletName());
 }
 

@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2015 The Bitcoin Core developers
-// Copyright (c) 2017-2024 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2015 The Hatch Core developers
+// Copyright (c) 2025-2026 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -29,7 +29,7 @@ public:
     virtual std::set<CKeyID> GetKeys() const = 0;
 
     //! Support for BIP 0013 : see
-    //! https://github.com/bitcoin/bips/blob/master/bip-0013.mediawiki
+    //! https://github.com/hatch/bips/blob/master/bip-0013.mediawiki
     virtual bool AddCScript(const CScript &redeemScript, bool is_p2sh32, bool chipVmLimitsEnabled) = 0;
     virtual std::set<ScriptID> GetCScripts() const = 0;
 

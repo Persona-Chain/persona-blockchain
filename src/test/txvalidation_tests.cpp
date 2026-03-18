@@ -1,5 +1,5 @@
-// Copyright (c) 2017 The Bitcoin Core developers
-// Copyright (c) 2019-2021 The Bitcoin developers
+// Copyright (c) 2017 The Hatch Core developers
+// Copyright (c) 2019-2021 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -71,7 +71,7 @@ BOOST_FIXTURE_TEST_CASE(tx_mempool_reject_dup_txin, TestChain100Setup) {
       tx.nVersion = 1;
       tx.vin.resize(vinSize);
       tx.vout.resize(1);
-      tx.vout[0].nValue = 400 * SATOSHI;
+      tx.vout[0].nValue = 400 * SPECK;
       tx.vout[0].scriptPubKey = scriptPubKey;
       for (size_t i=0; i<vinSize; i++) {
         tx.vin[i].prevout = COutPoint(TxId(InsecureRand256()), 0);

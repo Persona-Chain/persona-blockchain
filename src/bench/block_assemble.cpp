@@ -1,5 +1,5 @@
-// Copyright (c) 2011-2017 The Bitcoin Core developers
-// Copyright (c) 2020-2022 The Bitcoin developers
+// Copyright (c) 2011-2017 The Hatch Core developers
+// Copyright (c) 2020-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -30,7 +30,7 @@ static void AssembleBlock(benchmark::State &state) {
         CMutableTransaction tx;
         tx.vin.push_back(MineBlock(config, SCRIPT_PUB));
         tx.vin.back().scriptSig = scriptSig;
-        tx.vout.emplace_back(1337 * SATOSHI, SCRIPT_PUB);
+        tx.vout.emplace_back(1337 * SPECK, SCRIPT_PUB);
         if (NUM_BLOCKS - b >= COINBASE_MATURITY) {
             txs.at(b) = MakeTransactionRef(tx);
         }

@@ -1,11 +1,11 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2021 The Bitcoin Core developers
-// Copyright (c) 2017-2022 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2021 The Hatch Core developers
+// Copyright (c) 2017-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #if defined(HAVE_CONFIG_H)
-#include <config/bitcoin-config.h>
+#include <config/hatch-config.h>
 #endif
 
 #include <qt/paymentserver.h>
@@ -15,7 +15,7 @@
 #include <interfaces/node.h>
 #include <key_io.h>
 #include <policy/policy.h>
-#include <qt/bitcoinunits.h>
+#include <qt/hatchunits.h>
 #include <qt/guiutil.h>
 #include <qt/optionsmodel.h>
 #include <ui_interface.h>
@@ -39,7 +39,7 @@
 #include <cstdlib>
 #include <memory>
 
-const int BITCOIN_IPC_CONNECT_TIMEOUT = 1000; // milliseconds
+const int HATCH_IPC_CONNECT_TIMEOUT = 1000; // milliseconds
 
 //
 // Create a name that is unique for:
@@ -47,7 +47,7 @@ const int BITCOIN_IPC_CONNECT_TIMEOUT = 1000; // milliseconds
 //  data directory
 //
 static QString ipcServerName() {
-    QString name("BitcoinQt");
+    QString name("HatchQt");
 
     // Append a simple hash of the datadir
     // Note that GetDataDir(true) returns a different path for -testnet versus
@@ -72,7 +72,7 @@ static std::string ipcParseURI(const QString &arg, const CChainParams &params,
     }
 
     SendCoinsRecipient r;
-    if (!GUIUtil::parseBitcoinURI(scheme, arg, &r)) {
+    if (!GUIUtil::parseHatchURI(scheme, arg, &r)) {
         return {};
     }
 
@@ -157,7 +157,7 @@ bool PaymentServer::ipcSendCommandLine() {
     for (const QString &r : savedPaymentRequests) {
         QLocalSocket *socket = new QLocalSocket();
         socket->connectToServer(ipcServerName(), QIODevice::WriteOnly);
-        if (!socket->waitForConnected(BITCOIN_IPC_CONNECT_TIMEOUT)) {
+        if (!socket->waitForConnected(HATCH_IPC_CONNECT_TIMEOUT)) {
             delete socket;
             socket = nullptr;
             return false;
@@ -171,7 +171,7 @@ bool PaymentServer::ipcSendCommandLine() {
 
         socket->write(block);
         socket->flush();
-        socket->waitForBytesWritten(BITCOIN_IPC_CONNECT_TIMEOUT);
+        socket->waitForBytesWritten(HATCH_IPC_CONNECT_TIMEOUT);
         socket->disconnectFromServer();
 
         delete socket;
@@ -186,7 +186,7 @@ PaymentServer::PaymentServer(QObject *parent, bool startLocalServer)
     : QObject(parent), saveURIs(true), uriServer(nullptr), optionsModel(nullptr)
 {
     // Install global event filter to catch QFileOpenEvents
-    // on Mac: sent when you click bitcoincash: links
+    // on Mac: sent when you click persona: links
     // other OSes: helpful when dealing with payment request files
     if (parent) {
         parent->installEventFilter(this);
@@ -216,7 +216,7 @@ PaymentServer::~PaymentServer() {
 }
 
 //
-// OSX-specific way of handling bitcoincash: URIs
+// OSX-specific way of handling persona: URIs
 //
 bool PaymentServer::eventFilter(QObject *object, QEvent *event) {
     if (event->type() == QEvent::FileOpen) {
@@ -258,7 +258,7 @@ bool PaymentServer::handleURI(const CChainParams &params, const QString &s) {
 
     // normal URI
     SendCoinsRecipient recipient;
-    if (GUIUtil::parseBitcoinURI(scheme, s, &recipient)) {
+    if (GUIUtil::parseHatchURI(scheme, s, &recipient)) {
         if (!IsValidDestinationString(recipient.address.toStdString(),
                                       params)) {
             Q_EMIT message(
@@ -272,7 +272,7 @@ bool PaymentServer::handleURI(const CChainParams &params, const QString &s) {
         Q_EMIT message(
             tr("URI handling"),
             tr("URI cannot be parsed! This can be caused by an invalid "
-               "Bitcoin Cash address or malformed URI parameters."),
+               "Persona Chain address or malformed URI parameters."),
             CClientUIInterface::ICON_WARNING);
     }
 
@@ -285,7 +285,7 @@ void PaymentServer::handleURIOrFile(const QString &s) {
         return;
     }
 
-    // bitcoincash: CashAddr URI
+    // persona: CashAddr URI
     if (handleURI(Params(), s)) {
         return;
     }

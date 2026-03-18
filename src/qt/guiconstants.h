@@ -1,5 +1,5 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2022 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2017-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -11,7 +11,7 @@ static const int MODEL_UPDATE_DELAY = 250;
 /* AskPassphraseDialog -- Maximum passphrase length */
 static const int MAX_PASSPHRASE_SIZE = 1024;
 
-/* BitcoinGUI -- Size of icons in status bar */
+/* HatchGUI -- Size of icons in status bar */
 static const int STATUSBAR_ICONSIZE = 16;
 
 /** Default for -splash */
@@ -49,10 +49,10 @@ static const int MAX_URI_LENGTH = 255;
 /* Number of frames in spinner animation */
 #define SPINNER_FRAMES 36
 
-#define QAPP_ORG_NAME "BitcoinCashNode"
-#define QAPP_ORG_DOMAIN "bitcoincashnode.org"
-#define QAPP_APP_NAME_DEFAULT "BitcoinCashNode-Qt"
-#define QAPP_APP_NAME_TESTNET "BitcoinCashNode-Qt-testnet"
-#define QAPP_APP_NAME_TESTNET4 "BitcoinCashNode-Qt-testnet4"
-#define QAPP_APP_NAME_SCALENET "BitcoinCashNode-Qt-scalenet"
-#define QAPP_APP_NAME_CHIPNET "BitcoinCashNode-Qt-chipnet"
+#define QAPP_ORG_NAME "PersonaChain"
+#define QAPP_ORG_DOMAIN "personachain.org"
+#define QAPP_APP_NAME_DEFAULT "PersonaChain-Qt"
+#define QAPP_APP_NAME_TESTNET "PersonaChain-Qt-testnet"
+#define QAPP_APP_NAME_TESTNET4 "PersonaChain-Qt-testnet4"
+#define QAPP_APP_NAME_SCALENET "PersonaChain-Qt-scalenet"
+#define QAPP_APP_NAME_CHIPNET "PersonaChain-Qt-chipnet"

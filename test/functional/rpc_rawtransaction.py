@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Copyright (c) 2014-2019 The Bitcoin Core developers
-# Copyright (c) 2020-2022 The Bitcoin developers
+# Copyright (c) 2014-2019 The Hatch Core developers
+# Copyright (c) 2020-2022 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test the rawtranscation RPCs.
@@ -26,7 +26,7 @@ from test_framework.messages import (
     ToHex,
 )
 from test_framework.script import CScript
-from test_framework.test_framework import BitcoinTestFramework, get_datadir_path
+from test_framework.test_framework import HatchTestFramework, get_datadir_path
 from test_framework.txtools import pad_raw_tx
 from test_framework.util import (
     assert_equal,
@@ -55,7 +55,7 @@ class multidict(dict):
 
 
 # Create one-input, one-output, no-fee transaction:
-class RawTransactionsTest(BitcoinTestFramework):
+class RawTransactionsTest(HatchTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 5
@@ -168,7 +168,7 @@ class RawTransactionsTest(BitcoinTestFramework):
                                 self.nodes[0].createrawtransaction, [], {'data': ['9']})
         assert_raises_rpc_error(-8, "data array must contain at least one element",
                                 self.nodes[0].createrawtransaction, [], {'data': []})
-        assert_raises_rpc_error(-5, "Invalid Bitcoin Cash address",
+        assert_raises_rpc_error(-5, "Invalid Persona Chain address",
                                 self.nodes[0].createrawtransaction, [], {'foo': 0})
         assert_raises_rpc_error(-3, "Invalid amount",
                                 self.nodes[0].createrawtransaction, [], {address: 'foo'})
@@ -328,7 +328,7 @@ class RawTransactionsTest(BitcoinTestFramework):
         # use balance deltas instead of absolute values
         bal = self.nodes[2].getbalance()
 
-        # send 1.2 BCH to msig adr
+        # send 1.2 PSN to msig adr
         txId = self.nodes[0].sendtoaddress(mSigObj, 1.2)
         self.sync_all(synced_nodes)
         self.generate(self.nodes[0], 1)

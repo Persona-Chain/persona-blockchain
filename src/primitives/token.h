@@ -1,4 +1,4 @@
-// Copyright (c) 2022 The Bitcoin developers
+// Copyright (c) 2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -17,8 +17,8 @@
 #include <string>
 #include <tuple>
 
-/// This namespace captures the Token functionality for Bitcoin Cash.
-/// See: CHIP-2022-02-CashTokens: Token Primitives for Bitcoin Cash
+/// This namespace captures the Token functionality for Hatch Cash.
+/// See: CHIP-2022-02-CashTokens: Token Primitives for Hatch Cash
 ///      https://github.com/bitjson/cashtokens
 namespace token {
 

@@ -1,5 +1,5 @@
-// Copyright (c) 2011-2021 The Bitcoin Core developers
-// Copyright (c) 2024 The Bitcoin developers
+// Copyright (c) 2011-2021 The Hatch Core developers
+// Copyright (c) 2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -23,6 +23,13 @@
 #include <util/time.h>
 #include <validation.h>
 
+#include <cstdio>
+#include <limits>
+
+#ifndef _WIN32
+#include <sys/types.h>
+#endif
+
 std::atomic_bool fImporting(false);
 std::atomic_bool fReindex(false);
 bool fHavePruned GUARDED_BY(cs_main) = false;
@@ -45,6 +52,24 @@ std::set<const CBlockIndex *> setDirtyBlockIndex GUARDED_BY(cs_main);
 
 /** Dirty block file entries. */
 std::set<int> setDirtyFileInfo GUARDED_BY(cs_LastBlockFile);
+
+namespace {
+int64_t FileTell(FILE *file) {
+#ifdef _WIN32
+    return _ftelli64(file);
+#else
+    return ftello(file);
+#endif
+}
+
+int FileSeek(FILE *file, int64_t offset, int origin) {
+#ifdef _WIN32
+    return _fseeki64(file, offset, origin);
+#else
+    return fseeko(file, static_cast<off_t>(offset), origin);
+#endif
+}
+} // namespace
 
 static FILE *OpenUndoFile(const FlatFilePos &pos, bool fReadOnly = false);
 static FlatFileSeq BlockFileSeq();
@@ -98,8 +123,8 @@ void CleanupBlockRevFiles() {
 
 std::string CBlockFileInfo::ToString() const {
     return strprintf(
-        "CBlockFileInfo(blocks=%u, size=%u, heights=%u...%u, time=%s...%s)",
-        nBlocks, nSize, nHeightFirst, nHeightLast,
+        "CBlockFileInfo(blocks=%u, size=%llu, heights=%u...%u, time=%s...%s)",
+        nBlocks, static_cast<unsigned long long>(nSize), nHeightFirst, nHeightLast,
         FormatISO8601DateTime(nTimeFirst), FormatISO8601DateTime(nTimeLast));
 }
 
@@ -119,15 +144,15 @@ static bool UndoWriteToDisk(const CBlockUndo &blockundo, FlatFilePos &pos,
     }
 
     // Write index header
-    unsigned int nSize = GetSerializeSize(blockundo, fileout.GetVersion());
+    uint64_t nSize = GetSerializeSize(blockundo, fileout.GetVersion());
     fileout << messageStart << nSize;
 
     // Write undo data
-    long fileOutPos = ftell(fileout.Get());
+    int64_t fileOutPos = FileTell(fileout.Get());
     if (fileOutPos < 0) {
         return error("%s: ftell failed", __func__);
     }
-    pos.nPos = (unsigned int)fileOutPos;
+    pos.nPos = static_cast<uint64_t>(fileOutPos);
     fileout << blockundo;
 
     // calculate & write checksum
@@ -229,11 +254,11 @@ static fs::path GetBlockPosFilename(const FlatFilePos &pos) {
     return BlockFileSeq().FileName(pos);
 }
 
-static bool FindBlockPos(FlatFilePos &pos, unsigned int nAddSize, unsigned int nHeight, uint64_t nTime,
+static bool FindBlockPos(FlatFilePos &pos, uint64_t nAddSize, unsigned int nHeight, uint64_t nTime,
                          bool fKnown = false) {
     LOCK(cs_LastBlockFile);
 
-    unsigned int nFile = fKnown ? pos.nFile : nLastBlockFile;
+    int nFile = fKnown ? pos.nFile : nLastBlockFile;
     if (vinfoBlockFile.size() <= nFile) {
         vinfoBlockFile.resize(nFile + 1);
     }
@@ -268,9 +293,12 @@ static bool FindBlockPos(FlatFilePos &pos, unsigned int nAddSize, unsigned int n
     }
 
     if (!fKnown) {
+        if (nAddSize > std::numeric_limits<size_t>::max()) {
+            return AbortNode("Block allocation size exceeds addressable range");
+        }
         bool out_of_space;
         size_t bytes_allocated =
-            BlockFileSeq().Allocate(pos, nAddSize, out_of_space);
+            BlockFileSeq().Allocate(pos, static_cast<size_t>(nAddSize), out_of_space);
         if (out_of_space) {
             return AbortNode("Disk space is low!",
                              _("Error: Disk space is low!"));
@@ -285,7 +313,7 @@ static bool FindBlockPos(FlatFilePos &pos, unsigned int nAddSize, unsigned int n
 }
 
 static bool FindUndoPos(CValidationState &state, int nFile, FlatFilePos &pos,
-                        unsigned int nAddSize) {
+                        uint64_t nAddSize) {
     pos.nFile = nFile;
 
     LOCK(cs_LastBlockFile);
@@ -294,9 +322,12 @@ static bool FindUndoPos(CValidationState &state, int nFile, FlatFilePos &pos,
     vinfoBlockFile[nFile].nUndoSize += nAddSize;
     setDirtyFileInfo.insert(nFile);
 
+    if (nAddSize > std::numeric_limits<size_t>::max()) {
+        return AbortNode(state, "Undo allocation size exceeds addressable range");
+    }
     bool out_of_space;
     size_t bytes_allocated =
-        UndoFileSeq().Allocate(pos, nAddSize, out_of_space);
+        UndoFileSeq().Allocate(pos, static_cast<size_t>(nAddSize), out_of_space);
     if (out_of_space) {
         return AbortNode(state, "Disk space is low!",
                          _("Error: Disk space is low!"));
@@ -317,16 +348,16 @@ static bool WriteBlockToDisk(const CBlock &block, FlatFilePos &pos,
     }
 
     // Write index header
-    unsigned int nSize = GetSerializeSize(block, fileout.GetVersion());
+    uint64_t nSize = GetSerializeSize(block, fileout.GetVersion());
     fileout << messageStart << nSize;
 
     // Write block
-    long fileOutPos = ftell(fileout.Get());
+    int64_t fileOutPos = FileTell(fileout.Get());
     if (fileOutPos < 0) {
         return error("WriteBlockToDisk: ftell failed");
     }
 
-    pos.nPos = (unsigned int)fileOutPos;
+    pos.nPos = static_cast<uint64_t>(fileOutPos);
     fileout << block;
 
     return true;
@@ -428,9 +459,9 @@ static std::optional<CAutoFile> ReadBlockSizeCommon(uint64_t &blockSizeOut, cons
         return std::nullopt;
     }
 
-    unsigned int blockSize = 0;
+    uint64_t blockSize = 0;
     const size_t headerSize = CMessageHeader::MESSAGE_START_SIZE + sizeof(blockSize);
-    if (std::fseek(filein.Get(), -static_cast<long>(headerSize), SEEK_CUR)) {
+    if (FileSeek(filein.Get(), -static_cast<int64_t>(headerSize), SEEK_CUR)) {
         error("%s: failed to seek to the block data for %s", __func__, blockPos.ToString());
         return std::nullopt;
     }
@@ -481,7 +512,10 @@ bool ReadRawBlockFromDisk(std::vector<uint8_t> &rawBlock, const CBlockIndex *pin
 
     try {
         // populate data
-        rawBlock.resize(blockSize);
+        if (blockSize > std::numeric_limits<size_t>::max()) {
+            return error("%s: block size exceeds addressable memory for %s", __func__, blockPos.ToString());
+        }
+        rawBlock.resize(static_cast<size_t>(blockSize));
         *optFile >> Span{rawBlock};
     } catch (const std::exception &e) {
         return error("%s: failed to read block data from disk for %s. Original exception: %s",
@@ -520,8 +554,8 @@ bool ReadRawBlockFromDisk(std::vector<uint8_t> &rawBlock, const CBlockIndex *pin
             return error("%s: Consistency check failed; GetHash() doesn't match index for %s at %s",
                          __func__, pindex->ToString(), blockPos.ToString());
         }
-        LogPrint(BCLog::BENCH, "%s: checks passed for block %s (%i bytes) in %s msec\n", __func__,
-                 block.GetHash().ToString(), rawBlock2.size(), elapsed.msecStr());
+        LogPrint(BCLog::BENCH, "%s: checks passed for block %s (%llu bytes) in %s msec\n", __func__,
+                 block.GetHash().ToString(), static_cast<unsigned long long>(rawBlock2.size()), elapsed.msecStr());
     }
 
     return true;
@@ -529,12 +563,13 @@ bool ReadRawBlockFromDisk(std::vector<uint8_t> &rawBlock, const CBlockIndex *pin
 
 FlatFilePos SaveBlockToDisk(const CBlock &block, int nHeight, const CChainParams &chainparams, const FlatFilePos *dbp)
     EXCLUSIVE_LOCKS_REQUIRED(cs_main) {
-    unsigned int nBlockSize = ::GetSerializeSize(block, CLIENT_VERSION);
+    uint64_t nBlockSize = ::GetSerializeSize(block, CLIENT_VERSION);
     FlatFilePos blockPos;
     if (dbp != nullptr) {
         blockPos = *dbp;
     }
-    if (!FindBlockPos(blockPos, nBlockSize + 8, nHeight, block.GetBlockTime(),
+    if (!FindBlockPos(blockPos, nBlockSize + CMessageHeader::MESSAGE_START_SIZE + sizeof(uint64_t), nHeight,
+                      block.GetBlockTime(),
                       dbp != nullptr)) {
         error("%s: FindBlockPos failed", __func__);
         return FlatFilePos();

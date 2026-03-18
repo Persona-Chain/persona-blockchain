@@ -1,7 +1,7 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
 // Copyright (C) 2019-2020 Tom Zander <tomz@freedommail.ch>
-// Copyright (c) 2020-2024 The Bitcoin developers
+// Copyright (c) 2020-2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -54,7 +54,7 @@
 #include <typeinfo>
 
 #if defined(NDEBUG)
-#error "Bitcoin cannot be compiled without assertions."
+#error "Hatch cannot be compiled without assertions."
 #endif
 
 
@@ -3886,7 +3886,7 @@ static bool ProcessMessage(const Config &config, CNode *pfrom,
             // NOTE: We must hold cs_main and pool.cs here to get a "transactional"
             // and consistent view of the mempool while we perform the validation
             // operation & add operations.
-            // See: https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node/-/merge_requests/700#note_417716740
+            // See: https://gitlab.com/hatch-cash-node/hatch-cash-node/-/merge_requests/700#note_417716740
             // Also see: The comments in txmempool.h about mempool consistency guarantees.
             LOCK2(cs_main, g_mempool.cs);
             switch ( dsp.validate(g_mempool) ) {
@@ -4036,8 +4036,14 @@ bool PeerLogicValidation::ProcessMessages(const Config &config, CNode *pfrom,
         // Just take one message
         msgs.splice(msgs.begin(), pfrom->vProcessMsg,
                     pfrom->vProcessMsg.begin());
-        pfrom->nProcessQueueSize -=
-            msgs.front().vRecv.size() + CMessageHeader::HEADER_SIZE;
+        const uint64_t msgSize =
+            msgs.front().UsesFileBuffer() ? msgs.front().hdr.nMessageSize : msgs.front().vRecv.size();
+        const uint64_t sub = msgSize + CMessageHeader::HEADER_SIZE;
+        if (sub > pfrom->nProcessQueueSize) {
+            pfrom->nProcessQueueSize = 0;
+        } else {
+            pfrom->nProcessQueueSize -= static_cast<size_t>(sub);
+        }
         pfrom->fPauseRecv =
             pfrom->nProcessQueueSize > connman->GetReceiveFloodSize();
         fMoreWork = !pfrom->vProcessMsg.empty();
@@ -4074,14 +4080,15 @@ bool PeerLogicValidation::ProcessMessages(const Config &config, CNode *pfrom,
     std::string msg_type = hdr.GetCommand();
 
     // Message size
-    unsigned int nMessageSize = hdr.nMessageSize;
+    uint64_t nMessageSize = hdr.nMessageSize;
 
     // Checksum
     CDataStream &vRecv = msg.vRecv;
     const uint256 &hash = msg.GetMessageHash();
     if (std::memcmp(hash.data(), hdr.pchChecksum, CMessageHeader::CHECKSUM_SIZE) != 0) {
-        LogPrint(BCLog::NET, "%s(%s, %u bytes): CHECKSUM ERROR expected %s was %s from peer=%d\n", __func__,
-                 SanitizeString(msg_type), nMessageSize, HexStr(Span{hash}.first(CMessageHeader::CHECKSUM_SIZE)),
+        LogPrint(BCLog::NET, "%s(%s, %llu bytes): CHECKSUM ERROR expected %s was %s from peer=%d\n", __func__,
+                 SanitizeString(msg_type), static_cast<unsigned long long>(nMessageSize),
+                 HexStr(Span{hash}.first(CMessageHeader::CHECKSUM_SIZE)),
                  HexStr(hdr.pchChecksum), pfrom->GetId());
         if (m_banman) {
             m_banman->Discourage(pfrom->addr);
@@ -4109,15 +4116,15 @@ bool PeerLogicValidation::ProcessMessages(const Config &config, CNode *pfrom,
                                                   std::string("error parsing message")));
         }
         LogPrint(BCLog::NET, "%s(%s, %u bytes): Exception '%s' (%s) caught\n", __func__, SanitizeString(msg_type),
-                 nMessageSize, e.what(), typeid(e).name());
+                 static_cast<unsigned long long>(nMessageSize), e.what(), typeid(e).name());
     } catch (...) {
         LogPrint(BCLog::NET, "%s(%s, %u bytes): Unknown exception caught\n", __func__, SanitizeString(msg_type),
-                 nMessageSize);
+                 static_cast<unsigned long long>(nMessageSize));
     }
 
     if (!fRet) {
         LogPrint(BCLog::NET, "%s(%s, %u bytes) FAILED peer=%d\n", __func__,
-                 SanitizeString(msg_type), nMessageSize, pfrom->GetId());
+                 SanitizeString(msg_type), static_cast<unsigned long long>(nMessageSize), pfrom->GetId());
     }
 
     LOCK(cs_main);

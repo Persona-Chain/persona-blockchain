@@ -44,14 +44,14 @@ def setup():
         else:
             sys.exit("macOS support only works in --docker mode")
 
-    if not os.path.isdir('bitcoin-cash-node'):
+    if not os.path.isdir('hatch-cash-node'):
         subprocess.check_call(
-            ['git', 'clone', 'https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node.git'])
+            ['git', 'clone', 'https://gitlab.com/hatch-cash-node/hatch-cash-node.git'])
     if not os.path.isdir('gitian-builder'):
         # Ensure gitian-builder directory is copied to top-level
         if os.path.exists("gitian-builder"):
             os.remove("gitian-builder")
-        src = os.path.join("bitcoin-cash-node", "contrib", "gitian-builder")
+        src = os.path.join("hatch-cash-node", "contrib", "gitian-builder")
         dst = "gitian-builder"
         print("Copying {} -> {} ...".format(src, dst))
         shutil.copytree(src, dst)
@@ -74,64 +74,64 @@ def setup():
 def build():
     global args, workdir
 
-    base_output_dir = 'bitcoin-binaries/' + args.version
+    base_output_dir = 'hatch-binaries/' + args.version
     os.makedirs(base_output_dir + '/src', exist_ok=True)
     print('\nBuilding Dependencies\n')
     os.chdir('gitian-builder')
     os.makedirs('inputs', exist_ok=True)
 
-    subprocess.check_call(['make', '-C', '../bitcoin-cash-node/depends',
+    subprocess.check_call(['make', '-C', '../hatch-cash-node/depends',
                            'download', 'SOURCES_PATH=' + os.getcwd() + '/cache/common'])
 
     output_dir_src = '../' + base_output_dir + '/src'
     if args.linux:
         print('\nCompiling ' + args.version + ' Linux')
-        subprocess.check_call(['bin/gbuild', '-j', args.jobs, '-m', args.memory, '--commit', 'bitcoin=' + args.commit,
-                               '--url', 'bitcoin=' + args.url, '../bitcoin-cash-node/contrib/gitian-descriptors/gitian-linux.yml'])
+        subprocess.check_call(['bin/gbuild', '-j', args.jobs, '-m', args.memory, '--commit', 'hatch=' + args.commit,
+                               '--url', 'hatch=' + args.url, '../hatch-cash-node/contrib/gitian-descriptors/gitian-linux.yml'])
         subprocess.check_call(['bin/gsign', '-p', args.sign_prog, '--signer', args.signer, '--release', args.version +
-                               '-linux', '--destination', '../gitian.sigs/', '../bitcoin-cash-node/contrib/gitian-descriptors/gitian-linux.yml'])
+                               '-linux', '--destination', '../gitian.sigs/', '../hatch-cash-node/contrib/gitian-descriptors/gitian-linux.yml'])
         output_dir_linux = '../' + base_output_dir + '/linux'
         os.makedirs(output_dir_linux, exist_ok=True)
         subprocess.check_call(
-            'mv build/out/bitcoin-*.tar.gz ' + output_dir_linux, shell=True)
+            'mv build/out/hatch-*.tar.gz ' + output_dir_linux, shell=True)
         subprocess.check_call(
-            'mv build/out/src/bitcoin-*.tar.gz ' + output_dir_src, shell=True)
+            'mv build/out/src/hatch-*.tar.gz ' + output_dir_src, shell=True)
         subprocess.check_call(
-            'mv result/bitcoin-*-linux-res.yml ' + output_dir_linux, shell=True)
+            'mv result/hatch-*-linux-res.yml ' + output_dir_linux, shell=True)
 
     if args.windows:
         print('\nCompiling ' + args.version + ' Windows')
-        subprocess.check_call(['bin/gbuild', '-j', args.jobs, '-m', args.memory, '--commit', 'bitcoin=' + args.commit,
-                               '--url', 'bitcoin=' + args.url, '../bitcoin-cash-node/contrib/gitian-descriptors/gitian-win.yml'])
+        subprocess.check_call(['bin/gbuild', '-j', args.jobs, '-m', args.memory, '--commit', 'hatch=' + args.commit,
+                               '--url', 'hatch=' + args.url, '../hatch-cash-node/contrib/gitian-descriptors/gitian-win.yml'])
         subprocess.check_call(['bin/gsign', '-p', args.sign_prog, '--signer', args.signer, '--release', args.version +
-                               '-win-unsigned', '--destination', '../gitian.sigs/', '../bitcoin-cash-node/contrib/gitian-descriptors/gitian-win.yml'])
+                               '-win-unsigned', '--destination', '../gitian.sigs/', '../hatch-cash-node/contrib/gitian-descriptors/gitian-win.yml'])
         output_dir_win = '../' + base_output_dir + '/win'
         os.makedirs(output_dir_win, exist_ok=True)
         subprocess.check_call(
-            'mv build/out/bitcoin-*-win-unsigned.tar.gz inputs/', shell=True)
+            'mv build/out/hatch-*-win-unsigned.tar.gz inputs/', shell=True)
         subprocess.check_call(
-            'mv build/out/bitcoin-*.zip build/out/bitcoin-*.exe ' + output_dir_win, shell=True)
+            'mv build/out/hatch-*.zip build/out/hatch-*.exe ' + output_dir_win, shell=True)
         subprocess.check_call(
-            'mv build/out/src/bitcoin-*.tar.gz ' + output_dir_src, shell=True)
+            'mv build/out/src/hatch-*.tar.gz ' + output_dir_src, shell=True)
         subprocess.check_call(
-            'mv result/bitcoin-*-win-res.yml ' + output_dir_win, shell=True)
+            'mv result/hatch-*-win-res.yml ' + output_dir_win, shell=True)
 
     if args.macos:
         print('\nCompiling ' + args.version + ' MacOS')
-        subprocess.check_call(['bin/gbuild', '-j', args.jobs, '-m', args.memory, '--commit', 'bitcoin=' + args.commit,
-                               '--url', 'bitcoin=' + args.url, '../bitcoin-cash-node/contrib/gitian-descriptors/gitian-osx.yml'])
+        subprocess.check_call(['bin/gbuild', '-j', args.jobs, '-m', args.memory, '--commit', 'hatch=' + args.commit,
+                               '--url', 'hatch=' + args.url, '../hatch-cash-node/contrib/gitian-descriptors/gitian-osx.yml'])
         subprocess.check_call(['bin/gsign', '-p', args.sign_prog, '--signer', args.signer, '--release', args.version +
-                               '-osx-unsigned', '--destination', '../gitian.sigs/', '../bitcoin-cash-node/contrib/gitian-descriptors/gitian-osx.yml'])
+                               '-osx-unsigned', '--destination', '../gitian.sigs/', '../hatch-cash-node/contrib/gitian-descriptors/gitian-osx.yml'])
         output_dir_osx = '../' + base_output_dir + '/osx'
         os.makedirs(output_dir_osx, exist_ok=True)
         subprocess.check_call(
-            'mv build/out/bitcoin-*-osx-unsigned.tar.gz inputs/', shell=True)
+            'mv build/out/hatch-*-osx-unsigned.tar.gz inputs/', shell=True)
         subprocess.check_call(
-            'mv build/out/bitcoin-*.tar.gz build/out/bitcoin-*.dmg ' + output_dir_osx, shell=True)
+            'mv build/out/hatch-*.tar.gz build/out/hatch-*.dmg ' + output_dir_osx, shell=True)
         subprocess.check_call(
-            'mv build/out/src/bitcoin-*.tar.gz ' + output_dir_src, shell=True)
+            'mv build/out/src/hatch-*.tar.gz ' + output_dir_src, shell=True)
         subprocess.check_call(
-            'mv result/bitcoin-*-osx-res.yml ' + output_dir_osx, shell=True)
+            'mv result/hatch-*-osx-res.yml ' + output_dir_osx, shell=True)
 
     os.chdir(workdir)
 
@@ -155,25 +155,25 @@ def sign():
 
     if args.windows:
         print('\nSigning ' + args.version + ' Windows')
-        subprocess.check_call('cp inputs/bitcoin-' + args.version +
-                              '-win-unsigned.tar.gz inputs/bitcoin-win-unsigned.tar.gz', shell=True)
+        subprocess.check_call('cp inputs/hatch-' + args.version +
+                              '-win-unsigned.tar.gz inputs/hatch-win-unsigned.tar.gz', shell=True)
         subprocess.check_call(['bin/gbuild', '-i', '--commit', 'signature=' + args.commit,
-                               '../bitcoin-cash-node/contrib/gitian-descriptors/gitian-win-signer.yml'])
+                               '../hatch-cash-node/contrib/gitian-descriptors/gitian-win-signer.yml'])
         subprocess.check_call(['bin/gsign', '-p', args.sign_prog, '--signer', args.signer, '--release', args.version + '-win-signed',
-                               '--destination', '../gitian.sigs/', '../bitcoin-cash-node/contrib/gitian-descriptors/gitian-win-signer.yml'])
+                               '--destination', '../gitian.sigs/', '../hatch-cash-node/contrib/gitian-descriptors/gitian-win-signer.yml'])
         subprocess.check_call(
-            'mv build/out/bitcoin-*win64-setup.exe ../bitcoin-binaries/' + args.version, shell=True)
+            'mv build/out/hatch-*win64-setup.exe ../hatch-binaries/' + args.version, shell=True)
 
     if args.macos:
         print('\nSigning ' + args.version + ' MacOS')
-        subprocess.check_call('cp inputs/bitcoin-' + args.version +
-                              '-osx-unsigned.tar.gz inputs/bitcoin-osx-unsigned.tar.gz', shell=True)
+        subprocess.check_call('cp inputs/hatch-' + args.version +
+                              '-osx-unsigned.tar.gz inputs/hatch-osx-unsigned.tar.gz', shell=True)
         subprocess.check_call(['bin/gbuild', '-i', '--commit', 'signature=' + args.commit,
-                               '../bitcoin-cash-node/contrib/gitian-descriptors/gitian-osx-signer.yml'])
+                               '../hatch-cash-node/contrib/gitian-descriptors/gitian-osx-signer.yml'])
         subprocess.check_call(['bin/gsign', '-p', args.sign_prog, '--signer', args.signer, '--release', args.version + '-osx-signed',
-                               '--destination', '../gitian.sigs/', '../bitcoin-cash-node/contrib/gitian-descriptors/gitian-osx-signer.yml'])
-        subprocess.check_call('mv build/out/bitcoin-osx-signed.dmg ../bitcoin-binaries/' +
-                              args.version + '/bitcoin-' + args.version + '-osx.dmg', shell=True)
+                               '--destination', '../gitian.sigs/', '../hatch-cash-node/contrib/gitian-descriptors/gitian-osx-signer.yml'])
+        subprocess.check_call('mv build/out/hatch-osx-signed.dmg ../hatch-binaries/' +
+                              args.version + '/hatch-' + args.version + '-osx.dmg', shell=True)
 
     os.chdir(workdir)
 
@@ -195,19 +195,19 @@ def verify():
 
     print('\nVerifying v' + args.version + ' Linux\n')
     subprocess.check_call(['bin/gverify', '-v', '-d', '../gitian.sigs/', '-r', args.version +
-                           '-linux', '../bitcoin-cash-node/contrib/gitian-descriptors/gitian-linux.yml'])
+                           '-linux', '../hatch-cash-node/contrib/gitian-descriptors/gitian-linux.yml'])
     print('\nVerifying v' + args.version + ' Windows\n')
     subprocess.check_call(['bin/gverify', '-v', '-d', '../gitian.sigs/', '-r', args.version +
-                           '-win-unsigned', '../bitcoin-cash-node/contrib/gitian-descriptors/gitian-win.yml'])
+                           '-win-unsigned', '../hatch-cash-node/contrib/gitian-descriptors/gitian-win.yml'])
     print('\nVerifying v' + args.version + ' MacOS\n')
     subprocess.check_call(['bin/gverify', '-v', '-d', '../gitian.sigs/', '-r', args.version +
-                           '-osx-unsigned', '../bitcoin-cash-node/contrib/gitian-descriptors/gitian-osx.yml'])
+                           '-osx-unsigned', '../hatch-cash-node/contrib/gitian-descriptors/gitian-osx.yml'])
     print('\nVerifying v' + args.version + ' Signed Windows\n')
     subprocess.check_call(['bin/gverify', '-v', '-d', '../gitian.sigs/', '-r', args.version +
-                           '-win-signed', '../bitcoin-cash-node/contrib/gitian-descriptors/gitian-win-signer.yml'])
+                           '-win-signed', '../hatch-cash-node/contrib/gitian-descriptors/gitian-win-signer.yml'])
     print('\nVerifying v' + args.version + ' Signed MacOS\n')
     subprocess.check_call(['bin/gverify', '-v', '-d', '../gitian.sigs/', '-r', args.version +
-                           '-osx-signed', '../bitcoin-cash-node/contrib/gitian-descriptors/gitian-osx-signer.yml'])
+                           '-osx-signed', '../hatch-cash-node/contrib/gitian-descriptors/gitian-osx-signer.yml'])
 
     os.chdir(workdir)
 
@@ -221,7 +221,7 @@ def main():
                         help='Indicate that the version argument is for a commit or branch')
     parser.add_argument('-R', '--merge-request', action='store_true', dest='merge_request',
                         help='Indicate that the version argument is the number of a GitLab merge request')
-    parser.add_argument('-u', '--url', dest='url', default='https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node.git',
+    parser.add_argument('-u', '--url', dest='url', default='https://gitlab.com/hatch-cash-node/hatch-cash-node.git',
                         help='Specify the URL of the repository. Default is %(default)s')
     parser.add_argument('-v', '--verify', action='store_true',
                         dest='verify', help='Verify the Gitian build')
@@ -318,13 +318,13 @@ def main():
     # If this is the first time you run gitian_build you never had a chance of initialize
     # the project repo inside gitian-builder directory, in fact this is usually done by
     # gitian-builder/bin/gbuild ruby script.
-    if not os.path.isdir('gitian-builder/inputs/bitcoin'):
+    if not os.path.isdir('gitian-builder/inputs/hatch'):
         subprocess.check_call(['mkdir', '-p', 'gitian-builder/inputs'])
         os.chdir('gitian-builder/inputs')
-        subprocess.check_call(['git', 'clone', args.url, 'bitcoin'])
+        subprocess.check_call(['git', 'clone', args.url, 'hatch'])
 
-    # Move to bitcoin-cash-node folder
-    os.chdir(os.path.join(workdir, 'bitcoin-cash-node'))
+    # Move to hatch-cash-node folder
+    os.chdir(os.path.join(workdir, 'hatch-cash-node'))
 
     # If merge request argument, the fetch the MR and get the head commit
     if args.merge_request:
@@ -333,11 +333,11 @@ def main():
         args.commit = subprocess.check_output(
             ['git', 'show', '-s', '--format=%H', 'FETCH_HEAD'], universal_newlines=True, encoding='utf8').strip()
 
-    # Still in bitcoin-cash-node/ ...
+    # Still in hatch-cash-node/ ...
     subprocess.check_call(['git', 'fetch'])
     subprocess.check_call(['git', 'checkout', args.commit])
 
-    # Compare our own source code to bitcoin-cash-node version of gitian-build.py
+    # Compare our own source code to hatch-cash-node version of gitian-build.py
     # and raise a warning if it differs.
     # Need to add newlines back in order to diff against file.
     our_source = [line + '\n' for line in
@@ -353,8 +353,8 @@ def main():
                   "         directory.")
             print('*' * 70 + RED[0] + BOLD[0])
 
-    # Update inputs/bitcoin/ to the commit to build
-    os.chdir(os.path.join(workdir, 'gitian-builder/inputs/bitcoin'))
+    # Update inputs/hatch/ to the commit to build
+    os.chdir(os.path.join(workdir, 'gitian-builder/inputs/hatch'))
 
     subprocess.check_call(['git', 'fetch'])
     if args.merge_request:

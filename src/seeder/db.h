@@ -1,4 +1,4 @@
-// Copyright (c) 2017-2024 The Bitcoin developers
+// Copyright (c) 2025-2026 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -8,7 +8,7 @@
 #include <netbase.h>
 #include <protocol.h>
 #include <random.h>
-#include <seeder/bitcoin.h>
+#include <seeder/hatch.h>
 #include <seeder/util.h>
 #include <sync.h>
 #include <version.h>

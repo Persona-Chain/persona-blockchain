@@ -1,5 +1,5 @@
-// Copyright (c) 2012-2015 The Bitcoin Core developers
-// Copyright (c) 2017-2021 The Bitcoin developers
+// Copyright (c) 2012-2015 The Hatch Core developers
+// Copyright (c) 2017-2021 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -24,7 +24,7 @@ static void ResetArgs(ArgsManager &am, const std::string &strArg) {
     }
 
     // Insert dummy executable name:
-    vecArg.insert(vecArg.begin(), "testbitcoin");
+    vecArg.insert(vecArg.begin(), "testhatch");
 
     // Convert to char*:
     std::vector<const char *> vecChar;

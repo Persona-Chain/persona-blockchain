@@ -1,6 +1,6 @@
-// Copyright (c) 2010 Satoshi Nakamoto
-// Copyright (c) 2009-2018 The Bitcoin Core developers
-// Copyright (c) 2018-2023 The Bitcoin developers
+// Copyright (c) 2010 Sphere of MyDAO
+// Copyright (c) 2009-2018 The Hatch Core developers
+// Copyright (c) 2018-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -187,7 +187,7 @@ Amount AmountFromValue(const UniValue &value) {
         throw JSONRPCError(RPC_TYPE_ERROR, "Invalid amount");
     }
 
-    Amount amt = n * SATOSHI;
+    Amount amt = n * SPECK;
     if (!MoneyRange(amt)) {
         throw JSONRPCError(RPC_TYPE_ERROR, "Amount out of range");
     }
@@ -325,7 +325,7 @@ static UniValue stop(const Config &config, const JSONRPCRequest &jsonRequest) {
     if (jsonRequest.fHelp || jsonRequest.params.size() > 1) {
         throw std::runtime_error(RPCHelpMan{
             "stop",
-            "\nStop Bitcoin server.",
+            "\nStop Hatch server.",
             {},
             RPCResults{},
             RPCExamples{""},
@@ -338,7 +338,7 @@ static UniValue stop(const Config &config, const JSONRPCRequest &jsonRequest) {
     if (jsonRequest.params[0].isNum()) {
         MilliSleep(jsonRequest.params[0].get_int());
     }
-    return "Bitcoin server stopping";
+    return "Hatch server stopping";
 }
 
 static UniValue uptime(const Config &config,
@@ -608,9 +608,9 @@ std::vector<std::string> CRPCTable::listCommands() const {
 std::string HelpExampleCli(const std::string &methodname,
                            const std::string &args) {
     if (args.empty()) {
-        return "> bitcoin-cli " + methodname + "\n";
+        return "> hatch-cli " + methodname + "\n";
     } else {
-        return "> bitcoin-cli " + methodname + " " + args + "\n";
+        return "> hatch-cli " + methodname + " " + args + "\n";
     }
 }
 

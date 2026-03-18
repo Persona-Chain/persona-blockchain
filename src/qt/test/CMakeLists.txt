@@ -1,14 +1,14 @@
-# Copyright (c) 2018-2024 The Bitcoin developers
+# Copyright (c) 2018-2024 The Hatch developers
 
-project(test_bitcoin-qt)
+project(test_hatch-qt)
 
 include(TestSuite)
-create_test_suite(bitcoin-qt)
-add_dependencies(check check-bitcoin-qt)
+create_test_suite(hatch-qt)
+add_dependencies(check check-hatch-qt)
 
-add_test_to_suite(bitcoin-qt test_bitcoin-qt
+add_test_to_suite(hatch-qt test_hatch-qt
 	apptests.cpp
-	bitcoinaddressvalidatortests.cpp
+	hatchaddressvalidatortests.cpp
 	compattests.cpp
 	guiutiltests.cpp
 	rpcnestedtests.cpp
@@ -20,17 +20,17 @@ add_test_to_suite(bitcoin-qt test_bitcoin-qt
 	../../test/setup_common.cpp
 )
 
-target_link_libraries(test_bitcoin-qt bitcoin-qt-base Qt5::Test)
+target_link_libraries(test_hatch-qt hatch-qt-base Qt5::Test)
 
 # Wallet
-if(BUILD_BITCOIN_WALLET)
-	# Add wallet functionality to test_bitcoin-qt
-	target_sources(test_bitcoin-qt
+if(BUILD_HATCH_WALLET)
+	# Add wallet functionality to test_hatch-qt
+	target_sources(test_hatch-qt
 		PRIVATE
 			addressbooktests.cpp
 			wallettests.cpp
 			../../wallet/test/wallet_test_fixture.cpp
 	)
 
-	target_link_libraries(test_bitcoin-qt wallet)
+	target_link_libraries(test_hatch-qt wallet)
 endif()

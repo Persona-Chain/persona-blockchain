@@ -1,5 +1,5 @@
-// Copyright (c) 2022 The Bitcoin Core developers
-// Copyright (c) 2024 The Bitcoin developers
+// Copyright (c) 2022 The Hatch Core developers
+// Copyright (c) 2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -20,7 +20,7 @@ CTxMemPoolEntry ConsumeTxMemPoolEntry(FuzzedDataProvider& fuzzed_data_provider, 
     // policy/feerate.cpp:28:34: runtime error: signed integer overflow: 34873208148477500 * 1000 cannot be represented in type 'long'
     //
     // Reproduce using CFeeRate(348732081484775, 10).GetFeePerK()
-    const Amount fee = ConsumeMoney(fuzzed_data_provider, /*max=*/(std::numeric_limits<int64_t>::max() / int64_t{100'000}) * SATOSHI);
+    const Amount fee = ConsumeMoney(fuzzed_data_provider, /*max=*/(std::numeric_limits<int64_t>::max() / int64_t{100'000}) * SPECK);
     assert(MoneyRange(fee));
     const int64_t time = fuzzed_data_provider.ConsumeIntegral<int64_t>();
     const bool spends_coinbase = fuzzed_data_provider.ConsumeBool();

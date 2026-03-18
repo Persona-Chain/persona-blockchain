@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2018-2022 The Bitcoin developers
+# Copyright (c) 2018-2022 The Hatch developers
 
 import sys
 

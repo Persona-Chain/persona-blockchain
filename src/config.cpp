@@ -27,7 +27,7 @@ bool GlobalConfig::SetConfiguredMaxBlockSize(uint64_t blockSize) {
         return false;
     }
 
-    // We limit this block size parameter to what the machine can physically address on 32-bit (2GB)
+    // We limit this block size parameter to the configured consensus maximum (1TB)
     if (blockSize > MAX_CONSENSUS_BLOCK_SIZE) {
         return false;
     }

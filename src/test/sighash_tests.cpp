@@ -1,5 +1,5 @@
-// Copyright (c) 2013-2016 The Bitcoin Core developers
-// Copyright (c) 2020-2024 The Bitcoin developers
+// Copyright (c) 2013-2016 The Hatch Core developers
+// Copyright (c) 2020-2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -117,7 +117,7 @@ static void RandomTransaction(CMutableTransaction &tx, bool fSingle) {
     for (int out = 0; out < outs; out++) {
         tx.vout.push_back(CTxOut());
         CTxOut &txout = tx.vout.back();
-        txout.nValue = int64_t(InsecureRandRange(100000000)) * SATOSHI;
+        txout.nValue = int64_t(InsecureRandRange(100000000)) * SPECK;
         RandomScript(txout.scriptPubKey);
     }
 }

@@ -1,4 +1,4 @@
-// Copyright (c) 2018-2021 The Bitcoin developers
+// Copyright (c) 2018-2021 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -14,9 +14,9 @@ public:
     //! number of blocks stored in file
     unsigned int nBlocks;
     //! number of used bytes of block file
-    unsigned int nSize;
+    uint64_t nSize;
     //! number of used bytes in the undo file
-    unsigned int nUndoSize;
+    uint64_t nUndoSize;
     //! lowest height of block in file
     unsigned int nHeightFirst;
     //! highest height of block in file

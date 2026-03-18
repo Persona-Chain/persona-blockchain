@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2021 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2017-2021 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -15,40 +15,40 @@
 #include <type_traits>
 
 /**
- * Fee rate in satoshis per kilobyte: Amount / kB
+ * Fee rate in specks per kilobyte: Amount / kB
  */
 class CFeeRate {
 private:
-    // unit is satoshis-per-1,000-bytes
-    Amount nSatoshisPerK;
+    // unit is specks-per-1,000-bytes
+    Amount nSpecksPerK;
 
 public:
     /**
-     * Fee rate of 0 satoshis per kB.
+     * Fee rate of 0 specks per kB.
      */
-    constexpr CFeeRate() : nSatoshisPerK() {}
-    explicit constexpr CFeeRate(const Amount _nSatoshisPerK)
-        : nSatoshisPerK(_nSatoshisPerK) {}
+    constexpr CFeeRate() : nSpecksPerK() {}
+    explicit constexpr CFeeRate(const Amount _nSpecksPerK)
+        : nSpecksPerK(_nSpecksPerK) {}
 
     /**
-     * Constructor for a fee rate in satoshis per kB. The size in bytes must not
+     * Constructor for a fee rate in specks per kB. The size in bytes must not
      * exceed (2^63 - 1)
      */
     CFeeRate(const Amount nFeePaid, size_t nBytes);
 
     /**
-     * Return the fee in satoshis for the given size in bytes.
+     * Return the fee in specks for the given size in bytes.
      */
     Amount GetFee(size_t nBytes) const;
 
     /**
-     * Return the ceiling of a fee calculation in satoshis for the given size in
+     * Return the ceiling of a fee calculation in specks for the given size in
      * bytes.
      */
     Amount GetFeeCeiling(size_t nBytes) const;
 
     /**
-     * Return the fee in satoshis for a size of 1000 bytes
+     * Return the fee in specks for a size of 1000 bytes
      */
     Amount GetFeePerK() const { return GetFee(1000); }
 
@@ -56,7 +56,7 @@ public:
      * Equality
      */
     friend constexpr bool operator==(const CFeeRate a, const CFeeRate b) {
-        return a.nSatoshisPerK == b.nSatoshisPerK;
+        return a.nSpecksPerK == b.nSpecksPerK;
     }
     friend constexpr bool operator!=(const CFeeRate a, const CFeeRate b) {
         return !(a == b);
@@ -66,22 +66,22 @@ public:
      * Comparison
      */
     friend bool operator<(const CFeeRate &a, const CFeeRate &b) {
-        return a.nSatoshisPerK < b.nSatoshisPerK;
+        return a.nSpecksPerK < b.nSpecksPerK;
     }
     friend bool operator>(const CFeeRate &a, const CFeeRate &b) {
-        return a.nSatoshisPerK > b.nSatoshisPerK;
+        return a.nSpecksPerK > b.nSpecksPerK;
     }
     friend bool operator<=(const CFeeRate &a, const CFeeRate &b) {
-        return a.nSatoshisPerK <= b.nSatoshisPerK;
+        return a.nSpecksPerK <= b.nSpecksPerK;
     }
     friend bool operator>=(const CFeeRate &a, const CFeeRate &b) {
-        return a.nSatoshisPerK >= b.nSatoshisPerK;
+        return a.nSpecksPerK >= b.nSpecksPerK;
     }
     CFeeRate &operator+=(const CFeeRate &a) {
-        nSatoshisPerK += a.nSatoshisPerK;
+        nSpecksPerK += a.nSpecksPerK;
         return *this;
     }
     std::string ToString() const;
 
-    SERIALIZE_METHODS(CFeeRate, obj) { READWRITE(obj.nSatoshisPerK); }
+    SERIALIZE_METHODS(CFeeRate, obj) { READWRITE(obj.nSpecksPerK); }
 };

@@ -76,35 +76,35 @@ trap cleanup_tmp EXIT
 
 if [ "$current_branch" = "$compare_base" ]; then
   echo "Building $compare_base..." >&2
-  ninja bench_bitcoin >/dev/null && \
+  ninja bench_hatch >/dev/null && \
     echo "Benchmarking $compare_base..." && \
-    src/bench/bench_bitcoin "$filter_arg" > "$result_base" || exit 1
+    src/bench/bench_hatch "$filter_arg" > "$result_base" || exit 1
   echo "Building $compare_branch..." >&2
   git checkout "$compare_branch" >&2 && \
-    ninja bench_bitcoin >/dev/null && \
+    ninja bench_hatch >/dev/null && \
     echo "Benchmarking $compare_branch" && \
-    src/bench/bench_bitcoin "$filter_arg" > "$result_branch" || exit 1
+    src/bench/bench_hatch "$filter_arg" > "$result_branch" || exit 1
 elif [ "$current_branch" = "$compare_branch" ]; then
   echo "Building $compare_branch..." >&2
-  ninja bench_bitcoin >/dev/null && \
+  ninja bench_hatch >/dev/null && \
     echo "Bechmarking $compare_branch..." && \
-    src/bench/bench_bitcoin "$filter_arg" > "$result_branch" || exit 1
+    src/bench/bench_hatch "$filter_arg" > "$result_branch" || exit 1
   echo "Building $compare_base..." >&2
   git checkout "$compare_base" >&2 && \
-    ninja bench_bitcoin >/dev/null && \
+    ninja bench_hatch >/dev/null && \
     echo "Bechmarking $compare_base..." && \
-    src/bench/bench_bitcoin "$filter_arg" > "$result_base" || exit 1
+    src/bench/bench_hatch "$filter_arg" > "$result_base" || exit 1
 else
   echo "Building $compare_base..." >&2
   git checkout "$compare_base" >&2 && \
-    ninja bench_bitcoin >/dev/null && \
+    ninja bench_hatch >/dev/null && \
     echo "Bechmarking $compare_base..." && \
-    src/bench/bench_bitcoin "$filter_arg" > "$result_base" || exit 1
+    src/bench/bench_hatch "$filter_arg" > "$result_base" || exit 1
   echo "Building $compare_branch..." >&2
   git checkout "$compare_branch" >&2 && \
-    ninja bench_bitcoin >/dev/null && \
+    ninja bench_hatch >/dev/null && \
     echo "Bechmarking $compare_branch..." && \
-    src/bench/bench_bitcoin "$filter_arg" > "$result_branch" || exit 1
+    src/bench/bench_hatch "$filter_arg" > "$result_branch" || exit 1
 fi
 # return to the previously checked out branch
 git checkout "$current_branch" >&2

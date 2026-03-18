@@ -1,5 +1,5 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2024 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2025-2026 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -92,7 +92,7 @@ BOOST_AUTO_TEST_CASE(tx_valid) {
                 const auto& scriptPubKey = mapprevOutScriptPubKeys[outpoint] = ParseScript(vinput[2].get_str());
                 Amount amount = Amount::zero();
                 if (vinput.size() >= 4) {
-                    amount = mapprevOutValues[outpoint] = vinput[3].get_int64() * SATOSHI;
+                    amount = mapprevOutValues[outpoint] = vinput[3].get_int64() * SPECK;
                 }
                 coins.AddCoin(outpoint, Coin(CTxOut(amount, scriptPubKey), 1, false), false);
             }
@@ -194,7 +194,7 @@ BOOST_AUTO_TEST_CASE(tx_invalid) {
                 const auto& scriptPubKey = mapprevOutScriptPubKeys[outpoint] = ParseScript(vinput[2].get_str());
                 Amount amount = Amount::zero();
                 if (vinput.size() >= 4) {
-                    amount = mapprevOutValues[outpoint] = vinput[3].get_int64() * SATOSHI;
+                    amount = mapprevOutValues[outpoint] = vinput[3].get_int64() * SPECK;
                 }
                 coins.AddCoin(outpoint, Coin(CTxOut(amount, scriptPubKey), 1, false), false);
             }
@@ -353,7 +353,7 @@ static void CreateCreditAndSpend(const CKeyStore &keystore,
     outputm.vin[0].prevout = COutPoint();
     outputm.vin[0].scriptSig = CScript();
     outputm.vout.resize(1);
-    outputm.vout[0].nValue = SATOSHI;
+    outputm.vout[0].nValue = SPECK;
     outputm.vout[0].scriptPubKey = outscript;
     CDataStream ssout(SER_NETWORK, PROTOCOL_VERSION);
     ssout << outputm;
@@ -368,7 +368,7 @@ static void CreateCreditAndSpend(const CKeyStore &keystore,
     inputm.vin.resize(1);
     inputm.vin[0].prevout = COutPoint(output->GetId(), 0);
     inputm.vout.resize(1);
-    inputm.vout[0].nValue = SATOSHI;
+    inputm.vout[0].nValue = SPECK;
     inputm.vout[0].scriptPubKey = CScript();
 
     auto const context = std::nullopt;
@@ -462,7 +462,7 @@ BOOST_AUTO_TEST_CASE(test_big_transaction) {
     CCoinsView dummy;
     CCoinsViewCache coins(&dummy);
 
-    constexpr Amount inOutAmt = 1000 * SATOSHI;
+    constexpr Amount inOutAmt = 1000 * SPECK;
 
     for (size_t ij = 0; ij < OUTPUT_COUNT; ij++) {
         size_t i = mtx.vin.size();
@@ -668,9 +668,9 @@ BOOST_AUTO_TEST_CASE(test_IsStandard) {
 
     // Check dust with default relay fee:
     Amount nDustThreshold = 3 * 182 * dustRelayFee.GetFeePerK() / 1000;
-    BOOST_CHECK_EQUAL(nDustThreshold, 546 * SATOSHI);
+    BOOST_CHECK_EQUAL(nDustThreshold, 546 * SPECK);
     // dust:
-    t.vout[0].nValue = nDustThreshold - SATOSHI;
+    t.vout[0].nValue = nDustThreshold - SPECK;
     BOOST_CHECK(!IsStandardTx(CTransaction(t), reason, flags));
     // not dust:
     t.vout[0].nValue = nDustThreshold;
@@ -678,12 +678,12 @@ BOOST_AUTO_TEST_CASE(test_IsStandard) {
 
     // Check dust with odd relay fee to verify rounding:
     // nDustThreshold = 182 * 1234 / 1000 * 3
-    dustRelayFee = CFeeRate(1234 * SATOSHI);
+    dustRelayFee = CFeeRate(1234 * SPECK);
     // dust:
-    t.vout[0].nValue = (672 - 1) * SATOSHI;
+    t.vout[0].nValue = (672 - 1) * SPECK;
     BOOST_CHECK(!IsStandardTx(CTransaction(t), reason, flags));
     // not dust:
-    t.vout[0].nValue = 672 * SATOSHI;
+    t.vout[0].nValue = 672 * SPECK;
     BOOST_CHECK(IsStandardTx(CTransaction(t), reason, flags));
     dustRelayFee = CFeeRate(DUST_RELAY_TX_FEE);
 
@@ -1083,13 +1083,13 @@ BOOST_AUTO_TEST_CASE(CTxOut_ToString) {
     txout.nValue = Amount::zero();
     BOOST_CHECK_EQUAL(txout.ToString(), "CTxOut(nValue=0.00000000, scriptPubKey=76a9141234567890abcdefa1a2a3a4)");
 
-    txout.nValue = 123'456'000 * SATOSHI;
+    txout.nValue = 123'456'000 * SPECK;
     BOOST_CHECK_EQUAL(txout.ToString(), "CTxOut(nValue=1.23456000, scriptPubKey=76a9141234567890abcdefa1a2a3a4)");
 
     txout.nValue = 1230 * COIN;
     BOOST_CHECK_EQUAL(txout.ToString(), "CTxOut(nValue=1230.00000000, scriptPubKey=76a9141234567890abcdefa1a2a3a4)");
 
-    txout.nValue = -123'456'000 * SATOSHI;
+    txout.nValue = -123'456'000 * SPECK;
     //BOOST_CHECK_EQUAL(txout.ToString(), "CTxOut(nValue=-1.23456000, scriptPubKey=76a9141234567890abcdefa1a2a3a4)");
     // test fails with current implementation ("-1.-23456000")
 

@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2019 The Bitcoin Core developers
-// Copyright (c) 2019-2021 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2019 The Hatch Core developers
+// Copyright (c) 2019-2021 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -9,17 +9,19 @@
 #include <fs.h>
 #include <serialize.h>
 
+#include <cstdint>
+
 #include <string>
 
 struct FlatFilePos {
     int nFile;
-    unsigned int nPos;
+    uint64_t nPos;
 
     SERIALIZE_METHODS(FlatFilePos, obj) { READWRITE(VARINT_MODE(obj.nFile, VarIntMode::NONNEGATIVE_SIGNED), VARINT(obj.nPos)); }
 
     FlatFilePos() : nFile(-1), nPos(0) {}
 
-    FlatFilePos(int nFileIn, unsigned int nPosIn)
+    FlatFilePos(int nFileIn, uint64_t nPosIn)
         : nFile(nFileIn), nPos(nPosIn) {}
 
     friend bool operator==(const FlatFilePos &a, const FlatFilePos &b) {

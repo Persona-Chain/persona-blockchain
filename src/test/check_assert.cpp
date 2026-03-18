@@ -1,4 +1,4 @@
-// Copyright (c) 2021-2022 The Bitcoin developers
+// Copyright (c) 2021-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -45,7 +45,7 @@
 #if defined(__GNUC__) && (__GNUC__ > 11 || (__GNUC__ == 11 && __GNUC_MINOR__ >= 1))
 // GCC version 11.1 and later incorrectly warn of a maybe uninitialized usage
 // of std::array, so we disable the warning.
-// See https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node/-/issues/351
+// See https://gitlab.com/hatch-cash-node/hatch-cash-node/-/issues/351
 // See https://godbolt.org/z/vWYxTh4eo
 // See https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101831
 #pragma GCC diagnostic push

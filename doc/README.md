@@ -1,12 +1,12 @@
-# Bitcoin Cash Node Setup
+# Persona Chain Setup
 
-Bitcoin Cash Node is a node and wallet implementation for the Bitcoin Cash network.
-It downloads and, by default, stores the entire history of Bitcoin Cash
+Persona Chain is a node and wallet implementation for the Persona Chain network.
+It downloads and, by default, stores the entire history of Hatch Cash
 transactions, which requires a few hundred gigabytes of disk space. Depending on
 the speed of your computer and network connection, the synchronization process
 can take anywhere from a few hours to a day or more.
 
-To download Bitcoin Cash Node, visit [bitcoincashnode.org](https://bitcoincashnode.org/).
+To download Persona Chain, visit [personachain.org](https://personachain.org/).
 
 ## Verify
 
@@ -18,15 +18,15 @@ Get the keys for versions 25.0.0 or later:
 
 ```
 VERSION="25.0.0"
-URL="https://download.bitcoincashnode.org/releases/${VERSION}/src/bitcoin-cash-node-${VERSION}.tar.gz"
-KEYS_FILE="bitcoin-cash-node-${VERSION}/contrib/gitian-signing/keys.txt"
+URL="https://download.personachain.org/releases/${VERSION}/src/hatch-cash-node-${VERSION}.tar.gz"
+KEYS_FILE="hatch-cash-node-${VERSION}/contrib/gitian-signing/keys.txt"
 wget -q -O - "${URL}" | tar -zxOf - "${KEYS_FILE}" | while read FINGERPRINT _; do gpg --recv-keys "${FINGERPRINT}"; done
 ```
 
 Get the keys for version 25.0.0:
 
 ```
-URL="https://download.bitcoincashnode.org/keys/keys.txt"
+URL="https://download.personachain.org/keys/keys.txt"
 wget -q -O - "${URL}" | while read FINGERPRINT _; do gpg --recv-keys "${FINGERPRINT}"; done
 ```
 
@@ -35,7 +35,7 @@ Check the binaries (all versions):
 ```
 FILE_PATTERN="./*-sha256sums.${VERSION}.asc"
 gpg --verify-files ${FILE_PATTERN}
-grep "bitcoin-cash-node-${VERSION}" ${FILE_PATTERN} | cut -d " " -f 2- | xargs ls 2> /dev/null |\
+grep "hatch-cash-node-${VERSION}" ${FILE_PATTERN} | cut -d " " -f 2- | xargs ls 2> /dev/null |\
   xargs -i grep -h "{}" ${FILE_PATTERN} | uniq | sha256sum -c
 ```
 
@@ -47,27 +47,27 @@ unexpectedly, the presence of those warnings should be heeded with extreme cauti
 
 ## Running
 
-The following are some helpful notes on how to run Bitcoin Cash Node on your
+The following are some helpful notes on how to run Persona Chain on your
 native platform.
 
 ### Unix
 
 Unpack the files into a directory and run:
 
-- `bin/bitcoin-qt` (GUI) or
-- `bin/bitcoind` (headless)
+- `bin/hatch-qt` (GUI) or
+- `bin/hatchd` (headless)
 
 ### Windows
 
-Unpack the files into a directory, and then run `bitcoin-qt.exe`.
+Unpack the files into a directory, and then run `hatch-qt.exe`.
 
 ### macOS
 
-Drag `bitcoin-cash-node` to your applications folder, and then run `bitcoin-cash-node`.
+Drag `hatch-cash-node` to your applications folder, and then run `hatch-cash-node`.
 
 ## Help
 
-- Ask for help on the [Bitcoin Cash Node Subreddit](https://www.reddit.com/r/bchnode/), [Bitcoin Cash Node Slack](https://join.slack.com/t/bitcoincashnode/shared_invite/zt-egg3c36d-2cglIrKcbnGpIQFaKFzCWA) or [Bitcoin Cash Node Telegram](https://t.me/bitcoincashnode).
+- Ask for help on the [Persona Chain Subreddit](https://www.reddit.com/r/bchnode/), [Persona Chain Slack](https://join.slack.com/t/personachain/shared_invite/zt-egg3c36d-2cglIrKcbnGpIQFaKFzCWA) or [Persona Chain Telegram](https://t.me/personachain).
 
 ## License
 

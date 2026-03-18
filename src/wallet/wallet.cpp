@@ -1,7 +1,7 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2021-2023 The Bitcoin developers
-// Copyright (c) 2022 The Bitcoin Cash Node developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2021-2023 The Hatch developers
+// Copyright (c) 2022 The Persona Chain developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -1029,9 +1029,9 @@ bool CWallet::AddToWallet(const CWalletTx &wtxIn, bool fFlushOnClose) {
 #ifndef WIN32
         // Substituting the wallet name isn't currently supported on windows
         // because windows shell escaping has not been implemented yet:
-        // https://github.com/bitcoin/bitcoin/pull/13339#issuecomment-537384875
+        // https://github.com/hatch/hatch/pull/13339#issuecomment-537384875
         // A few ways it could be implemented in the future are described in:
-        // https://github.com/bitcoin/bitcoin/pull/13339#issuecomment-461288094
+        // https://github.com/hatch/hatch/pull/13339#issuecomment-461288094
         ReplaceAll(strCmd, "%w", ShellEscape(GetName()));
 #endif
         std::thread t(runCommand, strCmd);
@@ -1930,7 +1930,7 @@ CWallet::ScanResult CWallet::ScanForWalletTransactions(
                     // prevent marking transactions as coming from the wrong
                     // block.
                     // TODO: This should return success instead of failure, see
-                    // https://github.com/bitcoin/bitcoin/pull/14711#issuecomment-458342518
+                    // https://github.com/hatch/hatch/pull/14711#issuecomment-458342518
                     result.failed_block = block_hash;
                     result.status = ScanResult::FAILURE;
                     break;
@@ -2554,7 +2554,7 @@ void CWallet::AvailableCoins(interfaces::Chain::Lock &locked_chain,
 
         bool safeTx = pcoin->IsTrusted(locked_chain);
 
-        // Bitcoin-ABC: Removed check that prevents consideration of coins from
+        // Hatch-ABC: Removed check that prevents consideration of coins from
         // transactions that are replacing other transactions. This check based
         // on pcoin->mapValue.count("replaces_txid") which was not being set
         // anywhere.
@@ -2568,7 +2568,7 @@ void CWallet::AvailableCoins(interfaces::Chain::Lock &locked_chain,
         // D could all be accepted (instead of just B and D, or just A and A'
         // like the user would want).
 
-        // Bitcoin-ABC: retained this check as 'replaced_by_txid' is still set
+        // Hatch-ABC: retained this check as 'replaced_by_txid' is still set
         // in the wallet code.
         if (nDepth == 0 && pcoin->mapValue.count("replaced_by_txid")) {
             safeTx = false;
@@ -3097,7 +3097,7 @@ CreateTransactionResult CWallet::CreateTransaction(
         // make it as fast as we can here to ease the upgrade transition
         if (coinsel == CoinSelectionHint::Fast || coinsel == CoinSelectionHint::FastReserved) {
             AvailableCoins(*locked_chain, vAvailableCoins, fOnlySafe, &coinControl,
-                SATOSHI,   // nMinimumAmount
+                SPECK,   // nMinimumAmount
                 MAX_MONEY, // nMaximumAmount
                 10 * nValue, // nMinimumSumAmount
                 0, 0, 9999999,
@@ -3114,7 +3114,7 @@ CreateTransactionResult CWallet::CreateTransaction(
 
         // Create change script that will be used if we need change
         // TODO: pass in scriptChange instead of reservekey so
-        // change transaction isn't always pay-to-bitcoin-address
+        // change transaction isn't always pay-to-hatch-address
         CScript scriptChange;
 
         // coin control: send change to custom address
@@ -4309,8 +4309,8 @@ void CWallet::GetKeyBirthTimes(
  *   the block time.
  *
  * For more information see CWalletTx::nTimeSmart,
- * https://bitcointalk.org/?topic=54527, or
- * https://github.com/bitcoin/bitcoin/pull/1393.
+ * https://hatchtalk.org/?topic=54527, or
+ * https://github.com/hatch/hatch/pull/1393.
  */
 unsigned int CWallet::ComputeTimeSmart(const CWalletTx &wtx) const {
     unsigned int nTimeSmart = wtx.nTimeReceived;

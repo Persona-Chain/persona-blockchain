@@ -1,5 +1,5 @@
-// Copyright (c) 2013-2015 The Bitcoin Core developers
-// Copyright (c) 2017-2023 The Bitcoin developers
+// Copyright (c) 2013-2015 The Hatch Core developers
+// Copyright (c) 2017-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -66,7 +66,7 @@ BOOST_AUTO_TEST_CASE(blockfail) {
     tx.vin.resize(1);
     tx.vin[0].scriptSig.resize(10);
     tx.vout.resize(1);
-    tx.vout[0].nValue = 42 * SATOSHI;
+    tx.vout[0].nValue = 42 * SPECK;
     const CTransaction coinbaseTx(tx);
 
     block.vtx.resize(1);
@@ -93,7 +93,7 @@ BOOST_AUTO_TEST_CASE(blockfail) {
     const auto blockBaseSize = ::GetSerializeSize(block, PROTOCOL_VERSION);
     fatOpReturnTx.vin.resize(1);
     fatOpReturnTx.vout.resize(1);
-    fatOpReturnTx.vout[0].nValue = 42 * SATOSHI;
+    fatOpReturnTx.vout[0].nValue = 42 * SPECK;
     fatOpReturnTx.vout[0].scriptPubKey = CScript() << OP_RETURN << std::vector<uint8_t>(size_t(ONE_MEGABYTE - 200));
     const auto fatTxSize = ::GetSerializeSize(fatOpReturnTx, PROTOCOL_VERSION);
     const auto maxTxCount = (MAX_CONSENSUS_BLOCK_SIZE - blockBaseSize) / fatTxSize;
@@ -131,7 +131,7 @@ BOOST_AUTO_TEST_CASE(blockserialization) {
     tx.vin.resize(1);
     tx.vin[0].scriptSig.resize(10);
     tx.vout.resize(1);
-    tx.vout[0].nValue = 42 * SATOSHI;
+    tx.vout[0].nValue = 42 * SPECK;
     const CTransaction coinbaseTx(tx);
 
     block.vtx.resize(1);
@@ -192,9 +192,9 @@ BOOST_FIXTURE_TEST_CASE(check_read_raw_block_from_disk, TestChain100Setup) {
     BOOST_REQUIRE(filep != nullptr);
 
     CMessageHeader::MessageMagic origMagic;
-    unsigned int origBlockSize;
-    const long headerPos = long(blockPos.nPos) - long(sizeof(origMagic) + sizeof(origBlockSize));
-    BOOST_REQUIRE(0 == std::fseek(filep, headerPos, SEEK_SET));
+    uint64_t origBlockSize;
+    const int64_t headerPos = int64_t(blockPos.nPos) - int64_t(sizeof(origMagic) + sizeof(origBlockSize));
+    BOOST_REQUIRE(0 == std::fseek(filep, static_cast<long>(headerPos), SEEK_SET));
 
     file >> origMagic >> origBlockSize;
 
@@ -212,7 +212,7 @@ BOOST_FIXTURE_TEST_CASE(check_read_raw_block_from_disk, TestChain100Setup) {
     BOOST_REQUIRE_EQUAL(*optBlockSize, origBlockSize);
 
     // Next, mess up the on-disk magic -- ReadRawBlockFromDisk() should fail
-    BOOST_REQUIRE(0 == std::fseek(filep, headerPos, SEEK_SET));
+    BOOST_REQUIRE(0 == std::fseek(filep, static_cast<long>(headerPos), SEEK_SET));
     auto badMagic = origMagic;
     std::reverse(badMagic.begin(), badMagic.end());
     file << badMagic;
@@ -223,7 +223,7 @@ BOOST_FIXTURE_TEST_CASE(check_read_raw_block_from_disk, TestChain100Setup) {
     BOOST_REQUIRE(rawBlock.empty());
     BOOST_REQUIRE(!ReadBlockSizeFromDisk(pindex, chainParams)); // ReadBlockSizeFromDisk should also fail
     // Restore the on-disk magic
-    BOOST_REQUIRE(0 == std::fseek(filep, headerPos, SEEK_SET));
+    BOOST_REQUIRE(0 == std::fseek(filep, static_cast<long>(headerPos), SEEK_SET));
     file << origMagic;
     BOOST_REQUIRE(0 == std::fflush(filep));
     // Should work again
@@ -235,9 +235,9 @@ BOOST_FIXTURE_TEST_CASE(check_read_raw_block_from_disk, TestChain100Setup) {
     BOOST_REQUIRE_EQUAL(*optBlockSize, origBlockSize);
 
     // Try forbidden sizes -- ReadRawBlockFromDisk() and/or ReadBlockSizeFromDisk() should always guard against these
-    for (const unsigned badSize : {unsigned{BLOCK_HEADER_SIZE-1u}, unsigned{MAX_CONSENSUS_BLOCK_SIZE+1u}}) {
+    for (const uint64_t badSize : {uint64_t{BLOCK_HEADER_SIZE - 1u}, MAX_CONSENSUS_BLOCK_SIZE + 1u}) {
         // Next, mess up the on-disk size -- ReadRawBlockFromDisk() should fail
-        BOOST_REQUIRE(0 == std::fseek(filep, headerPos + sizeof(origMagic), SEEK_SET));
+        BOOST_REQUIRE(0 == std::fseek(filep, static_cast<long>(headerPos + sizeof(origMagic)), SEEK_SET));
         file << badSize;
         BOOST_REQUIRE(0 == std::fflush(filep));
 
@@ -246,7 +246,7 @@ BOOST_FIXTURE_TEST_CASE(check_read_raw_block_from_disk, TestChain100Setup) {
         BOOST_REQUIRE(!ReadBlockSizeFromDisk(pindex, chainParams));
         BOOST_REQUIRE(rawBlock.empty());
         // Restore the on-disk size
-        BOOST_REQUIRE(0 == std::fseek(filep, headerPos + sizeof(origMagic), SEEK_SET));
+        BOOST_REQUIRE(0 == std::fseek(filep, static_cast<long>(headerPos + sizeof(origMagic)), SEEK_SET));
         file << origBlockSize;
         BOOST_REQUIRE(0 == std::fflush(filep));
         // Should work again

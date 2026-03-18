@@ -1,5 +1,5 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2024 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2025-2026 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -21,7 +21,7 @@
 #include <util/system.h>
 
 #if defined(HAVE_CONSENSUS_LIB)
-#include <script/bitcoinconsensus.h>
+#include <script/hatchconsensus.h>
 #endif
 
 #include <test/data/script_tests.json.h>
@@ -186,22 +186,22 @@ static void DoTest(const CScript &scriptPubKey, const CScript &scriptSig,
     CDataStream stream(SER_NETWORK, PROTOCOL_VERSION);
     stream << tx2;
     uint32_t libconsensus_flags =
-        flags & bitcoinconsensus_SCRIPT_FLAGS_VERIFY_ALL;
+        flags & hatchconsensus_SCRIPT_FLAGS_VERIFY_ALL;
     if (libconsensus_flags == flags) {
-        if (flags & bitcoinconsensus_SCRIPT_ENABLE_SIGHASH_FORKID) {
-            BOOST_CHECK_MESSAGE(bitcoinconsensus_verify_script_with_amount(
+        if (flags & hatchconsensus_SCRIPT_ENABLE_SIGHASH_FORKID) {
+            BOOST_CHECK_MESSAGE(hatchconsensus_verify_script_with_amount(
                                     scriptPubKey.data(), scriptPubKey.size(),
-                                    txCredit.vout[0].nValue / SATOSHI,
+                                    txCredit.vout[0].nValue / SPECK,
                                     (const uint8_t *)&stream[0], stream.size(),
                                     0, libconsensus_flags, nullptr) == expect,
                                 message);
         } else {
-            BOOST_CHECK_MESSAGE(bitcoinconsensus_verify_script_with_amount(
+            BOOST_CHECK_MESSAGE(hatchconsensus_verify_script_with_amount(
                                     scriptPubKey.data(), scriptPubKey.size(), 0,
                                     (const uint8_t *)&stream[0], stream.size(),
                                     0, libconsensus_flags, nullptr) == expect,
                                 message);
-            BOOST_CHECK_MESSAGE(bitcoinconsensus_verify_script(
+            BOOST_CHECK_MESSAGE(hatchconsensus_verify_script(
                                     scriptPubKey.data(), scriptPubKey.size(),
                                     (const uint8_t *)&stream[0], stream.size(),
                                     0, libconsensus_flags, nullptr) == expect,
@@ -1183,7 +1183,7 @@ BOOST_AUTO_TEST_CASE(script_build) {
             .PushSigECDSA(keys.key0)
             .PushRedeem());
 
-    static const Amount TEST_AMOUNT(int64_t(12345000000000) * SATOSHI);
+    static const Amount TEST_AMOUNT(int64_t(12345000000000) * SPECK);
     tests.push_back(
         TestBuilder(CScript() << ToByteVector(keys.pubkey0) << OP_CHECKSIG,
                     "P2PK FORKID", SCRIPT_ENABLE_SIGHASH_FORKID, false,
@@ -1196,7 +1196,7 @@ BOOST_AUTO_TEST_CASE(script_build) {
                     "P2PK INVALID AMOUNT", SCRIPT_ENABLE_SIGHASH_FORKID, false,
                     TEST_AMOUNT)
             .PushSigECDSA(keys.key0, SigHashType().withFork(), 32, 32,
-                          TEST_AMOUNT + SATOSHI)
+                          TEST_AMOUNT + SPECK)
             .SetScriptError(ScriptError::EVAL_FALSE));
     tests.push_back(
         TestBuilder(CScript() << ToByteVector(keys.pubkey0) << OP_CHECKSIG,
@@ -2646,7 +2646,7 @@ BOOST_AUTO_TEST_CASE(script_CHECKMULTISIG12) {
     const ScriptExecutionContext ltdctx1{0, txFrom12.vout[0], txTo12};
     BOOST_CHECK(VerifyScript(goodsig1, scriptPubKey12, gFlags, TransactionSignatureChecker(ltdctx1), &err));
     BOOST_CHECK_MESSAGE(err == ScriptError::OK, ScriptErrorString(err));
-    txTo12.vout[0].nValue = 2 * SATOSHI;
+    txTo12.vout[0].nValue = 2 * SPECK;
     const ScriptExecutionContext ltdctx2{0, txFrom12.vout[0], txTo12};
     BOOST_CHECK( ! VerifyScript(goodsig1, scriptPubKey12, gFlags, TransactionSignatureChecker(ltdctx2), &err));
     BOOST_CHECK_MESSAGE(err == ScriptError::EVAL_FALSE, ScriptErrorString(err));

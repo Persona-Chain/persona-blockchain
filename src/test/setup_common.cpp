@@ -1,5 +1,5 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2021-2023 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2021-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -115,7 +115,7 @@ std::string BasicTestingSetup::GetUserNameFromEnv() {
 #else
     // Grabbing the username using the win32 api is convoluted, and relies on the messy windows.h,
     // so we just fall-back to this if nothing found in env on Windows (or any non-POSIX).
-    return "satoshi";
+    return "speck";
 #endif
 }
 
@@ -163,7 +163,7 @@ TestingSetup::TestingSetup(const std::string &chainName)
 
     /**
      * RPC does not come out of the warmup state on its own. Normally, this is
-     * handled in bitcoind's init path, but unit tests do not trigger this
+     * handled in hatchd's init path, but unit tests do not trigger this
      * codepath, so we call it explicitly as part of setup.
      */
     std::string rpcWarmupStatus;

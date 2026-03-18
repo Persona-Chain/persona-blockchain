@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2022 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2017-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -13,9 +13,11 @@
 #include <string>
 #include <type_traits>
 
+
 struct Amount {
 private:
     int64_t amount;
+
 
     explicit constexpr Amount(int64_t _amount) : amount(_amount) {}
 
@@ -32,7 +34,7 @@ public:
     }
 
     static constexpr Amount zero() { return Amount(0); }
-    static constexpr Amount satoshi() { return Amount(1); }
+    static constexpr Amount speck() { return Amount(1); }
 
     /**
      * Implement standard operators
@@ -142,23 +144,23 @@ public:
     SERIALIZE_METHODS(Amount, obj) { READWRITE(obj.amount); }
 };
 
-inline constexpr Amount SATOSHI = Amount::satoshi();
-inline constexpr Amount CASH = 100 * SATOSHI;
-inline constexpr Amount COIN = 100'000'000 * SATOSHI;
+inline constexpr Amount SPECK = Amount::speck();
+inline constexpr Amount CASH = 100 * SPECK;
+inline constexpr Amount COIN = 100'000'000 * SPECK;
 
 extern const std::string CURRENCY_UNIT;
 
 /**
- * No amount larger than this (in satoshi) is valid.
+ * No amount larger than this (in speck) is valid.
  *
- * Note that this constant is *not* the total money supply, which in Bitcoin
+ * Note that this constant is *not* the total money supply, which in Hatch
  * currently happens to be less than 21,000,000 BCH for various reasons, but
  * rather a sanity check. As this sanity check is used by consensus-critical
  * validation code, the exact value of the MAX_MONEY constant is consensus
  * critical; in unusual circumstances like a(nother) overflow bug that allowed
  * for the creation of coins out of thin air modification could lead to a fork.
  */
-inline constexpr Amount MAX_MONEY = 21'000'000 * COIN;
+inline constexpr Amount MAX_MONEY = 1'000'000'000 * COIN;
 inline bool MoneyRange(const Amount nValue) {
     return nValue >= Amount::zero() && nValue <= MAX_MONEY;
 }

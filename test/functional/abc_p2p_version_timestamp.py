@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2020 The Bitcoin developers
+# Copyright (c) 2020 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test time adjustment behavior when receiving a VERSION message.
@@ -12,7 +12,7 @@ timestamp are used to adjust our local time.
 
 from test_framework.p2p import P2PInterface
 from test_framework.messages import NODE_NETWORK, msg_version
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import assert_equal, connect_nodes
 
 TIME_GENESIS_BLOCK = 1296688602
@@ -42,7 +42,7 @@ class ModifiedVersionTimestampP2PInterface(P2PInterface):
         return create_conn
 
 
-class VersionTimestampTest(BitcoinTestFramework):
+class VersionTimestampTest(HatchTestFramework):
     def set_test_params(self):
         self.num_nodes = 2
 

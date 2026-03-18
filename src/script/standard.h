@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2020-2022 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2020-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -87,7 +87,7 @@ public:
  *  * CNoDestination: no destination set
  *  * CKeyID: TX_PUBKEYHASH destination
  *  * ScriptID: TX_SCRIPTHASH destination
- *  A CTxDestination is the internal data type encoded in a Bitcoin Cash address
+ *  A CTxDestination is the internal data type encoded in a Persona Chain address
  */
 using CTxDestination = boost::variant<CNoDestination, CKeyID, ScriptID>;
 
@@ -146,7 +146,7 @@ bool ExtractDestinations(const CScript &scriptPubKey, txnouttype &typeRet,
                          int &nRequiredRet, uint32_t flags);
 
 /**
- * Generate a Bitcoin scriptPubKey for the given CTxDestination. Returns a P2PKH
+ * Generate a Hatch scriptPubKey for the given CTxDestination. Returns a P2PKH
  * script for a CKeyID destination, a P2SH script for a ScriptID, and an empty
  * script for CNoDestination.
  */

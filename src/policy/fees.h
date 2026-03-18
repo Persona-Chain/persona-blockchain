@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2021 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2017-2021 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 #pragma once
@@ -16,8 +16,8 @@
 class CFeeRate;
 
 // Minimum and Maximum values for tracking feerates
-static constexpr Amount MIN_FEERATE(10 * SATOSHI);
-static constexpr Amount MAX_FEERATE(int64_t(1e7) * SATOSHI);
+static constexpr Amount MIN_FEERATE(10 * SPECK);
+static constexpr Amount MAX_FEERATE(int64_t(1e7) * SPECK);
 
 // We have to lump transactions into buckets based on feerate, but we want to be
 // able to give accurate estimates over a large range of potential feerates.

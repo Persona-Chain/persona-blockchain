@@ -1,6 +1,6 @@
-# Copyright (c) 2018-2020 The Bitcoin developers
+# Copyright (c) 2018-2020 The Hatch developers
 
-project(bench_bitcoin)
+project(bench_hatch)
 
 add_custom_command(
   OUTPUT
@@ -33,13 +33,13 @@ add_library(bench_data OBJECT EXCLUDE_FROM_ALL
 
 target_link_libraries(bench_data PUBLIC util)
 
-add_executable(bench_bitcoin
+add_executable(bench_hatch
 	EXCLUDE_FROM_ALL
 	banman.cpp
 	addrman.cpp
 	base58.cpp
 	bench.cpp
-	bench_bitcoin.cpp
+	bench_hatch.cpp
 	block_assemble.cpp
 	blockdata.cpp
 	cashaddr.cpp
@@ -71,12 +71,12 @@ add_executable(bench_bitcoin
 	verify_script.cpp
 )
 
-target_link_libraries(bench_bitcoin common bitcoinconsensus server test_common bench_data)
+target_link_libraries(bench_hatch common hatchconsensus server test_common bench_data)
 
-if(BUILD_BITCOIN_WALLET)
-	target_sources(bench_bitcoin PRIVATE coin_selection.cpp keypool.cpp)
-	target_link_libraries(bench_bitcoin wallet)
+if(BUILD_HATCH_WALLET)
+	target_sources(bench_hatch PRIVATE coin_selection.cpp keypool.cpp)
+	target_link_libraries(bench_hatch wallet)
 endif()
 
-add_custom_target(bench-bitcoin COMMAND bench_bitcoin USES_TERMINAL)
-add_custom_target(bitcoin-bench DEPENDS bench_bitcoin)
+add_custom_target(bench-hatch COMMAND bench_hatch USES_TERMINAL)
+add_custom_target(hatch-bench DEPENDS bench_hatch)

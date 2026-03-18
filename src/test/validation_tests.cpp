@@ -1,5 +1,5 @@
-// Copyright (c) 2011-2019 The Bitcoin Core developers
-// Copyright (c) 2017-2021 The Bitcoin developers
+// Copyright (c) 2011-2019 The Hatch Core developers
+// Copyright (c) 2017-2021 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -70,7 +70,7 @@ BOOST_AUTO_TEST_CASE(subsidy_limit_test) {
         nSum += 1000 * nSubsidy;
         BOOST_CHECK(MoneyRange(nSum));
     }
-    BOOST_CHECK_EQUAL(nSum, int64_t(2099999997690000LL) * SATOSHI);
+    BOOST_CHECK_EQUAL(nSum, int64_t(2099999997690000LL) * SPECK);
 }
 
 static CBlock makeLargeDummyBlock(const size_t num_tx) {
@@ -117,7 +117,7 @@ BOOST_AUTO_TEST_CASE(validation_load_external_block_file) {
 
     BOOST_CHECK(GetSerializeSize(block, CLIENT_VERSION) > 2 * MAX_TX_SIZE);
 
-    unsigned int size = GetSerializeSize(block, CLIENT_VERSION);
+    uint64_t size = GetSerializeSize(block, CLIENT_VERSION);
     {
         CAutoFile outs(fp, SER_DISK, CLIENT_VERSION);
         outs << size;

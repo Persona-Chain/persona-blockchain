@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2019-2021 The Bitcoin developers
+# Copyright (c) 2019-2021 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test the response of wallet to a variety of weird / nonstandard coins
@@ -18,7 +18,7 @@ from test_framework.script import (
     OP_PUSHDATA1,
     hash160,
 )
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import (
     assert_raises_rpc_error,
     assert_equal,
@@ -30,10 +30,10 @@ from test_framework.messages import (
     ToHex,
 )
 
-SATOSHI = Decimal('0.00000001')
+speck= Decimal('0.00000001')
 
 
-class WalletStandardnessTest(BitcoinTestFramework):
+class WalletStandardnessTest(HatchTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 2
@@ -107,14 +107,14 @@ class WalletStandardnessTest(BitcoinTestFramework):
             balance_change = std_node.getbalance() - balance_initial
             if shouldBeInWallet:
                 assert (txid, 0) in wallet_outpoints
-                assert balance_change == amount * SATOSHI
+                assert balance_change == amount * SPECK
             else:
                 assert (txid, 0) not in wallet_outpoints
                 assert balance_change == 0
 
             # try spending the funds using the wallet.
-            outamount = (amount - spendfee) * SATOSHI
-            if outamount < 546 * SATOSHI:
+            outamount = (amount - spendfee) * SPECK
+            if outamount < 546 * SPECK:
                 # If the final amount would be too small, then just donate
                 # to miner fees.
                 outputs = [{"data": b"to miner, with love".hex()}]

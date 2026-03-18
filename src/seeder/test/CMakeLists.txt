@@ -1,14 +1,14 @@
-# Copyright (c) 2019 The Bitcoin developers
+# Copyright (c) 2019 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-project(bitcoin-seeder-test)
+project(hatch-seeder-test)
 
 include(TestSuite)
-create_test_suite(bitcoin-seeder)
-add_dependencies(check check-bitcoin-seeder)
+create_test_suite(hatch-seeder)
+add_dependencies(check check-hatch-seeder)
 
-add_boost_unit_tests_to_suite(bitcoin-seeder test_bitcoin-seeder
+add_boost_unit_tests_to_suite(hatch-seeder test_hatch-seeder
 	# TODO: make a test library
 	../../test/setup_common.cpp
 
@@ -18,9 +18,9 @@ add_boost_unit_tests_to_suite(bitcoin-seeder test_bitcoin-seeder
 		write_name_tests.cpp
 )
 
-target_link_libraries(test_bitcoin-seeder
+target_link_libraries(test_hatch-seeder
 	common
-	bitcoinconsensus
+	hatchconsensus
 	seeder
 	server
 )

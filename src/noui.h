@@ -1,5 +1,5 @@
-// Copyright (c) 2013-2014 The Bitcoin Core developers
-// Copyright (c) 2020-2021 The Bitcoin developers
+// Copyright (c) 2013-2014 The Hatch Core developers
+// Copyright (c) 2020-2021 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -17,10 +17,10 @@ bool noui_ThreadSafeQuestion(
 /** Non-GUI handler, which only logs a message. */
 void noui_InitMessage(const std::string &message);
 
-/** Connect all bitcoind signal handlers */
+/** Connect all hatchd signal handlers */
 void noui_connect();
 
-/** Suppress all bitcoind signal handlers. Used to suppress output during test
+/** Suppress all hatchd signal handlers. Used to suppress output during test
  * runs that produce expected errors */
 void noui_suppress();
 

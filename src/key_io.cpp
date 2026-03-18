@@ -1,5 +1,5 @@
-// Copyright (c) 2014-2016 The Bitcoin Core developers
-// Copyright (c) 2019-2022 The Bitcoin developers
+// Copyright (c) 2014-2016 The Hatch Core developers
+// Copyright (c) 2019-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -52,7 +52,7 @@ CTxDestination DecodeLegacyDestination(const std::string &str,
     if (!DecodeBase58Check(str, data, 33 /* max size is 33 (was 21 before p2sh_32), 33 is to support p2sh_32 */)) {
         return CNoDestination();
     }
-    // base58-encoded Bitcoin addresses.
+    // base58-encoded Hatch addresses.
     // Public-key-hash-addresses have version 0 (or 111 testnet).
     // The data vector contains RIPEMD160(SHA256(pubkey)), where pubkey is
     // the serialized public key.

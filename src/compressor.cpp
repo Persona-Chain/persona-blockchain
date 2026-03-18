@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2014 The Bitcoin Core developers
-// Copyright (c) 2017-2022 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2014 The Hatch Core developers
+// Copyright (c) 2017-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -167,7 +167,7 @@ bool DecompressScript(CScript &script, unsigned int nSize, const std::vector<uin
 // - 1) + 9
 // (this is decodable, as d is in [1-9] and e is in [0-9])
 uint64_t CompressAmount(Amount amt) {
-    uint64_t n = amt / SATOSHI;
+    uint64_t n = amt / SPECK;
     if (n == 0) {
         return 0;
     }
@@ -209,5 +209,5 @@ Amount DecompressAmount(uint64_t x) {
         n *= 10;
         e--;
     }
-    return int64_t(n) * SATOSHI;
+    return int64_t(n) * SPECK;
 }

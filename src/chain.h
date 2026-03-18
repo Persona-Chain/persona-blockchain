@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2023 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2017-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -44,7 +44,7 @@ static constexpr int64_t TIMESTAMP_WINDOW = MAX_FUTURE_BLOCK_TIME;
  * Maximum gap between node time and block time used
  * for the "Catching up..." mode in GUI.
  *
- * Ref: https://github.com/bitcoin/bitcoin/pull/1026
+ * Ref: https://github.com/hatch/hatch/pull/1026
  */
 static constexpr int64_t MAX_BLOCK_TIME_GAP = 90 * 60;
 
@@ -125,10 +125,10 @@ public:
     int nFile = 0;
 
     //! Byte offset within blk?????.dat where this block's data is stored
-    unsigned int nDataPos = 0;
+    uint64_t nDataPos = 0;
 
     //! Byte offset within rev?????.dat where this block's undo data is stored
-    unsigned int nUndoPos = 0;
+    uint64_t nUndoPos = 0;
 
     //! (memory only) Total amount of work (expected number of hashes) in the
     //! chain up to and including this block

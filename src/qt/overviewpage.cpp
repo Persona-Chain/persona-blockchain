@@ -1,12 +1,12 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2021 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2017-2021 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #include <qt/forms/ui_overviewpage.h>
 #include <qt/overviewpage.h>
 
-#include <qt/bitcoinunits.h>
+#include <qt/hatchunits.h>
 #include <qt/clientmodel.h>
 #include <qt/guiconstants.h>
 #include <qt/guiutil.h>
@@ -29,7 +29,7 @@ class TxViewDelegate : public QAbstractItemDelegate {
 public:
     explicit TxViewDelegate(const PlatformStyle *_platformStyle,
                             QObject *parent = nullptr)
-        : QAbstractItemDelegate(parent), unit(BitcoinUnits::BCH),
+        : QAbstractItemDelegate(parent), unit(HatchUnits::PSN),
           platformStyle(_platformStyle) {}
 
     inline void paint(QPainter *painter, const QStyleOptionViewItem &option,
@@ -58,7 +58,7 @@ public:
         Amount amount(
             int64_t(
                 index.data(TransactionTableModel::AmountRole).toLongLong()) *
-            SATOSHI);
+            SPECK);
         bool confirmed =
             index.data(TransactionTableModel::ConfirmedRole).toBool();
         QVariant value = index.data(Qt::ForegroundRole);
@@ -90,8 +90,8 @@ public:
             foreground = option.palette.color(QPalette::Text);
         }
         painter->setPen(foreground);
-        QString amountText = BitcoinUnits::formatWithUnit(
-            unit, amount, true, BitcoinUnits::separatorAlways);
+        QString amountText = HatchUnits::formatWithUnit(
+            unit, amount, true, HatchUnits::separatorAlways);
         if (!confirmed) {
             amountText = QString("[") + amountText + QString("]");
         }
@@ -121,7 +121,7 @@ OverviewPage::OverviewPage(const PlatformStyle *platformStyle, QWidget *parent)
       txdelegate(new TxViewDelegate(platformStyle, this)) {
     ui->setupUi(this);
 
-    m_balances.balance = -SATOSHI;
+    m_balances.balance = -SPECK;
 
     // use a SingleColorIcon for the "out of sync warning" icon
     QIcon icon = platformStyle->SingleColorIcon(":/icons/warning");
@@ -166,32 +166,32 @@ OverviewPage::~OverviewPage() {
 void OverviewPage::setBalance(const interfaces::WalletBalances &balances) {
     int unit = walletModel->getOptionsModel()->getDisplayUnit();
     m_balances = balances;
-    ui->labelBalance->setText(BitcoinUnits::formatWithUnit(
-        unit, balances.balance, false, BitcoinUnits::separatorAlways));
+    ui->labelBalance->setText(HatchUnits::formatWithUnit(
+        unit, balances.balance, false, HatchUnits::separatorAlways));
     ui->labelUnconfirmed->setText(
-        BitcoinUnits::formatWithUnit(unit, balances.unconfirmed_balance, false,
-                                     BitcoinUnits::separatorAlways));
-    ui->labelImmature->setText(BitcoinUnits::formatWithUnit(
-        unit, balances.immature_balance, false, BitcoinUnits::separatorAlways));
-    ui->labelTotal->setText(BitcoinUnits::formatWithUnit(
+        HatchUnits::formatWithUnit(unit, balances.unconfirmed_balance, false,
+                                     HatchUnits::separatorAlways));
+    ui->labelImmature->setText(HatchUnits::formatWithUnit(
+        unit, balances.immature_balance, false, HatchUnits::separatorAlways));
+    ui->labelTotal->setText(HatchUnits::formatWithUnit(
         unit,
         balances.balance + balances.unconfirmed_balance +
             balances.immature_balance,
-        false, BitcoinUnits::separatorAlways));
+        false, HatchUnits::separatorAlways));
     ui->labelWatchAvailable->setText(
-        BitcoinUnits::formatWithUnit(unit, balances.watch_only_balance, false,
-                                     BitcoinUnits::separatorAlways));
-    ui->labelWatchPending->setText(BitcoinUnits::formatWithUnit(
+        HatchUnits::formatWithUnit(unit, balances.watch_only_balance, false,
+                                     HatchUnits::separatorAlways));
+    ui->labelWatchPending->setText(HatchUnits::formatWithUnit(
         unit, balances.unconfirmed_watch_only_balance, false,
-        BitcoinUnits::separatorAlways));
+        HatchUnits::separatorAlways));
     ui->labelWatchImmature->setText(
-        BitcoinUnits::formatWithUnit(unit, balances.immature_watch_only_balance,
-                                     false, BitcoinUnits::separatorAlways));
-    ui->labelWatchTotal->setText(BitcoinUnits::formatWithUnit(
+        HatchUnits::formatWithUnit(unit, balances.immature_watch_only_balance,
+                                     false, HatchUnits::separatorAlways));
+    ui->labelWatchTotal->setText(HatchUnits::formatWithUnit(
         unit,
         balances.watch_only_balance + balances.unconfirmed_watch_only_balance +
             balances.immature_watch_only_balance,
-        false, BitcoinUnits::separatorAlways));
+        false, HatchUnits::separatorAlways));
 
     // only show immature (newly mined) balance if it's non-zero, so as not to
     // complicate things for the non-mining users
@@ -267,13 +267,13 @@ void OverviewPage::setWalletModel(WalletModel *model) {
                 &OverviewPage::updateWatchOnlyLabels);
     }
 
-    // update the display unit, to not use the default ("BCH")
+    // update the display unit, to not use the default ("PSN")
     updateDisplayUnit();
 }
 
 void OverviewPage::updateDisplayUnit() {
     if (walletModel && walletModel->getOptionsModel()) {
-        if (m_balances.balance != -SATOSHI) {
+        if (m_balances.balance != -SPECK) {
             setBalance(m_balances);
         }
 

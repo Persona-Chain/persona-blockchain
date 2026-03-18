@@ -1,4 +1,4 @@
-# Copyright (c) 2019-2021 The Bitcoin developers
+# Copyright (c) 2019-2021 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -12,11 +12,11 @@ configure_file(
 )
 add_custom_target(doc-md
 	COMMENT "Building Markdown documentation..."
-	DEPENDS bitcoind
-	DEPENDS bitcoin-qt
-	DEPENDS bitcoin-cli
-	DEPENDS bitcoin-tx
-	DEPENDS bitcoin-seeder
+	DEPENDS hatchd
+	DEPENDS hatch-qt
+	DEPENDS hatch-cli
+	DEPENDS hatch-tx
+	DEPENDS hatch-seeder
 	DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/gen-doc-md.sh"
 	COMMAND "${CMAKE_CURRENT_BINARY_DIR}/gen-doc-md.sh"
 )
@@ -28,7 +28,7 @@ add_custom_target(doc-html
 )
 
 option(ENABLE_MAN "Enable manpages" ON)
-if(ENABLE_MAN AND BUILD_BITCOIN_DAEMON)
+if(ENABLE_MAN AND BUILD_HATCH_DAEMON)
 
 	# help2man is required by the `gen-doc-man.sh` script.
 	find_program(HELP2MAN "help2man")
@@ -48,7 +48,7 @@ if(ENABLE_MAN AND BUILD_BITCOIN_DAEMON)
 	)
 	add_custom_command(
 		OUTPUT man/footer.h2m
-		DEPENDS bitcoind
+		DEPENDS hatchd
 		DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/man/gen-doc-man-footer.sh"
 		WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/man"
 		COMMAND ./gen-doc-man-footer.sh
@@ -61,103 +61,103 @@ if(ENABLE_MAN AND BUILD_BITCOIN_DAEMON)
 	include(GNUInstallDirs)
 	set(MAN_DESTINATION "${CMAKE_INSTALL_MANDIR}/man1")
 	add_custom_command(
-		OUTPUT man/bitcoind.1
-		DEPENDS bitcoind
+		OUTPUT man/hatchd.1
+		DEPENDS hatchd
 		DEPENDS man/footer.h2m
 		DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/man/gen-doc-man.sh"
 		WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/man"
-		COMMAND ./gen-doc-man.sh bitcoind
+		COMMAND ./gen-doc-man.sh hatchd
 	)
-	add_custom_target(doc-man-bitcoind
+	add_custom_target(doc-man-hatchd
 		ALL
-		DEPENDS man/bitcoind.1
+		DEPENDS man/hatchd.1
 	)
 	install(
-		FILES "${CMAKE_CURRENT_BINARY_DIR}/man/bitcoind.1"
+		FILES "${CMAKE_CURRENT_BINARY_DIR}/man/hatchd.1"
 		DESTINATION "${MAN_DESTINATION}"
-		COMPONENT bitcoind
+		COMPONENT hatchd
 	)
-	if(BUILD_BITCOIN_QT)
+	if(BUILD_HATCH_QT)
 		add_custom_command(
-			OUTPUT man/bitcoin-qt.1
-			DEPENDS bitcoin-qt
+			OUTPUT man/hatch-qt.1
+			DEPENDS hatch-qt
 			DEPENDS man/footer.h2m
 			DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/man/gen-doc-man.sh"
 			WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/man"
-			COMMAND ./gen-doc-man.sh qt/bitcoin-qt
+			COMMAND ./gen-doc-man.sh qt/hatch-qt
 		)
-		add_custom_target(doc-man-bitcoin-qt
+		add_custom_target(doc-man-hatch-qt
 			ALL
-			DEPENDS man/bitcoin-qt.1
+			DEPENDS man/hatch-qt.1
 		)
 		install(
-			FILES "${CMAKE_CURRENT_BINARY_DIR}/man/bitcoin-qt.1"
+			FILES "${CMAKE_CURRENT_BINARY_DIR}/man/hatch-qt.1"
 			DESTINATION "${MAN_DESTINATION}"
-			COMPONENT bitcoin-qt
+			COMPONENT hatch-qt
 		)
 	endif()
-	if(BUILD_BITCOIN_CLI)
+	if(BUILD_HATCH_CLI)
 		add_custom_command(
-			OUTPUT man/bitcoin-cli.1
-			DEPENDS bitcoin-cli
+			OUTPUT man/hatch-cli.1
+			DEPENDS hatch-cli
 			DEPENDS man/footer.h2m
 			DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/man/gen-doc-man.sh"
 			WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/man"
-			COMMAND ./gen-doc-man.sh bitcoin-cli
+			COMMAND ./gen-doc-man.sh hatch-cli
 		)
-		add_custom_target(doc-man-bitcoin-cli
+		add_custom_target(doc-man-hatch-cli
 			ALL
-			DEPENDS man/bitcoin-cli.1
+			DEPENDS man/hatch-cli.1
 		)
 		install(
-			FILES "${CMAKE_CURRENT_BINARY_DIR}/man/bitcoin-cli.1"
+			FILES "${CMAKE_CURRENT_BINARY_DIR}/man/hatch-cli.1"
 			DESTINATION "${MAN_DESTINATION}"
-			COMPONENT bitcoind
+			COMPONENT hatchd
 		)
 	endif()
-	if(BUILD_BITCOIN_TX)
+	if(BUILD_HATCH_TX)
 		add_custom_command(
-			OUTPUT man/bitcoin-tx.1
-			DEPENDS bitcoin-tx
+			OUTPUT man/hatch-tx.1
+			DEPENDS hatch-tx
 			DEPENDS man/footer.h2m
 			DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/man/gen-doc-man.sh"
 			WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/man"
-			COMMAND ./gen-doc-man.sh bitcoin-tx
+			COMMAND ./gen-doc-man.sh hatch-tx
 		)
-		add_custom_target(doc-man-bitcoin-tx
+		add_custom_target(doc-man-hatch-tx
 			ALL
-			DEPENDS man/bitcoin-tx.1
+			DEPENDS man/hatch-tx.1
 		)
 		install(
-			FILES "${CMAKE_CURRENT_BINARY_DIR}/man/bitcoin-tx.1"
+			FILES "${CMAKE_CURRENT_BINARY_DIR}/man/hatch-tx.1"
 			DESTINATION "${MAN_DESTINATION}"
-			COMPONENT bitcoind
+			COMPONENT hatchd
 		)
 	endif()
-	if(BUILD_BITCOIN_SEEDER)
+	if(BUILD_HATCH_SEEDER)
 		add_custom_command(
-			OUTPUT man/bitcoin-seeder.1
-			DEPENDS bitcoin-seeder
+			OUTPUT man/hatch-seeder.1
+			DEPENDS hatch-seeder
 			DEPENDS man/footer.h2m
 			DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/man/gen-doc-man.sh"
 			WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/man"
-			COMMAND ./gen-doc-man.sh seeder/bitcoin-seeder
+			COMMAND ./gen-doc-man.sh seeder/hatch-seeder
 		)
-		add_custom_target(doc-man-bitcoin-seeder
+		add_custom_target(doc-man-hatch-seeder
 			ALL
-			DEPENDS man/bitcoin-seeder.1)
+			DEPENDS man/hatch-seeder.1)
 		install(
-			FILES "${CMAKE_CURRENT_BINARY_DIR}/man/bitcoin-seeder.1"
+			FILES "${CMAKE_CURRENT_BINARY_DIR}/man/hatch-seeder.1"
 			DESTINATION "${MAN_DESTINATION}"
-			COMPONENT bitcoin-seeder
+			COMPONENT hatch-seeder
 		)
 	endif()
 	add_custom_target(doc-man
-		DEPENDS doc-man-bitcoind
-		DEPENDS doc-man-bitcoin-qt
-		DEPENDS doc-man-bitcoin-cli
-		DEPENDS doc-man-bitcoin-tx
-		DEPENDS doc-man-bitcoin-seeder
+		DEPENDS doc-man-hatchd
+		DEPENDS doc-man-hatch-qt
+		DEPENDS doc-man-hatch-cli
+		DEPENDS doc-man-hatch-tx
+		DEPENDS doc-man-hatch-seeder
 	)
 endif()
 

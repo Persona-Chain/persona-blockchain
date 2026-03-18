@@ -1,4 +1,4 @@
-# Copyright (c) 2019-2024 The Bitcoin developers
+# Copyright (c) 2019-2024 The Hatch developers
 
 set(SPLIT_DEBUG_SCRIPT_TMP "tmp/split-debug.sh")
 configure_file(
@@ -51,7 +51,7 @@ endif()
 include(PackageHelper)
 exclude_from_source_package(
 	# Files
-	"bitcoind-exit-on-log.sh"
+	"hatchd-exit-on-log.sh"
 	"circular-dependencies.py"
 	"copyright_header.py"
 	"extract_strings_qt.py"

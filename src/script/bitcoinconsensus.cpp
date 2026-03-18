@@ -1,10 +1,10 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2022 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2017-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-#include <script/bitcoinconsensus.h>
+#include <script/hatchconsensus.h>
 
 #include <primitives/transaction.h>
 #include <pubkey.h>
@@ -57,8 +57,8 @@ private:
     size_t m_remaining;
 };
 
-inline int set_error(bitcoinconsensus_error *ret,
-                     bitcoinconsensus_error serror) {
+inline int set_error(hatchconsensus_error *ret,
+                     hatchconsensus_error serror) {
     if (ret) {
         *ret = serror;
     }
@@ -75,30 +75,30 @@ ECCryptoClosure instance_of_eccryptoclosure;
 
 /** Check that all specified flags are part of the libconsensus interface. */
 static bool verify_flags(unsigned int flags) {
-    return (flags & ~(bitcoinconsensus_SCRIPT_FLAGS_VERIFY_ALL)) == 0;
+    return (flags & ~(hatchconsensus_SCRIPT_FLAGS_VERIFY_ALL)) == 0;
 }
 
 static int verify_script(const uint8_t *scriptPubKey,
                          unsigned int scriptPubKeyLen, Amount amount,
                          const uint8_t *txTo, unsigned int txToLen,
                          unsigned int nIn, unsigned int flags,
-                         bitcoinconsensus_error *err) {
+                         hatchconsensus_error *err) {
     if (!verify_flags(flags)) {
-        return bitcoinconsensus_ERR_INVALID_FLAGS;
+        return hatchconsensus_ERR_INVALID_FLAGS;
     }
     try {
         TxInputStream stream(SER_NETWORK, PROTOCOL_VERSION, txTo, txToLen);
         CTransaction tx(deserialize, stream);
         if (nIn >= tx.vin.size()) {
-            return set_error(err, bitcoinconsensus_ERR_TX_INDEX);
+            return set_error(err, hatchconsensus_ERR_TX_INDEX);
         }
 
         if (GetSerializeSize(tx, PROTOCOL_VERSION) != txToLen) {
-            return set_error(err, bitcoinconsensus_ERR_TX_SIZE_MISMATCH);
+            return set_error(err, hatchconsensus_ERR_TX_SIZE_MISMATCH);
         }
 
         // Regardless of the verification result, the tx did not error.
-        set_error(err, bitcoinconsensus_ERR_OK);
+        set_error(err, hatchconsensus_ERR_OK);
 
         CScript const spk(scriptPubKey, scriptPubKey + scriptPubKeyLen);
         ScriptExecutionContext const context(nIn, CTxOut(amount, spk,
@@ -112,34 +112,34 @@ static int verify_script(const uint8_t *scriptPubKey,
             TransactionSignatureChecker(context, txdata));
     } catch (const std::exception &) {
         // Error deserializing
-        return set_error(err, bitcoinconsensus_ERR_TX_DESERIALIZE);
+        return set_error(err, hatchconsensus_ERR_TX_DESERIALIZE);
     }
 }
 
-int bitcoinconsensus_verify_script_with_amount(
+int hatchconsensus_verify_script_with_amount(
     const uint8_t *scriptPubKey, unsigned int scriptPubKeyLen, int64_t amount,
     const uint8_t *txTo, unsigned int txToLen, unsigned int nIn,
-    unsigned int flags, bitcoinconsensus_error *err) {
-    Amount am(amount * SATOSHI);
+    unsigned int flags, hatchconsensus_error *err) {
+    Amount am(amount * SPECK);
     return ::verify_script(scriptPubKey, scriptPubKeyLen, am, txTo, txToLen,
                            nIn, flags, err);
 }
 
-int bitcoinconsensus_verify_script(const uint8_t *scriptPubKey,
+int hatchconsensus_verify_script(const uint8_t *scriptPubKey,
                                    unsigned int scriptPubKeyLen,
                                    const uint8_t *txTo, unsigned int txToLen,
                                    unsigned int nIn, unsigned int flags,
-                                   bitcoinconsensus_error *err) {
-    if (flags & bitcoinconsensus_SCRIPT_ENABLE_SIGHASH_FORKID ||
-        flags & bitcoinconsensus_SCRIPT_FLAGS_VERIFY_WITNESS_DEPRECATED) {
-        return set_error(err, bitcoinconsensus_ERR_AMOUNT_REQUIRED);
+                                   hatchconsensus_error *err) {
+    if (flags & hatchconsensus_SCRIPT_ENABLE_SIGHASH_FORKID ||
+        flags & hatchconsensus_SCRIPT_FLAGS_VERIFY_WITNESS_DEPRECATED) {
+        return set_error(err, hatchconsensus_ERR_AMOUNT_REQUIRED);
     }
 
     return ::verify_script(scriptPubKey, scriptPubKeyLen, Amount::zero(), txTo,
                            txToLen, nIn, flags, err);
 }
 
-unsigned int bitcoinconsensus_version() {
+unsigned int hatchconsensus_version() {
     // Just use the API version for now
-    return BITCOINCONSENSUS_API_VER;
+    return HATCHCONSENSUS_API_VER;
 }

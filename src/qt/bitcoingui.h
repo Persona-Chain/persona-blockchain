@@ -1,12 +1,12 @@
-// Copyright (c) 2011-2019 The Bitcoin Core developers
-// Copyright (c) 2020-2023 The Bitcoin developers
+// Copyright (c) 2011-2019 The Hatch Core developers
+// Copyright (c) 2020-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #pragma once
 
 #if defined(HAVE_CONFIG_H)
-#include <config/bitcoin-config.h>
+#include <config/hatch-config.h>
 #endif
 
 #include <qt/optionsdialog.h>
@@ -56,21 +56,21 @@ class ClickableProgressBar;
 } // namespace GUIUtil
 
 /**
- * Bitcoin GUI main class. This class represents the main window of the Bitcoin
+ * Hatch GUI main class. This class represents the main window of the Hatch
  * UI. It communicates with both the client and wallet models to give the user
  * an up-to-date view of the current core state.
  */
-class BitcoinGUI : public QMainWindow {
+class HatchGUI : public QMainWindow {
     Q_OBJECT
 
 public:
     static const std::string DEFAULT_UIPLATFORM;
 
-    explicit BitcoinGUI(interfaces::Node &node, const Config *,
+    explicit HatchGUI(interfaces::Node &node, const Config *,
                         const PlatformStyle *platformStyle,
                         const NetworkStyle *networkStyle,
                         QWidget *parent = nullptr);
-    ~BitcoinGUI();
+    ~HatchGUI();
 
     /**
      * Set the client model.
@@ -85,7 +85,7 @@ public:
 #ifdef ENABLE_WALLET
     /**
      * Set the wallet model.
-     * The wallet model represents a bitcoin wallet, and offers access to the
+     * The wallet model represents a hatch wallet, and offers access to the
      * list of transactions, address book and sending functionality.
      */
     void addWallet(WalletModel *walletModel);

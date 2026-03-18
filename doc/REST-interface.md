@@ -4,10 +4,10 @@ The REST API can be enabled with the `-rest` option.
 
 The interface runs on the same port as the JSON-RPC interface, by default:
 
-- port 8332 for mainnet,
-- port 18332 for testnet,
-- port 28332 for testnet4,
-- port 38332 for scalenet,
+- port 8892 for mainnet,
+- port 18892 for testnet,
+- port 28892 for testnet4,
+- port 38892 for scalenet,
 - port 18443 for regtest.
 
 ## Supported API
@@ -65,12 +65,12 @@ Only supports JSON as output format.
 
 The getutxo command allows querying of the UTXO set given a set of outpoints.
 See BIP64 for input and output serialisation:
-<https://github.com/bitcoin/bips/blob/master/bip-0064.mediawiki>
+<https://github.com/hatch/bips/blob/master/bip-0064.mediawiki>
 
 Example:
 
 ```
-$ curl localhost:18332/rest/getutxos/checkmempool/b2cdfd7b89def827ff8af7cd9bff7627ff72e5e8b0f71210f92ea7a4000c5d75-0.json 2>/dev/null | json_pp
+$ curl localhost:18892/rest/getutxos/checkmempool/b2cdfd7b89def827ff8af7cd9bff7627ff72e5e8b0f71210f92ea7a4000c5d75-0.json 2>/dev/null | json_pp
 {
    "chaintipHash" : "00000000fb01a7f3745a717f8caebee056c484e6e0bfe4a9591c235bb70506fb",
    "chainHeight" : 325347,
@@ -113,7 +113,7 @@ Only supports JSON as output format.
 
 ## Risks
 
-Running a web browser on the same node with a REST enabled bitcoind can be a risk.
+Running a web browser on the same node with a REST enabled hatchd can be a risk.
 Accessing prepared XSS websites could read out tx/block data of your node by placing
-links like `<script src="http://127.0.0.1:8332/rest/tx/1234567890.json">` which
+links like `<script src="http://127.0.0.1:8892/rest/tx/1234567890.json">` which
 might break the nodes privacy.

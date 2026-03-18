@@ -1,10 +1,10 @@
-// Copyright (c) 2011-2019 The Bitcoin Core developers
-// Copyright (c) 2021-2023 The Bitcoin developers
+// Copyright (c) 2011-2019 The Hatch Core developers
+// Copyright (c) 2021-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #if defined(HAVE_CONFIG_H)
-#include <config/bitcoin-config.h>
+#include <config/hatch-config.h>
 #endif
 
 #include <qt/walletmodel.h>
@@ -209,8 +209,8 @@ WalletModel::sendCoins(WalletModelTransaction &transaction) {
     for (const SendCoinsRecipient &rcp : transaction.getRecipients()) {
         {
             if (!rcp.message.isEmpty()) {
-                // Message from normal bitcoincash:URI
-                // (bitcoincash:123...?message=example)
+                // Message from normal persona:URI
+                // (persona:123...?message=example)
                 vOrderForm.emplace_back("Message", rcp.message.toStdString());
             }
         }

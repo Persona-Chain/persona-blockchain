@@ -1,5 +1,5 @@
 ---
-name: "bitcoin-cash-node-win"
+name: "hatch-cash-node-win"
 enable_cache: true
 distro: "debian"
 suites:
@@ -27,15 +27,15 @@ packages:
 - "zip"
 # FIXME: these dependencies are only required to make CMake happy when building
 # native tools. They can be removed when the `NativeExecutable.cmake` gets
-# improved to avoid requiring all the bitcoin-cash-node dependencies.
+# improved to avoid requiring all the hatch-cash-node dependencies.
 - "libboost-all-dev"
 - "libevent-dev"
 - "libgmp-dev"
 - "libssl-dev"
 - "zlib1g-dev"
 remotes:
-- "url": "https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node.git"
-  "dir": "bitcoin"
+- "url": "https://gitlab.com/hatch-cash-node/hatch-cash-node.git"
+  "dir": "hatch"
 files: []
 script: |
   WRAP_DIR=$HOME/wrapped
@@ -45,7 +45,7 @@ script: |
   declare -A CMAKE_TOOLCHAIN_FILE
   CMAKE_TOOLCHAIN_FILE[x86_64-w64-mingw32]=Win64.cmake
 
-  INSTALL_COMPONENTS="bitcoind bitcoin-qt"
+  INSTALL_COMPONENTS="hatchd hatch-qt"
 
   FAKETIME_HOST_PROGS="ar ranlib nm windres strip objcopy"
   FAKETIME_PROGS="date makensis zip"
@@ -91,7 +91,7 @@ script: |
 
   function create_per-host_linker_wrapper {
   # This is only needed for trusty, as the mingw linker leaks a few bytes of
-  # heap, causing non-determinism. See discussion in https://github.com/bitcoin/bitcoin/pull/6900
+  # heap, causing non-determinism. See discussion in https://github.com/hatch/hatch/pull/6900
   for i in $HOSTS; do
     mkdir -p ${WRAP_DIR}/${i}
     for prog in collect2; do
@@ -120,7 +120,7 @@ script: |
   create_per-host_linker_wrapper "2000-01-01 12:00:00"
   export PATH=${WRAP_DIR}:${PATH}
 
-  cd bitcoin
+  cd hatch
   SOURCEDIR=`pwd`
   BASEPREFIX=`pwd`/depends
   # Build dependencies for each host
@@ -138,13 +138,13 @@ script: |
   mkdir -p source_package
   pushd source_package
   cmake -GNinja .. \
-    -DBUILD_BITCOIN_WALLET=OFF \
-    -DBUILD_BITCOIN_ZMQ=OFF \
-    -DBUILD_BITCOIN_SEEDER=OFF \
-    -DBUILD_BITCOIN_CLI=OFF \
-    -DBUILD_BITCOIN_TX=OFF \
-    -DBUILD_BITCOIN_QT=OFF \
-    -DBUILD_LIBBITCOINCONSENSUS=OFF \
+    -DBUILD_HATCH_WALLET=OFF \
+    -DBUILD_HATCH_ZMQ=OFF \
+    -DBUILD_HATCH_SEEDER=OFF \
+    -DBUILD_HATCH_CLI=OFF \
+    -DBUILD_HATCH_TX=OFF \
+    -DBUILD_HATCH_QT=OFF \
+    -DBUILD_LIBHATCHCONSENSUS=OFF \
     -DENABLE_CLANG_TIDY=OFF \
     -DENABLE_MAN=OFF \
     -DENABLE_QRCODE=OFF \
@@ -152,7 +152,7 @@ script: |
     -DENABLE_NATPMP=OFF
 
   ninja package_source
-  SOURCEDIST=`echo bitcoin-cash-node-*.tar.gz`
+  SOURCEDIST=`echo hatch-cash-node-*.tar.gz`
   mv ${SOURCEDIST} ..
   popd
   DISTNAME=`echo ${SOURCEDIST} | sed 's/.tar.*//'`
@@ -161,7 +161,7 @@ script: |
   mkdir -p temp
   pushd temp
   tar xf ../$SOURCEDIST
-  find bitcoin-cash-node-* | sort | tar --no-recursion --mode='u+rw,go+r-w,a+X' --owner=0 --group=0 -c -T - | gzip -9n > ../$SOURCEDIST
+  find hatch-cash-node-* | sort | tar --no-recursion --mode='u+rw,go+r-w,a+X' --owner=0 --group=0 -c -T - | gzip -9n > ../$SOURCEDIST
   mkdir -p $OUTDIR/src
   cp ../$SOURCEDIST $OUTDIR/src
   popd
@@ -185,7 +185,7 @@ script: |
       -DENABLE_CLANG_TIDY=OFF \
       -DENABLE_MAN=OFF \
       -DENABLE_REDUCE_EXPORTS=ON \
-      -DBUILD_BITCOIN_SEEDER=OFF \
+      -DBUILD_HATCH_SEEDER=OFF \
       -DCPACK_STRIP_FILES=ON \
       -DCMAKE_INSTALL_PREFIX=${INSTALLPATH} \
       -DCCACHE=OFF \
@@ -200,7 +200,7 @@ script: |
 
     ninja package
 
-    cp -f bitcoin-cash-node-*-setup-unsigned.exe ${OUTDIR}/
+    cp -f hatch-cash-node-*-setup-unsigned.exe ${OUTDIR}/
     cd installed
     mkdir -p ${DISTNAME}/lib
     mv ${DISTNAME}/bin/*.dll ${DISTNAME}/lib/

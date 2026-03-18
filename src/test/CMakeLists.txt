@@ -1,6 +1,6 @@
-# Copyright (c) 2018-2023 The Bitcoin developers
+# Copyright (c) 2018-2023 The Hatch developers
 
-project(bitcoin-test)
+project(hatch-test)
 
 option(ENABLE_PROPERTY_BASED_TESTS "Enable property based tests" OFF)
 
@@ -138,15 +138,15 @@ endfunction()
 gen_abla_tests_header(ABLA_HEADER)
 
 include(TestSuite)
-create_test_suite(bitcoin)
-add_dependencies(check check-bitcoin)
+create_test_suite(hatch)
+add_dependencies(check check-hatch)
 
-if(BUILD_BITCOIN_WALLET)
-  set(BITCOIN_WALLET_TEST_FIXTURE
+if(BUILD_HATCH_WALLET)
+  set(HATCH_WALLET_TEST_FIXTURE
     ../wallet/test/init_test_fixture.cpp
     ../wallet/test/wallet_test_fixture.cpp
   )
-  set(BITCOIN_WALLET_TESTS
+  set(HATCH_WALLET_TESTS
     ../wallet/test/db_tests.cpp
     ../wallet/test/coinselector_tests.cpp
     ../wallet/test/init_tests.cpp
@@ -160,10 +160,10 @@ endif()
 if(ENABLE_PROPERTY_BASED_TESTS)
   find_package(Rapidcheck REQUIRED)
 
-  set(BITCOIN_PROPERTY_BASED_TEST_FIXTURE
+  set(HATCH_PROPERTY_BASED_TEST_FIXTURE
     gen/crypto_gen.cpp
   )
-  set(BITCOIN_PROPERTY_BASED_TESTS
+  set(HATCH_PROPERTY_BASED_TESTS
     key_properties.cpp
   )
 endif()
@@ -194,7 +194,7 @@ gen_asmap_headers(ASMAP_HEADERS
   data/asmap.raw
 )
 
-add_boost_unit_tests_to_suite(bitcoin test_bitcoin
+add_boost_unit_tests_to_suite(hatch test_hatch
   main.cpp
 
   TESTS
@@ -317,10 +317,10 @@ add_boost_unit_tests_to_suite(bitcoin test_bitcoin
     ../rpc/test/server_tests.cpp
 
     # Wallet tests
-    ${BITCOIN_WALLET_TESTS}
+    ${HATCH_WALLET_TESTS}
 
     # Properties based tests
-    ${BITCOIN_PROPERTY_BASED_TESTS}
+    ${HATCH_PROPERTY_BASED_TESTS}
 )
 
 add_library(test_common OBJECT EXCLUDE_FROM_ALL
@@ -342,15 +342,15 @@ add_library(test_common OBJECT EXCLUDE_FROM_ALL
     ${ABLA_HEADER}
 
     # Wallet test fixture
-    ${BITCOIN_WALLET_TEST_FIXTURE}
+    ${HATCH_WALLET_TEST_FIXTURE}
 
     # Properties based test fixture
-    ${BITCOIN_PROPERTY_BASED_TEST_FIXTURE}
+    ${HATCH_PROPERTY_BASED_TEST_FIXTURE}
 )
 target_link_libraries(test_common PUBLIC server Boost::unit_test_framework ZLIB::ZLIB)
 
 if(ENABLE_PROPERTY_BASED_TESTS)
-  target_link_libraries(test_bitcoin Rapidcheck::rapidcheck)
+  target_link_libraries(test_hatch Rapidcheck::rapidcheck)
 endif()
 
 function(add_boost_test_runners_with_upgrade_activated SUITE EXECUTABLE)
@@ -379,13 +379,13 @@ function(add_boost_test_runners_with_upgrade_activated SUITE EXECUTABLE)
   endforeach()
 endfunction()
 
-add_boost_test_runners_with_upgrade_activated(bitcoin test_bitcoin)
+add_boost_test_runners_with_upgrade_activated(hatch test_hatch)
 
-target_link_libraries(test_bitcoin rpcclient server test_common bench_data)
-if(TARGET bitcoinconsensus-shared)
-  target_link_libraries(test_bitcoin bitcoinconsensus-shared)
+target_link_libraries(test_hatch rpcclient server test_common bench_data)
+if(TARGET hatchconsensus-shared)
+  target_link_libraries(test_hatch hatchconsensus-shared)
 else()
-  target_link_libraries(test_bitcoin bitcoinconsensus)
+  target_link_libraries(test_hatch hatchconsensus)
 endif()
 
 add_subdirectory(fuzz)

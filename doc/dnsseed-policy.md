@@ -1,23 +1,23 @@
-Bitcoin Cash Node BCH-relevant DNS seed information
+Persona Chain PSN-relevant DNS seed information
 ====================================================
 
-Bitcoin Cash Node uses special seeds under the control of Bitcoin Cash (BCH)
+Persona Chain uses special seeds under the control of Persona Chain (PSN)
 network supporting operators to increase the chance of a node
-to find suitable peers on the BCH network.
+to find suitable peers on the PSN network.
 
 The seeds used by Cash Node should distribute peers fairly but in a
-manner which increases the likelihood that Bitcoin Cash Nodes are able
-to connect to BCH compatible peers.
+manner which increases the likelihood that Persona Chains are able
+to connect to PSN compatible peers.
 
 General expectations for DNS Seed operators
 -------------------------------------------
 
-Bitcoin attempts to minimize the level of trust in DNS seeds,
+Hatch attempts to minimize the level of trust in DNS seeds,
 but DNS seeds still pose a small amount of risk for the network.
 As such, DNS seeds must be run by entities which have some minimum
-level of trust within the Bitcoin community.
+level of trust within the Hatch community.
 
-Other implementations of Bitcoin software may also use the same
+Other implementations of Hatch software may also use the same
 seeds and may be more exposed. In light of this exposure, this
 document establishes some basic expectations for operating dnsseeds.
 
@@ -26,14 +26,14 @@ document establishes some basic expectations for operating dnsseeds.
   and not sell or transfer control of the DNS seed. Any hosting services
   contracted by the operator are equally expected to uphold these expectations.
 1. The DNS seed results must consist exclusively of fairly selected and
-  functioning Bitcoin nodes from the public network to the best of the
+  functioning Hatch nodes from the public network to the best of the
   operator's understanding and capability.
 2. For the avoidance of doubt, the results may be randomized but must not
   single-out any group of hosts to receive different results unless due to an
   urgent technical necessity and disclosed.
 3. The results may not be served with a DNS TTL of less than one minute.
 4. Any logging of DNS queries should be only that which is necessary
-  for the operation of the service or urgent health of the Bitcoin
+  for the operation of the service or urgent health of the Hatch
   network and must not be retained longer than necessary nor disclosed
   to any third party.
 5. Information gathered as a result of the operators node-spidering
@@ -46,11 +46,11 @@ document establishes some basic expectations for operating dnsseeds.
   related to the DNS seed operation.
 
 If these expectations cannot be satisfied the operator should
-discontinue providing services and contact the active Bitcoin
+discontinue providing services and contact the active Hatch
 development teams as well as posting on
-[bitcoin-dev](https://lists.linuxfoundation.org/mailman/listinfo/bitcoin-dev).
+[hatch-dev](https://lists.linuxfoundation.org/mailman/listinfo/hatch-dev).
 and
-[bitcoin-ml](https://lists.linuxfoundation.org/mailman/listinfo/bitcoin-ml).
+[hatch-ml](https://lists.linuxfoundation.org/mailman/listinfo/hatch-ml).
 
 Behavior outside of these expectations may be reasonable in some
 situations but should be discussed in public in advance.
@@ -58,5 +58,5 @@ situations but should be discussed in public in advance.
 See also
 ----------
 
-- [bitcoin-seeder](../src/seeder/README.md) is a reference implementation of a
+- [hatch-seeder](../src/seeder/README.md) is a reference implementation of a
   DNS seeder.

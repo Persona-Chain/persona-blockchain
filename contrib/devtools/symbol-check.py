@@ -58,7 +58,7 @@ READELF_CMD = os.getenv('READELF', '/usr/bin/readelf')
 CPPFILT_CMD = os.getenv('CPPFILT', '/usr/bin/c++filt')
 # Allowed NEEDED libraries
 ALLOWED_LIBRARIES = {
-    # bitcoind and bitcoin-qt
+    # hatchd and hatch-qt
     'libgcc_s.so.1',  # GCC base support
     'libc.so.6',  # C library
     'libpthread.so.0',  # threading
@@ -70,7 +70,7 @@ ALLOWED_LIBRARIES = {
     'ld-linux.so.2',  # 32-bit dynamic linker
     'ld-linux-aarch64.so.1',  # 64-bit ARM dynamic linker
     'ld-linux-armhf.so.3',  # 32-bit ARM dynamic linker
-    # bitcoin-qt only
+    # hatch-qt only
     'libxcb.so.1',  # part of X11
     'libxkbcommon.so.0',  # keyboard keymapping
     'libxkbcommon-x11.so.0',  # keyboard keymapping

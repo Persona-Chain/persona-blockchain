@@ -1,6 +1,6 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2022 The Bitcoin Cash Node developers
-// Copyright (c) 2017-2022 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2022 The Persona Chain developers
+// Copyright (c) 2017-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -12,7 +12,7 @@
 
 #include <QStackedWidget>
 
-class BitcoinGUI;
+class HatchGUI;
 class ClientModel;
 class OverviewPage;
 class PlatformStyle;
@@ -43,7 +43,7 @@ public:
                QWidget *parent);
     ~WalletView();
 
-    void setBitcoinGUI(BitcoinGUI *gui);
+    void setHatchGUI(HatchGUI *gui);
     /**
      * Set the client model.
      * The client model represents the part of the core that communicates with
@@ -53,7 +53,7 @@ public:
     WalletModel *getWalletModel() { return walletModel; }
     /**
      * Set the wallet model.
-     * The wallet model represents a bitcoin wallet, and offers access to the
+     * The wallet model represents a hatch wallet, and offers access to the
      * list of transactions, address book and sending functionality.
      */
     void setWalletModel(WalletModel *walletModel);

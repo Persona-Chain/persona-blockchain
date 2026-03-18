@@ -1,5 +1,5 @@
-// Copyright (c) 2017 The Bitcoin Developers
-// Copyright (c) 2017-2021 The Bitcoin developers
+// Copyright (c) 2017 The Hatch Developers
+// Copyright (c) 2017-2021 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -8,7 +8,7 @@
 #include <QObject>
 #include <QTest>
 
-class BitcoinAddressValidatorTests : public QObject {
+class HatchAddressValidatorTests : public QObject {
     Q_OBJECT
 
 private Q_SLOTS:

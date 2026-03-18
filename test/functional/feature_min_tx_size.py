@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2022-2023 The Bitcoin developers
+# Copyright (c) 2022-2023 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test enforcement of minimum tx size of 100 before Upgrade9 and of 65 after Upgrade9.."""
@@ -26,7 +26,7 @@ from test_framework.script import (
     OP_NOP,
     OP_TRUE,
 )
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import (
     assert_equal,
     assert_greater_than,
@@ -34,7 +34,7 @@ from test_framework.util import (
 )
 
 
-class MinTxSizeTest(BitcoinTestFramework):
+class MinTxSizeTest(HatchTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 1
@@ -223,10 +223,10 @@ class MinTxSizeTest(BitcoinTestFramework):
         coinbase.rehash()
 
         if spend is not None:
-            # all but one satoshi to fees
+            # all but one speckto fees
             coinbase.vout[0].nValue += spend.vout[0].nValue - 1
             coinbase.rehash()
-            # spend 1 satoshi
+            # spend 1 speck
             tx = self.create_tx(spend_tx=spend, n=0, value=1, min_tx_size=min_tx_size)
             tx.rehash()
             txns = [tx]

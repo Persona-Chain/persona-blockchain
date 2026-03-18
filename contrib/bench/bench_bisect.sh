@@ -59,9 +59,9 @@ fi
 function get_bench_time {
   echo "Building..." >&2
   cd "$build_dir" || (echo "Unable to enter build directory $build_dir - aborting." >&2; exit 1) || exit 1
-  $launch ninja bench_bitcoin >/dev/null 2>&1
+  $launch ninja bench_hatch >/dev/null 2>&1
   echo "Running $benchmark benchmark..." >&2
-  $launch src/bench/bench_bitcoin -filter="$benchmark" | cut -d ' ' -f 4 | cut -d ',' -f 1 | tail -1
+  $launch src/bench/bench_hatch -filter="$benchmark" | cut -d ' ' -f 4 | cut -d ',' -f 1 | tail -1
 }
 
 function time_compare {

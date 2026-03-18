@@ -1,4 +1,4 @@
-// Copyright (c) 2021-2023 The Bitcoin developers
+// Copyright (c) 2021-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -79,7 +79,7 @@ static void benchRemoveForBlock(const Config& config, benchmark::State& state,
         tx.vin.push_back(txIn);
         tx.vin.back().scriptSig = SCRIPT_SIG;
         while (tx.vout.size() < fanoutSize) {
-            tx.vout.emplace_back(int64_t((val / SATOSHI) / fanoutSize) * SATOSHI, SCRIPT_PUB_KEY);
+            tx.vout.emplace_back(int64_t((val / SPECK) / fanoutSize) * SPECK, SCRIPT_PUB_KEY);
         }
         const CTransactionRef rtx = MakeTransactionRef(tx);
         const auto &txId = rtx->GetId();

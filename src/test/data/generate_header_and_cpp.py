@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2018-2024 The Bitcoin developers
+# Copyright (c) 2018-2024 The Hatch developers
 
 # Compresses the data read from `input_file` using zlib and outputs the compressed bytes to `output_cpp`.
 # The `extern std::array` declaration is placed in `output_h`.

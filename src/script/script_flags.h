@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2024 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2025-2026 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -119,7 +119,7 @@ enum {
 
     // Upgrade 11
     // - Enable CHIP-2021-05-vm-limits: Targeted Virtual Machine Limits
-    // - Enable CHIP-2024-07-BigInt: High-Precision Arithmetic for Bitcoin Cash
+    // - Enable CHIP-2024-07-BigInt: High-Precision Arithmetic for Hatch Cash
     SCRIPT_ENABLE_MAY2025 = (1U << 28),
     // Used only if SCRIPT_ENABLE_MAY2025 is set; Use "relay" costing rules: Hashing is costed 3x for standard txns.
     SCRIPT_VM_LIMITS_STANDARD = (1U << 29),

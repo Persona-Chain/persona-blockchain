@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2016-2019 The Bitcoin Core developers
+# Copyright (c) 2016-2019 The Hatch Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test processing of feefilter messages."""
@@ -12,7 +12,7 @@ from test_framework.p2p import (
     p2p_lock,
     P2PInterface,
 )
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 
 
 def hashToHex(hash):
@@ -45,7 +45,7 @@ class TestP2PConn(P2PInterface):
             self.txinvs = []
 
 
-class FeeFilterTest(BitcoinTestFramework):
+class FeeFilterTest(HatchTestFramework):
     def set_test_params(self):
         self.num_nodes = 2
 
@@ -61,23 +61,23 @@ class FeeFilterTest(BitcoinTestFramework):
 
         self.nodes[0].add_p2p_connection(TestP2PConn())
 
-        # Test that invs are received for all txs at feerate of 20 sat/byte
+        # Test that invs are received for all txs at feerate of 20 speck/byte
         node1.settxfee(Decimal("0.00020000"))
         txids = [node1.sendtoaddress(node1.getnewaddress(), 1)
                  for x in range(3)]
         assert allInvsMatch(txids, self.nodes[0].p2p)
         self.nodes[0].p2p.clear_invs()
 
-        # Set a filter of 15 sat/byte
+        # Set a filter of 15 speck/byte
         self.nodes[0].p2p.send_and_ping(msg_feefilter(15000))
 
-        # Test that txs are still being received (paying 20 sat/byte)
+        # Test that txs are still being received (paying 20 speck/byte)
         txids = [node1.sendtoaddress(node1.getnewaddress(), 1)
                  for x in range(3)]
         assert allInvsMatch(txids, self.nodes[0].p2p)
         self.nodes[0].p2p.clear_invs()
 
-        # Change tx fee rate to 10 sat/byte and test they are no longer
+        # Change tx fee rate to 10 speck/byte and test they are no longer
         # received
         node1.settxfee(Decimal("0.00010000"))
         [node1.sendtoaddress(node1.getnewaddress(), 1) for x in range(3)]

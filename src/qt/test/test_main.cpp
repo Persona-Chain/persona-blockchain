@@ -1,10 +1,10 @@
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2020 The Bitcoin developers
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2017-2020 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #if defined(HAVE_CONFIG_H)
-#include <config/bitcoin-config.h>
+#include <config/hatch-config.h>
 #endif
 
 #include <chainparams.h>
@@ -13,9 +13,9 @@
 #include <key.h>
 #include <util/system.h>
 
-#include <qt/bitcoin.h>
+#include <qt/hatch.h>
 #include <qt/test/apptests.h>
-#include <qt/test/bitcoinaddressvalidatortests.h>
+#include <qt/test/hatchaddressvalidatortests.h>
 #include <qt/test/compattests.h>
 #include <qt/test/guiutiltests.h>
 #include <qt/test/rpcnestedtests.h>
@@ -53,7 +53,7 @@ int main(int argc, char *argv[]) {
     noui_connect();
     ClearDatadirCache();
     fs::path pathTemp =
-        fs::temp_directory_path() / strprintf("test_bitcoin-qt_%lu_%i",
+        fs::temp_directory_path() / strprintf("test_hatch-qt_%lu_%i",
                                               (unsigned long)GetTime(),
                                               (int)GetRand(100000));
     fs::create_directories(pathTemp);
@@ -69,8 +69,8 @@ int main(int argc, char *argv[]) {
 
     // Don't remove this, it's needed to access
     // QApplication:: and QCoreApplication:: in the tests
-    BitcoinApplication app(*node, argc, argv);
-    app.setApplicationName("BitcoinCashNode-Qt-test");
+    HatchApplication app(*node, argc, argv);
+    app.setApplicationName("PersonaChain-Qt-test");
 
     AppTests app_tests(app);
     if (QTest::qExec(&app_tests) != 0) {
@@ -92,7 +92,7 @@ int main(int argc, char *argv[]) {
     if (QTest::qExec(&test5) != 0) {
         fInvalid = true;
     }
-    BitcoinAddressValidatorTests test6;
+    HatchAddressValidatorTests test6;
     if (QTest::qExec(&test6) != 0) {
         fInvalid = true;
     }

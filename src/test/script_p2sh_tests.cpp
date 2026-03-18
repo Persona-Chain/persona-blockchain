@@ -1,5 +1,5 @@
-// Copyright (c) 2012-2016 The Bitcoin Core developers
-// Copyright (c) 2019-2024 The Bitcoin developers
+// Copyright (c) 2012-2016 The Hatch Core developers
+// Copyright (c) 2019-2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -40,7 +40,7 @@ static bool Verify(const CScript &scriptSig, const CScript &scriptPubKey,
     txTo.vout.resize(1);
     txTo.vin[0].prevout = COutPoint(txFrom.GetId(), 0);
     txTo.vin[0].scriptSig = scriptSig;
-    txTo.vout[0].nValue = SATOSHI;
+    txTo.vout[0].nValue = SPECK;
 
     const ScriptExecutionContext limited_context{0, txFrom.vout[0], txTo}; // It is Ok to have a limited context here.
     const uint32_t flags = SCRIPT_ENABLE_SIGHASH_FORKID
@@ -103,7 +103,7 @@ BOOST_AUTO_TEST_CASE(sign) {
             txTo[i].vin.resize(1);
             txTo[i].vout.resize(1);
             txTo[i].vin[0].prevout = COutPoint(txFrom.GetId(), i);
-            txTo[i].vout[0].nValue = SATOSHI;
+            txTo[i].vout[0].nValue = SPECK;
             BOOST_CHECK_MESSAGE(IsMine(keystore, txFrom.vout[i].scriptPubKey),
                                 strprintf("IsMine %d", i));
         }
@@ -499,13 +499,13 @@ BOOST_AUTO_TEST_CASE(AreInputsStandard) {
 
         // P2SH (OP_CHECKSIG)
         txFrom.vout[0].scriptPubKey = GetScriptForDestination(ScriptID(pay1, is_p2sh_32));
-        txFrom.vout[0].nValue = 1000 * SATOSHI;
+        txFrom.vout[0].nValue = 1000 * SPECK;
         // ordinary OP_CHECKSIG
         txFrom.vout[1].scriptPubKey = pay1;
-        txFrom.vout[1].nValue = 2000 * SATOSHI;
+        txFrom.vout[1].nValue = 2000 * SPECK;
         // ordinary OP_CHECKMULTISIG
         txFrom.vout[2].scriptPubKey = pay1of3;
-        txFrom.vout[2].nValue = 3000 * SATOSHI;
+        txFrom.vout[2].nValue = 3000 * SPECK;
 
         // vout[3] is complicated 1-of-3 AND 2-of-3
         // ... that is OK if wrapped in P2SH:
@@ -520,7 +520,7 @@ BOOST_AUTO_TEST_CASE(AreInputsStandard) {
         oneAndTwo << OP_3 << OP_CHECKMULTISIG;
         BOOST_CHECK(keystore.AddCScript(oneAndTwo, is_p2sh_32, targetedVmLimitsEnabled));
         txFrom.vout[3].scriptPubKey = GetScriptForDestination(ScriptID(oneAndTwo, is_p2sh_32));
-        txFrom.vout[3].nValue = 4000 * SATOSHI;
+        txFrom.vout[3].nValue = 4000 * SPECK;
 
         AddCoins(coins, CTransaction(txFrom), 0);
 

@@ -1,8 +1,8 @@
-# RapidCheck property-based testing for Bitcoin Cash Node
+# RapidCheck property-based testing for Persona Chain
 
 ## Concept
 
-Property-based testing is experimentally being added to Bitcoin Cash Node with
+Property-based testing is experimentally being added to Persona Chain with
 [RapidCheck](https://github.com/emil-e/rapidcheck), a C++ framework for
 property-based testing inspired by the Haskell library
 [QuickCheck](https://hackage.haskell.org/package/QuickCheck).
@@ -38,9 +38,9 @@ The following instructions have been tested with Linux Debian and macOS.
     sudo ninja install/strip
     ```
 
-3. Configure Bitcoin Cash Node with RapidCheck.
+3. Configure Persona Chain with RapidCheck.
 
-    `cd` to the directory of your local Bitcoin Cash Node repository, create a build
+    `cd` to the directory of your local Persona Chain repository, create a build
     directory and run cmake:
 
     ```shell
@@ -58,12 +58,12 @@ The following instructions have been tested with Linux Debian and macOS.
     [...]
     ```
 
-4. Build Bitcoin Cash Node with RapidCheck.
+4. Build Persona Chain with RapidCheck.
 
     Now you can run `ninja check` to build and run the unit tests, including the
     property-based tests. You can also build and run a single test by using
-    `ninja check-bitcoin-<test_name>`.
+    `ninja check-hatch-<test_name>`.
 
-    Example: `ninja check-bitcoin-key_properties`
+    Example: `ninja check-hatch-key_properties`
 
-That's it! You are now running property-based tests in Bitcoin Cash Node.
+That's it! You are now running property-based tests in Persona Chain.

@@ -1,6 +1,6 @@
-// Copyright (c) 2012-2015 The Bitcoin Core developers
-// Copyright (c) 2019- The Bitcoin developers
-// Copyright (c) 2019-2022 The Bitcoin developers
+// Copyright (c) 2012-2015 The Hatch Core developers
+// Copyright (c) 2019- The Hatch developers
+// Copyright (c) 2019-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 // (based on key_tests.cpp)
@@ -62,7 +62,7 @@ BOOST_AUTO_TEST_CASE(sig_pubkey_hash_variations) {
             "dde3c38e000000000151ffffffff010000000000000000016a00000000"),
         SER_NETWORK, PROTOCOL_VERSION);
     CTransaction dummyTx(deserialize, stream);
-    ScriptExecutionContext limitedContext(0, CTxOut{0 * SATOSHI, {}}, dummyTx);
+    ScriptExecutionContext limitedContext(0, CTxOut{0 * SPECK, {}}, dummyTx);
     PrecomputedTransactionData txdata(limitedContext);
     CachingTransactionSignatureChecker checker(limitedContext, true, txdata);
 

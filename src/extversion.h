@@ -1,6 +1,6 @@
-// Copyright (C) 2018 The Bitcoin Unlimited developers
-// Copyright (C) 2020 The Bitcoin developers
-// Copyright (c) 2020-2021 The Bitcoin developers
+// Copyright (C) 2018 The Hatch Unlimited developers
+// Copyright (C) 2020 The Hatch developers
+// Copyright (c) 2020-2021 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -80,10 +80,10 @@ static_assert (version.Revision() < version.MinorRevisionRange(), "Static versio
 
 
 /*!
-  Bitcoin Cash extended version message implementation.
+  Persona Chain extended version message implementation.
 
   This version message de-/serializes the same fields as the version
-  message format as in the BU BCH implementation as of July 2018.
+  message format as in the BU PSN implementation as of July 2018.
 
   For now we only support Key::Version as the only key we understand
   and serialize/deserialize.  All other unknown keys are silently

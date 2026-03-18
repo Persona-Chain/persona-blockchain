@@ -1,10 +1,11 @@
-// Copyright (c) 2011-2021 The Bitcoin Core developers
-// Copyright (c) 2023 The Bitcoin developers
+// Copyright (c) 2011-2021 The Hatch Core developers
+// Copyright (c) 2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #pragma once
 
+#include <consensus/consensus.h>
 #include <fs.h>
 #include <sync.h>
 
@@ -31,11 +32,11 @@ struct Params;
 static constexpr bool DEFAULT_STOPAFTERBLOCKIMPORT = false;
 
 /** The pre-allocation chunk size for blk?????.dat files (since 0.8) */
-static constexpr unsigned int BLOCKFILE_CHUNK_SIZE = 0x1000000; // 16 MiB
+static constexpr uint64_t BLOCKFILE_CHUNK_SIZE = 0x1000000; // 16 MiB
 /** The pre-allocation chunk size for rev?????.dat files (since 0.8) */
-static constexpr unsigned int UNDOFILE_CHUNK_SIZE = 0x100000; // 1 MiB
+static constexpr uint64_t UNDOFILE_CHUNK_SIZE = 0x100000; // 1 MiB
 /** The maximum size of a blk?????.dat file (since 0.8) */
-static constexpr unsigned int MAX_BLOCKFILE_SIZE = 0x8000000; // 128 MiB
+static constexpr uint64_t MAX_BLOCKFILE_SIZE = ONE_TERABYTE + (16 * ONE_MEGABYTE);
 
 /** External lock; lives in validation.cpp; used for some of the variables and functions below. */
 extern RecursiveMutex cs_main;
@@ -95,7 +96,7 @@ bool ReadRawBlockFromDisk(std::vector<uint8_t> &rawBlock, const CBlockIndex *pin
 /**
  *  Read just the block size for a given block. This is done by examining the on-disk block file data and is a
  *  relatively quick function to call.  Note that even though the returned value is 64-bit, the actual size
- *  will be bound to MAX_CONSENSUS_BLOCK_SIZE (2GB) until consensus, p2p msg format, and disk file format changes are
+ *  will be bound to MAX_CONSENSUS_BLOCK_SIZE (1TB) until consensus, p2p msg format, and disk file format changes are
  *  made to support 64-bit block sizes.
  *
  *  @return The block's serialized size. An empty optional is returned if the block is not found or if there is a

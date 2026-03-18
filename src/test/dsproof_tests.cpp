@@ -1,4 +1,4 @@
-// Copyright (c) 2020-2024 The Bitcoin developers
+// Copyright (c) 2020-2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -80,7 +80,7 @@ std::vector<DoubleSpendProof> makeDupeProofs(unsigned num, uint64_t fuzz = 0) {
     ret.reserve(num);
     for (int i = 0; i < int(num); ++i) {
         CMutableTransaction mut(tx1);
-        mut.vout[0].nValue -= (i+1) * SATOSHI;
+        mut.vout[0].nValue -= (i+1) * SPECK;
         CTransaction tx2(mut);
         BOOST_CHECK(tx1.GetHash() != tx2.GetHash());
         ret.push_back( DoubleSpendProof::create(/* scriptFlags = */ 0, tx1, tx2, tx1.vin.at(0).prevout) );
@@ -764,7 +764,7 @@ BOOST_FIXTURE_TEST_CASE(dsproof_with_cashtokens, Upgrade9TestChain100Setup) {
             for (size_t i = 0; i < 2; ++i) {
                 const CTxOut &out = txFrom->vout.at(txFromOutput);
                 // ensure spends are unique amounts (thus unique txid)
-                const Amount value = int64_t((out.nValue / SATOSHI) - int64_t(txFromOutput+i+1)) * SATOSHI;
+                const Amount value = int64_t((out.nValue / SPECK) - int64_t(txFromOutput+i+1)) * SPECK;
                 auto &txTo = spends.emplace_back();
                 txTo.nVersion = 1;
                 txTo.vin.resize(1);

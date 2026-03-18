@@ -1,8 +1,8 @@
 // Copyright (C) 2019-2020 Tom Zander <tomz@freedommail.ch>
 // Copyright (C) 2020 Calin Culianu <calin.culianu@gmail.com>
 // Copyright (C) 2021 Fernando Pelliccioni <fpelliccioni@gmail.com>
-// Copyright (C) 2022 The Bitcoin developers
-// Copyright (c) 2021-2024 The Bitcoin developers
+// Copyright (C) 2022 The Hatch developers
+// Copyright (c) 2021-2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 

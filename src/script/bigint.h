@@ -1,11 +1,11 @@
-// Copyright (c) 2024 The Bitcoin developers
+// Copyright (c) 2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #pragma once
 
 #ifdef HAVE_CONFIG_H
-#include <config/bitcoin-config.h>
+#include <config/hatch-config.h>
 #endif
 
 #include <serialize.h>
@@ -267,7 +267,7 @@ public:
     static std::optional<BigInt> FromString(const std::string &str, unsigned base = 0) { return FromString(str.c_str(), base); }
     static std::optional<BigInt> FromString(const char *str, unsigned base = 0); // convenient overload for above
 
-    /* Bitcoin serialization */
+    /* Hatch serialization */
     SERIALIZE_METHODS(BigInt, obj) {
         std::vector<uint8_t> tmp;
         SER_WRITE(obj, tmp = obj.serialize());

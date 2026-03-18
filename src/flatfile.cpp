@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2019 The Bitcoin Core developers
-// Copyright (c) 2019-2020 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2019 The Hatch Core developers
+// Copyright (c) 2019-2020 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -9,7 +9,21 @@
 #include <tinyformat.h>
 #include <util/system.h>
 
+#include <cstdio>
+#ifndef _WIN32
+#include <sys/types.h>
+#endif
 #include <stdexcept>
+
+namespace {
+int FileSeek(FILE *file, uint64_t offset, int origin) {
+#ifdef _WIN32
+    return _fseeki64(file, static_cast<__int64>(offset), origin);
+#else
+    return fseeko(file, static_cast<off_t>(offset), origin);
+#endif
+}
+} // namespace
 
 FlatFileSeq::FlatFileSeq(fs::path dir, const char *prefix, size_t chunk_size)
     : m_dir(std::move(dir)), m_prefix(prefix), m_chunk_size(chunk_size) {
@@ -19,7 +33,8 @@ FlatFileSeq::FlatFileSeq(fs::path dir, const char *prefix, size_t chunk_size)
 }
 
 std::string FlatFilePos::ToString() const {
-    return strprintf("FlatFilePos(nFile=%i, nPos=%i)", nFile, nPos);
+    return strprintf("FlatFilePos(nFile=%i, nPos=%llu)", nFile,
+                     static_cast<unsigned long long>(nPos));
 }
 
 fs::path FlatFileSeq::FileName(const FlatFilePos &pos) const {
@@ -42,8 +57,9 @@ FILE *FlatFileSeq::Open(const FlatFilePos &pos, bool read_only) {
         LogPrintf("Unable to open file %s\n", path.string());
         return nullptr;
     }
-    if (pos.nPos && fseek(file, pos.nPos, SEEK_SET)) {
-        LogPrintf("Unable to seek to position %u of %s\n", pos.nPos,
+    if (pos.nPos && FileSeek(file, pos.nPos, SEEK_SET)) {
+        LogPrintf("Unable to seek to position %llu of %s\n",
+                  static_cast<unsigned long long>(pos.nPos),
                   path.string());
         fclose(file);
         return nullptr;
@@ -55,22 +71,22 @@ size_t FlatFileSeq::Allocate(const FlatFilePos &pos, size_t add_size,
                              bool &out_of_space) {
     out_of_space = false;
 
-    unsigned int n_old_chunks = (pos.nPos + m_chunk_size - 1) / m_chunk_size;
-    unsigned int n_new_chunks =
+    uint64_t n_old_chunks = (pos.nPos + m_chunk_size - 1) / m_chunk_size;
+    uint64_t n_new_chunks =
         (pos.nPos + add_size + m_chunk_size - 1) / m_chunk_size;
     if (n_new_chunks > n_old_chunks) {
-        size_t old_size = pos.nPos;
-        size_t new_size = n_new_chunks * m_chunk_size;
-        size_t inc_size = new_size - old_size;
+        uint64_t old_size = pos.nPos;
+        uint64_t new_size = n_new_chunks * m_chunk_size;
+        uint64_t inc_size = new_size - old_size;
 
         if (CheckDiskSpace(m_dir, inc_size)) {
             FILE *file = Open(pos);
             if (file) {
-                LogPrintf("Pre-allocating up to position 0x%x in %s%05u.dat\n",
-                          new_size, m_prefix, pos.nFile);
+                LogPrintf("Pre-allocating up to position 0x%llx in %s%05u.dat\n",
+                          static_cast<unsigned long long>(new_size), m_prefix, pos.nFile);
                 AllocateFileRange(file, pos.nPos, inc_size);
                 fclose(file);
-                return inc_size;
+                return static_cast<size_t>(inc_size);
             }
         } else {
             out_of_space = true;

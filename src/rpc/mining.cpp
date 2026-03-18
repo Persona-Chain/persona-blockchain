@@ -1,6 +1,6 @@
-// Copyright (c) 2010 Satoshi Nakamoto
-// Copyright (c) 2009-2018 The Bitcoin Core developers
-// Copyright (c) 2020-2023 The Bitcoin developers
+// Copyright (c) 2010 Sphere of MyDAO
+// Copyright (c) 2009-2018 The Hatch Core developers
+// Copyright (c) 2020-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -200,7 +200,7 @@ static UniValue generatetoaddress(const Config &config,
                 {"nblocks", RPCArg::Type::NUM, /* opt */ false, /* default_val */ "",
                  "How many blocks are generated immediately."},
                 {"address", RPCArg::Type::STR, /* opt */ false, /* default_val */ "",
-                 "The address to send the newly generated bitcoin to."},
+                 "The address to send the newly generated hatch to."},
                 {"maxtries", RPCArg::Type::NUM, /* opt */ true, /* default_val */ "1000000", "How many iterations to try."},
             },
             RPCResult{
@@ -273,8 +273,8 @@ static UniValue getmininginfo(const Config &config,
     return obj;
 }
 
-// NOTE: Unlike wallet RPC (which use BCH values), mining RPCs follow GBT (BIP
-// 22) in using satoshi amounts
+// NOTE: Unlike wallet RPC (which use PSN values), mining RPCs follow GBT (BIP
+// 22) in using speckamounts
 static UniValue prioritisetransaction(const Config &config,
                                       const JSONRPCRequest &request) {
     if (request.fHelp || request.params.size() != 3) {
@@ -287,7 +287,7 @@ static UniValue prioritisetransaction(const Config &config,
                  "API-Compatibility for previous API. Must be zero or null.\n"
                  "                  DEPRECATED. For forward compatibility use named arguments and omit this parameter."},
                 {"fee_delta", RPCArg::Type::NUM, /* opt */ false, /* default_val */ "",
-                 "The fee value (in satoshis) to add (or subtract, if negative).\n"
+                 "The fee value (in specks) to add (or subtract, if negative).\n"
                  "                  Note, that this value is not a fee rate. It is a value to modify absolute fee of the TX.\n"
                  "                  The fee is not actually paid, only the algorithm for selecting transactions into a block\n"
                  "                  considers the transaction as it would have paid a higher (or lower) fee."},
@@ -303,7 +303,7 @@ static UniValue prioritisetransaction(const Config &config,
     LOCK(cs_main);
 
     TxId txid(ParseHashV(request.params[0], "txid"));
-    Amount nAmount = request.params[2].get_int64() * SATOSHI;
+    Amount nAmount = request.params[2].get_int64() * SPECK;
 
     if (!(request.params[1].isNull() || request.params[1].get_real() == 0)) {
         throw JSONRPCError(RPC_INVALID_PARAMETER,
@@ -447,13 +447,13 @@ static UniValue getblocktemplatecommon(bool fLight, const Config &config, const 
 
         if (g_connman->GetNodeCount(CConnman::CONNECTIONS_ALL) == 0) {
             throw JSONRPCError(RPC_CLIENT_NOT_CONNECTED,
-                               "Bitcoin is not connected!");
+                               "Hatch is not connected!");
         }
     }
 
     if (IsInitialBlockDownload()) {
         throw JSONRPCError(RPC_CLIENT_IN_INITIAL_DOWNLOAD,
-                           "Bitcoin is downloading blocks...");
+                           "Hatch is downloading blocks...");
     }
 
     static unsigned int nTransactionsUpdatedLast;
@@ -682,7 +682,7 @@ static UniValue getblocktemplatecommon(bool fLight, const Config &config, const 
             entry.emplace_back("data", EncodeHexTx(tx));
             entry.emplace_back("txid", tx.GetId().GetHex());
             entry.emplace_back("hash", tx.GetHash().GetHex());
-            entry.emplace_back("fee", pblocktemplate->entries[index_in_template].fees / SATOSHI);
+            entry.emplace_back("fee", pblocktemplate->entries[index_in_template].fees / SPECK);
             // This field is named sigops for compatibility reasons, but since the May 2020
             // protocol upgrade, internally we refer to this metric as "sigChecks".
             entry.emplace_back("sigops", pblocktemplate->entries[index_in_template].sigChecks);
@@ -721,7 +721,7 @@ static UniValue getblocktemplatecommon(bool fLight, const Config &config, const 
         result.emplace_back("merkle", std::move(merkle));
     }
     result.emplace_back("coinbaseaux", std::move(aux));
-    result.emplace_back("coinbasevalue", pblock->vtx[0]->vout[0].nValue / SATOSHI);
+    result.emplace_back("coinbasevalue", pblock->vtx[0]->vout[0].nValue / SPECK);
     result.emplace_back("longpollid", ::ChainActive().Tip()->GetBlockHash().GetHex() + i64tostr(nTransactionsUpdatedLast));
     result.emplace_back("target", hashTarget.GetHex());
     result.emplace_back("mintime", pindexPrev->GetMedianTimePast() + 1);
@@ -803,7 +803,7 @@ static UniValue getblocktemplate(const Config &config, const JSONRPCRequest &req
                 "             ,...\n"
                 "         ],\n"
                 "         \"fee\": n,                    (numeric) "
-                "difference in value between transaction inputs and outputs (in satoshis); for coinbase transactions, "
+                "difference in value between transaction inputs and outputs (in specks); for coinbase transactions, "
                 "this is a negative number of the total collected block fees (i.e., not including the block subsidy); "
                 "if this key is not present, fee is unknown and clients MUST NOT assume there isn't one\n"
                 "         \"sigops\" : n,                (numeric) "
@@ -820,7 +820,7 @@ static UniValue getblocktemplate(const Config &config, const JSONRPCRequest &req
                 "  },\n"
                 "  \"coinbasevalue\" : n,              (numeric) "
                 "maximum allowable input to coinbase transaction, including the generation award and transaction fees "
-                "(in satoshis)\n"
+                "(in specks)\n"
                 "  \"coinbasetxn\" : { ... },          (json object) information for coinbase transaction\n"
                 "  \"target\" : \"xxxx\",                (string) The hash target\n"
                 "  \"mintime\" : xxx,                  (numeric) "
@@ -870,7 +870,7 @@ static UniValue getblocktemplatelight(const Config &config, const JSONRPCRequest
                 "  },\n"
                 "  \"coinbasevalue\" : n,              (numeric) "
                 "maximum allowable input to coinbase transaction, including the generation award and transaction fees "
-                "(in satoshis)\n"
+                "(in specks)\n"
                 "  \"coinbasetxn\" : { ... },          (json object) information for coinbase transaction\n"
                 "  \"target\" : \"xxxx\",                (string) The hash target\n"
                 "  \"mintime\" : xxx,                  (numeric) "
@@ -1386,7 +1386,7 @@ void CacheAndSaveTxsToFile(const JobId &jobId, const std::vector<CTransactionRef
             } else {
                 LogPrintf("getblocktemplatelight: cannot write tx data to %s\n", tmpOut.string());
                 try { fs::remove(tmpOut); } catch (...) {}
-                // We must throw here. Clients should be alerted that there is a misconfiguration with bitcoind (even
+                // We must throw here. Clients should be alerted that there is a misconfiguration with hatchd (even
                 // though we could theoretically continue and rely on in-memory cache, we are better off doing this).
                 throw JSONRPCError(RPC_INTERNAL_ERROR, "failed to save job tx data to disk");
             }

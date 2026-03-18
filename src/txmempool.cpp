@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2021-2024 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2021-2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -992,7 +992,7 @@ auto CTxMemPool::getDoubleSpendProof(const COutPoint &outpoint, DspDescendants *
 CFeeRate CTxMemPool::GetMinFee(size_t sizelimit) const {
     LOCK(cs);
     if (!blockSinceLastRollingFeeBump || rollingMinimumFeeRate == 0) {
-        return CFeeRate(int64_t(ceill(rollingMinimumFeeRate)) * SATOSHI);
+        return CFeeRate(int64_t(ceill(rollingMinimumFeeRate)) * SPECK);
     }
 
     int64_t time = GetTime();
@@ -1009,13 +1009,13 @@ CFeeRate CTxMemPool::GetMinFee(size_t sizelimit) const {
             pow(2.0, (time - lastRollingFeeUpdate) / halflife);
         lastRollingFeeUpdate = time;
     }
-    return CFeeRate(int64_t(ceill(rollingMinimumFeeRate)) * SATOSHI);
+    return CFeeRate(int64_t(ceill(rollingMinimumFeeRate)) * SPECK);
 }
 
 void CTxMemPool::trackPackageRemoved(const CFeeRate &rate) {
     AssertLockHeld(cs);
-    if ((rate.GetFeePerK() / SATOSHI) > rollingMinimumFeeRate) {
-        rollingMinimumFeeRate = rate.GetFeePerK() / SATOSHI;
+    if ((rate.GetFeePerK() / SPECK) > rollingMinimumFeeRate) {
+        rollingMinimumFeeRate = rate.GetFeePerK() / SPECK;
         blockSinceLastRollingFeeBump = false;
     }
 }

@@ -1,5 +1,5 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2022 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2017-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -35,7 +35,7 @@ static CBlock BuildBlockTestCase() {
     tx.vin.resize(1);
     tx.vin[0].scriptSig.resize(10);
     tx.vout.resize(1);
-    tx.vout[0].nValue = 42 * SATOSHI;
+    tx.vout[0].nValue = 42 * SPECK;
 
     block.vtx.resize(3);
     block.vtx[0] = MakeTransactionRef(tx);
@@ -344,7 +344,7 @@ BOOST_AUTO_TEST_CASE(EmptyBlockRoundTripTest) {
     coinbase.vin.resize(1);
     coinbase.vin[0].scriptSig.resize(10);
     coinbase.vout.resize(1);
-    coinbase.vout[0].nValue = 42 * SATOSHI;
+    coinbase.vout[0].nValue = 42 * SPECK;
 
     CBlock block;
     block.vtx.resize(1);
@@ -506,7 +506,7 @@ BOOST_AUTO_TEST_CASE(ToStringTest) {
     tx.vin.resize(1);
     tx.vin[0].scriptSig.resize(10);
     tx.vout.resize(1);
-    tx.vout[0].nValue = 42 * SATOSHI;
+    tx.vout[0].nValue = 42 * SPECK;
 
     block.vtx.resize(3);
     block.vtx[0] = MakeTransactionRef(tx);

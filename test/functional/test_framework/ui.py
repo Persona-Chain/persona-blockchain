@@ -1,4 +1,4 @@
-# Copyright (c) 2022 The Bitcoin developers
+# Copyright (c) 2022 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -22,7 +22,7 @@ class MainWindow(QMainWindow):
         self.move(screenrect.left(), screenrect.top())
         self.setMinimumSize(QSize(300, 260))
         self.resize(QSize(300, 260))
-        self.setWindowTitle("Bitcoin Cash Node - UI Test Plan")
+        self.setWindowTitle("Persona Chain - UI Test Plan")
         self.setWindowFlags(QtCore.Qt.WindowStaysOnTopHint)
 
 

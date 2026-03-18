@@ -1,4 +1,4 @@
-// Copyright (c) 2022 The Bitcoin developers
+// Copyright (c) 2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -69,7 +69,7 @@ BOOST_AUTO_TEST_CASE(random_tests) {
         for (auto &in : tx.vin) {
             in.prevout = COutPoint(TxId{InsecureRand256()}, GetRand(100));
         }
-        // Completely random output value in range [0, 100] BCH, random scriptPubKey data of random length [0, 32]
+        // Completely random output value in range [0, 100] PSN, random scriptPubKey data of random length [0, 32]
         // and a random token.
         for (auto &out : tx.vout) {
             out.nValue = int64_t(GetRand(100)) * COIN;
@@ -101,7 +101,7 @@ BOOST_AUTO_TEST_CASE(random_tests) {
         for (auto &in : tx.vin) {
             in.prevout = COutPoint(TxId{InsecureRand256()}, 0);
         }
-        // Completely random output value in range [0, 100] BCH, static trivial spk
+        // Completely random output value in range [0, 100] PSN, static trivial spk
         for (auto &out : tx.vout) {
             out.nValue = int64_t(GetRand(100)) * COIN;
             out.scriptPubKey = CScript() << OP_1 << OP_2 << OP_3 << OP_4 << OP_DROP << OP_DROP << OP_DROP;
@@ -127,7 +127,7 @@ BOOST_AUTO_TEST_CASE(random_tests) {
             in.prevout = COutPoint(theId, GetRand(10'000));
         }
         // Completely random output value, random scriptPubKey data of random length [0, 32]
-        const Amount amt = int64_t(GetRand(1234567890)) * SATOSHI;
+        const Amount amt = int64_t(GetRand(1234567890)) * SPECK;
         for (auto &out : tx.vout) {
             out.nValue = amt;
             const auto vec = GetRandBytes(GetRand(32));
@@ -155,7 +155,7 @@ BOOST_AUTO_TEST_CASE(random_tests) {
             in.prevout = COutPoint(theId, GetRand(10'000));
         }
         // Completely random output value, scriptPubKey subscript data of random length [0, 32]
-        const Amount amt = int64_t(GetRand(1234567890)) * SATOSHI;
+        const Amount amt = int64_t(GetRand(1234567890)) * SPECK;
         const auto vec = GetRandBytes(32);
         for (auto &out : tx.vout) {
             out.nValue = amt;
@@ -183,7 +183,7 @@ BOOST_AUTO_TEST_CASE(random_tests) {
             in.prevout = COutPoint(theId, GetRand(10'000));
         }
         // Completely random output value, scriptPubKey subscript data of random length [0, 32]
-        const Amount amt = int64_t(GetRand(1234567890)) * SATOSHI;
+        const Amount amt = int64_t(GetRand(1234567890)) * SPECK;
         const auto vec = GetRandBytes(32);
         for (auto &out : tx.vout) {
             out.nValue = amt;

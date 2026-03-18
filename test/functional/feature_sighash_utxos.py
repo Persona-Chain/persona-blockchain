@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2022-2023 The Bitcoin developers
+# Copyright (c) 2022-2023 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test SIGHASH_UTXOS signing scheme which activates with Upgrade9."""
@@ -28,7 +28,7 @@ from test_framework.script import (
     SIGHASH_ALL, SIGHASH_ANYONECANPAY, SIGHASH_FORKID, SIGHASH_NONE, SIGHASH_SINGLE, SIGHASH_UTXOS,
     SignatureHashForkId,
 )
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import (
     assert_equal,
     wait_until
@@ -49,7 +49,7 @@ class UTXO(namedtuple("UTXO", "outpt, txout")):
     pass
 
 
-class SighashUtxosTest(BitcoinTestFramework):
+class SighashUtxosTest(HatchTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 1

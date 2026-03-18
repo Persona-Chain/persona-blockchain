@@ -1,6 +1,6 @@
-// Copyright (c) 2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2021-2024 The Bitcoin developers
+// Copyright (c) 2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2021-2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -1029,7 +1029,7 @@ static UniValue getblock(const Config &config, const JSONRPCRequest &request) {
             "              \"asm\" : \"str\",            (string) The asm\n"
             "              \"hex\" : \"str\",            (string) The hex\n"
             "              \"type\" : \"str\",           (string) The type (one of: nonstandard, pubkey, pubkeyhash, scripthash, multisig, nulldata)\n"
-            "              \"address\" : \"str\"         (string, optional) The Bitcoin Cash address (only if well-defined address exists)\n"
+            "              \"address\" : \"str\"         (string, optional) The Persona Chain address (only if well-defined address exists)\n"
             "            },\n"
             "            \"tokenData\" : {             (json object, optional) CashToken data (only if the input contained a token)\n"
             "              \"category\" : \"hex\",       (string) Token id\n"
@@ -1122,7 +1122,7 @@ static void ApplyStats(CCoinsStats &stats, CHashWriter &ss, const uint256 &hash,
     for (const auto &output : outputs) {
         ss << VARINT(output.first + 1);
         ss << output.second.GetTxOut().scriptPubKey;
-        ss << VARINT_MODE(output.second.GetTxOut().nValue / SATOSHI,
+        ss << VARINT_MODE(output.second.GetTxOut().nValue / SPECK,
                           VarIntMode::NONNEGATIVE_SIGNED);
         stats.nTransactionOutputs++;
         stats.nTotalAmount += output.second.GetTxOut().nValue;
@@ -1312,8 +1312,8 @@ UniValue gettxout(const Config &config, const JSONRPCRequest &request) {
             "     \"reqSigs\" : n,          (numeric) Number of required "
             "signatures\n"
             "     \"type\" : \"pubkeyhash\", (string) The type, eg pubkeyhash\n"
-            "     \"addresses\" : [          (array of string) array of Bitcoin Cash addresses\n"
-            "        \"address\"     (string) Bitcoin Cash address\n"
+            "     \"addresses\" : [          (array of string) array of Persona Chain addresses\n"
+            "        \"address\"     (string) Persona Chain address\n"
             "        ,...\n"
             "     ]\n"
             "  },\n"
@@ -2832,7 +2832,7 @@ static UniValue fillmempool(const Config &config, const JSONRPCRequest &request)
         tx.vin.emplace_back(txoIn.first, script_sig);
         const auto &amt_in = txoIn.second;
         while (tx.vout.size() < fanoutSize) {
-            tx.vout.emplace_back(int64_t((amt_in / SATOSHI) / fanoutSize) * SATOSHI, destination_spk);
+            tx.vout.emplace_back(int64_t((amt_in / SPECK) / fanoutSize) * SPECK, destination_spk);
         }
         // Now, add a full OP_RETURN to pad the txn
         const size_t n_op_returns = 1;
@@ -2848,8 +2848,8 @@ static UniValue fillmempool(const Config &config, const JSONRPCRequest &request)
         const auto tx_size = ::GetSerializeSize(tx, PROTOCOL_VERSION);
         const auto mp_max_size = config.GetMaxMemPoolSize();
         const auto fee_rate = std::max(WITH_LOCK(cs_main, return ::minRelayTxFee), g_mempool.GetMinFee(mp_max_size));
-        const auto fee = fee_rate.GetFee(tx_size) / SATOSHI;
-        const Amount fee_per_output = int64_t(std::ceil(fee / double(tx.vout.size() - n_op_returns))) * SATOSHI;
+        const auto fee = fee_rate.GetFee(tx_size) / SPECK;
+        const Amount fee_per_output = int64_t(std::ceil(fee / double(tx.vout.size() - n_op_returns))) * SPECK;
         for (auto &out : tx.vout) {
             if (IsUnspendable(out)) {
                 // skip op_return
@@ -2870,7 +2870,7 @@ static UniValue fillmempool(const Config &config, const JSONRPCRequest &request)
             max_size_seen = std::max(tx_size, max_size_seen);
             min_size_seen = std::min(tx_size, min_size_seen);
             LogPrint(BCLog::MEMPOOL, "fillmempool: tx_num: %i, size: %i, fee: %i, fee_rate: %s\n",
-                     tx_num, tx_size, tx_fee / SATOSHI, fee_rate.ToString());
+                     tx_num, tx_size, tx_fee / SPECK, fee_rate.ToString());
         }
         const auto &txId = rtx->GetId();
         unsigned outN = 0;

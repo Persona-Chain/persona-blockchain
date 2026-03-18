@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-# Copyright (c) 2018-2022 The Bitcoin developers
+# Copyright (c) 2018-2022 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """
 This test checks activation of multiple op_return
 """
 
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.messages import (
     COIN,
     COutPoint,
@@ -16,10 +16,10 @@ from test_framework.messages import (
     ToHex,
 )
 from test_framework.script import CScript, OP_RETURN
-from test_framework.util import satoshi_round, assert_raises_rpc_error
+from test_framework.util import speck_round, assert_raises_rpc_error
 
 
-class OpReturnTest(BitcoinTestFramework):
+class OpReturnTest(HatchTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 1
@@ -35,7 +35,7 @@ class OpReturnTest(BitcoinTestFramework):
         assert len(utxos) > 0
         utxo = utxos[0]
         tx = CTransaction()
-        value = int(satoshi_round((utxo["amount"] - self.relayfee) / data_count) * COIN)
+        value = int(speck_round((utxo["amount"] - self.relayfee) / data_count) * COIN)
         tx.vin = [CTxIn(COutPoint(int(utxo["txid"], 16), utxo["vout"]))]
         script = CScript([OP_RETURN, b'xyz'])
         tx.vout = [CTxOut(value, script)] * data_count

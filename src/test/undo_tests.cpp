@@ -1,5 +1,5 @@
 // Copyright (c) 2017 Amaury SÉCHET
-// Copyright (c) 2017-2020 The Bitcoin developers
+// Copyright (c) 2017-2020 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -60,7 +60,7 @@ BOOST_AUTO_TEST_CASE(connect_utxo_extblock) {
     tx.vin.resize(1);
     tx.vin[0].scriptSig.resize(10);
     tx.vout.resize(1);
-    tx.vout[0].nValue = 42 * SATOSHI;
+    tx.vout[0].nValue = 42 * SPECK;
     const CTransaction coinbaseTx(tx);
 
     block.vtx.resize(2);

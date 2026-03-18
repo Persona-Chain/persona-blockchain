@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-# Copyright (c) 2022 The Bitcoin developers
+# Copyright (c) 2022 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Tests that the -checkblockreads argument works as expected"""
 
 import os
 
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import connect_nodes, disconnect_nodes
 
 CHECK_BLOCK_READS_LOG_MSG = 'ReadRawBlockFromDisk: checks passed for block'
 SENT_A_BLOCK_LOG_MSG = 'received getdata for: block'
 
 
-class CheckBlockReadsTest(BitcoinTestFramework):
+class CheckBlockReadsTest(HatchTestFramework):
 
     def set_test_params(self):
         self.setup_clean_chain = True

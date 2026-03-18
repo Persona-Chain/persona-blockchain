@@ -1,0 +1,92 @@
+#!/sbin/runscript
+
+# backward compatibility for existing gentoo layout 
+#
+if [ -d "/var/lib/hatch/.hatch" ]; then
+	HATCHD_DEFAULT_DATADIR="/var/lib/hatch/.hatch"
+else
+	HATCHD_DEFAULT_DATADIR="/var/lib/hatchd"
+fi
+
+HATCHD_CONFIGFILE=${HATCHD_CONFIGFILE:-/etc/hatch/hatch.conf}
+HATCHD_PIDDIR=${HATCHD_PIDDIR:-/var/run/hatchd}
+HATCHD_PIDFILE=${HATCHD_PIDFILE:-${HATCHD_PIDDIR}/hatchd.pid}
+HATCHD_DATADIR=${HATCHD_DATADIR:-${HATCHD_DEFAULT_DATADIR}}
+HATCHD_USER=${HATCHD_USER:-${HATCH_USER:-hatch}}
+HATCHD_GROUP=${HATCHD_GROUP:-hatch}
+HATCHD_BIN=${HATCHD_BIN:-/usr/bin/hatchd}
+HATCHD_NICE=${HATCHD_NICE:-${NICELEVEL:-0}}
+HATCHD_OPTS="${HATCHD_OPTS:-${HATCH_OPTS}}"
+
+name="Persona Chain Daemon"
+description="Hatch cryptocurrency P2P network daemon"
+
+command="/usr/bin/hatchd"
+command_args="-pid=\"${HATCHD_PIDFILE}\" \
+		-conf=\"${HATCHD_CONFIGFILE}\" \
+		-datadir=\"${HATCHD_DATADIR}\" \
+		-daemon \
+		${HATCHD_OPTS}"
+
+required_files="${HATCHD_CONFIGFILE}"
+start_stop_daemon_args="-u ${HATCHD_USER} \
+			-N ${HATCHD_NICE} -w 2000"
+pidfile="${HATCHD_PIDFILE}"
+
+# The retry schedule to use when stopping the daemon. Could be either
+# a timeout in seconds or multiple signal/timeout pairs (like
+# "SIGKILL/180 SIGTERM/300")
+retry="${HATCHD_SIGTERM_TIMEOUT}"
+
+depend() {
+	need localmount net
+}
+
+# verify
+# 1) that the datadir exists and is writable (or create it)
+# 2) that a directory for the pid exists and is writable
+# 3) ownership and permissions on the config file
+start_pre() {
+	checkpath \
+	-d \
+	--mode 0750 \
+	--owner "${HATCHD_USER}:${HATCHD_GROUP}" \
+	"${HATCHD_DATADIR}"
+
+	checkpath \
+	-d \
+	--mode 0755 \
+	--owner "${HATCHD_USER}:${HATCHD_GROUP}" \
+	"${HATCHD_PIDDIR}"
+
+	checkpath -f \
+	-o ${HATCHD_USER}:${HATCHD_GROUP} \
+	-m 0660 \
+	${HATCHD_CONFIGFILE}
+
+	checkconfig || return 1
+}
+
+checkconfig()
+{
+	if ! grep -qs '^rpcpassword=' "${HATCHD_CONFIGFILE}" ; then
+		eerror ""
+		eerror "ERROR: You must set a secure rpcpassword to run hatchd."
+		eerror "The setting must appear in ${HATCHD_CONFIGFILE}"
+		eerror ""
+		eerror "This password is security critical to securing wallets "
+		eerror "and must not be the same as the rpcuser setting."
+		eerror "You can generate a suitable random password using the following "
+		eerror "command from the shell:"
+		eerror ""
+		eerror "bash -c 'tr -dc a-zA-Z0-9 < /dev/urandom | head -c32 && echo'"
+		eerror ""
+		eerror "It is recommended that you also set alertnotify so you are "
+		eerror "notified of problems:"
+		eerror ""
+		eerror "ie: alertnotify=echo %%s | mail -s \"Hatch Alert\"" \
+			"admin@foo.com"
+		eerror ""
+		return 1
+	fi
+}

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# Copyright (c) 2022 The Bitcoin developers
+# Copyright (c) 2022 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
-"""Bitcoin test framework miscellaneous transaction tools."""
+"""Hatch test framework miscellaneous transaction tools."""
 import random
 from typing import Optional
 
@@ -80,13 +80,13 @@ def pad_raw_tx(rawtx_hex, min_size=MIN_TX_SIZE_MAGNETIC_ANOMALY):
 def calc_dust_limit(*, typ: Optional[str] = None, txout: Optional[CTxOut] = None, sats_per_kb: int = 1000,
                     token_data: Optional[TokenOutputData] = None) -> int:
     """
-    Calculates the dust limit for an output (in satoshis). Pass either `typ` or a `txout`.
+    Calculates the dust limit for an output (in specks). Pass either `typ` or a `txout`.
     :param typ: One of: 'p2pkh', 'p2sh', 'p2sh32' or None. If None, defaults to 'p2pkh'.
     :param txout: A CTxOut for which to calculate the dust limit.
     :param sats_per_kb: The fee rate in sats per kb. Default of 1000 is what most nodes use on non-full mempools.
     :param token_data: Use only in conjunction with the `typ` param to specify optional token data to add to the
                        calculation.
-    :return: The dust limit it satoshis for this output type (if using `typ`), or or for this exact CTxOut if using
+    :return: The dust limit it specks for this output type (if using `typ`), or or for this exact CTxOut if using
              `txout`.
     """
     if typ is None and txout is None:

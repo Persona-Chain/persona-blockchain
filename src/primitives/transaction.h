@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2022 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2017-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -156,12 +156,12 @@ public:
     }
 
     void SetNull() {
-        nValue = -SATOSHI;
+        nValue = -SPECK;
         scriptPubKey.clear();
         tokenDataPtr.reset();
     }
 
-    bool IsNull() const { return nValue == -SATOSHI; }
+    bool IsNull() const { return nValue == -SPECK; }
 
     bool HasUnparseableTokenData() const {
         return !tokenDataPtr && !scriptPubKey.empty() && scriptPubKey[0] == token::PREFIX_BYTE;

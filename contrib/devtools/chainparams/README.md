@@ -3,50 +3,50 @@
 Utilities to generate chainparams constants that are compiled into the client
 (see [src/chainparamsconstants.h](/src/chainparamsconstants.h).
 
-The chainparams constants are fetched from bitcoind, dumped to intermediate
+The chainparams constants are fetched from hatchd, dumped to intermediate
 files, and then compiled into [src/chainparamsconstants.h](/src/chainparamsconstants.h).
-If you're running bitcoind locally, the following instructions will work
+If you're running hatchd locally, the following instructions will work
 out-of-the-box:
 
 ## Mainnet
 
 ```
-bitcoind
+hatchd
 python3 make_chainparams.py > chainparams_main.txt
 ```
 
 ## Testnet3
 
 ```
-bitcoind --testnet
-python3 make_chainparams.py -a 127.0.0.1:18332 > chainparams_test.txt
+hatchd --testnet
+python3 make_chainparams.py -a 127.0.0.1:18892 > chainparams_test.txt
 ```
 
 ## Testnet4
 
 ```
-bitcoind --testnet4
-python3 make_chainparams.py -a 127.0.0.1:28332 > chainparams_testnet4.txt
+hatchd --testnet4
+python3 make_chainparams.py -a 127.0.0.1:28892 > chainparams_testnet4.txt
 ```
 
 ## Scalenet
 
 ```
-bitcoind --scalenet
-python3 make_chainparams.py -a 127.0.0.1:38332 > chainparams_scalenet.txt
+hatchd --scalenet
+python3 make_chainparams.py -a 127.0.0.1:38892 > chainparams_scalenet.txt
 ```
 
 ## Chipnet
 
 ```
-bitcoind --chipnet
-python3 make_chainparams.py -a 127.0.0.1:48332 > chainparams_chipnet.txt
+hatchd --chipnet
+python3 make_chainparams.py -a 127.0.0.1:48892 > chainparams_chipnet.txt
 ```
 
 **Note**: Scalenet should not be updated since it already has the chainparams it
 needs to be reorged back to height 10,000.  Without manually editing to comment-out
 the sys.exit call, the above script will exit with an error message if executed
-against a `bitcoind` that is on scalenet.
+against a `hatchd` that is on scalenet.
 
 ## Build C++ Header File
 

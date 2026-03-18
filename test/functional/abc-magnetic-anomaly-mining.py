@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2014-2016 The Bitcoin Core developers
+# Copyright (c) 2014-2016 The Hatch Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """
@@ -11,10 +11,10 @@ import decimal
 import random
 import time
 
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 
 
-class CTORMiningTest(BitcoinTestFramework):
+class CTORMiningTest(HatchTestFramework):
     def set_test_params(self):
         # Setup two nodes so we can getblocktemplate
         # it errors out if it is not connected to other nodes
@@ -80,7 +80,7 @@ class CTORMiningTest(BitcoinTestFramework):
             for _ in range(len(inputs)):
                 addr = mining_node.getnewaddress()
                 output = {
-                    # 50 BCH per coinbase
+                    # 50 PSN per coinbase
                     addr: decimal.Decimal(50)
                 }
                 outputs.update(output)

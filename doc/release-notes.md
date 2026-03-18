@@ -1,17 +1,17 @@
-# Release Notes for Bitcoin Cash Node version 28.0.1
+# Release Notes for Persona Chain version 1.0.0
 
-Bitcoin Cash Node version 28.0.1 is now available from:
+Persona Chain version 1.0.0 is now available from:
 
-  <https://bitcoincashnode.org>
+  <https://personachain.org>
 
 ## Overview
 
-This release of Bitcoin Cash Node (BCHN) is a patch release. It includes various corrections and improvements, most
+This release of Persona Chain (BCHN) is a patch release. It includes various corrections and improvements, most
 notably a performance improvement for large block processing, which should benefit non-mining and mining nodes alike.
 
 ## Usage recommendations
 
-Users who are running v28.0.0 or older are encouraged to upgrade to v28.0.1.
+Users who are running v1.0.0 or older are encouraged to upgrade to v1.0.0.
 
 ## Network changes
 
@@ -31,7 +31,7 @@ None
 - The peer-to-peer network's block propagation logic has been improved to allow for lower-latency block propagation.
   In particular, block downloads now request the latest block from up to 3 peers simultaneously so that the node has a
   better chance of receiving the latest block as quickly as possible.
-- The ABLA startup checks have been simplified and reduced to be simpler and faster. This should improve Bitcoin Cash
+- The ABLA startup checks have been simplified and reduced to be simpler and faster. This should improve Hatch Cash
   Node startup times (in particular if running on an HDD-based system). To enable the old more thorough ABLA checks at
   app startup, start the node with the `-check-abla` option.
 
@@ -56,7 +56,7 @@ None
 
 ## Regressions
 
-Bitcoin Cash Node 28.0.1 does not introduce any known regressions as compared to 28.0.0.
+Persona Chain 1.0.0 does not introduce any known regressions as compared to 1.0.0.
 
 ## Limitations
 
@@ -87,7 +87,7 @@ The following are limitations in this release of which users should be aware:
    a restart of the wallet, as the information is not persisted to the
    wallet.
 
-5. The ABLA algorithm for BCH is currently temporarily set to cap the max block
+5. The ABLA algorithm for PSN is currently temporarily set to cap the max block
    size at 2GB. This is due to limitations in the p2p protocol (as well as the
    block data file format in BCHN).
 
@@ -100,8 +100,8 @@ of them on our GitLab repository.
 - The minimum macOS version is 10.14 (Mojave).
   Earlier macOS versions are no longer supported.
 
-- Windows users are recommended not to run multiple instances of bitcoin-qt
-  or bitcoind on the same machine if the wallet feature is enabled.
+- Windows users are recommended not to run multiple instances of hatch-qt
+  or hatchd on the same machine if the wallet feature is enabled.
   There is risk of data corruption if instances are configured to use the same
   wallet folder.
 
@@ -118,7 +118,7 @@ of them on our GitLab repository.
   When building from source it is recommended to use BerkeleyDB 5.3 as this
   avoids wallet database incompatibility issues with the official release.
 
-- The `test_bitcoin-qt` test executable fails on Linux Mint 20
+- The `test_hatch-qt` test executable fails on Linux Mint 20
   (see Issue #144). This does not otherwise appear to impact the functioning
   of the BCHN software on that platform.
 
@@ -126,7 +126,7 @@ of them on our GitLab repository.
   the QR code library, a build failure was observed where an erroneous
   linking against the QR code library (not present) was attempted (Issue #138).
 
-- Possible out-of-memory error when starting bitcoind with high excessiveblocksize
+- Possible out-of-memory error when starting hatchd with high excessiveblocksize
   value (Issue #156)
 
 - A problem was observed on scalenet where nodes would sometimes hang for
@@ -173,7 +173,7 @@ of them on our GitLab repository.
 
 ---
 
-## Changes since Bitcoin Cash Node 28.0.0
+## Changes since Persona Chain 1.0.0
 
 ### New documents
 
@@ -263,7 +263,7 @@ None
 
 #### Cleanup
 
-- b18fb57c2eb72e628ff8270964c4b53c927efc5a [qa] Bump version to 28.0.1, rotate release notes
+- b18fb57c2eb72e628ff8270964c4b53c927efc5a [qa] Bump version to 1.0.0, rotate release notes
 - a69c5c6c667c2d1b006422ac57a0fd84f990a4e6 net: Remove extraneous/bad log line from net_processing.cpp
 - e887c38afe32abff1a8befececf41d4f16f22524 Update DisconnectedBlockTransactions::addForBlock to use CHECK_NONFATAL rather than assert()
 

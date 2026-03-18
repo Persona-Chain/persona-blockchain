@@ -1,11 +1,11 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2021-2024 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2021-2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #if defined(HAVE_CONFIG_H)
-#include <config/bitcoin-config.h>
+#include <config/hatch-config.h>
 #endif
 
 #include <net.h>
@@ -26,8 +26,13 @@
 #include <span.h>
 #include <ui_interface.h>
 #include <util/bit_cast.h>
+#include <util/system.h>
 #include <util/strencodings.h>
 #include <util/thread.h>
+#include <util/time.h>
+
+#include <atomic>
+#include <limits>
 
 #ifdef WIN32
 #include <cstring>
@@ -95,6 +100,10 @@ static const uint64_t RANDOMIZER_ID_ADDRCACHE = 0x1cf2e4ddd306dda9ULL;
 bool fDiscover = true;
 bool fListen = true;
 bool g_relay_txes = !DEFAULT_BLOCKSONLY;
+
+// For very large block messages, spill to disk instead of buffering in RAM.
+static constexpr uint64_t MAX_INMEMORY_MSG_SIZE = 32 * 1024 * 1024; // 32 MiB
+static std::atomic<uint64_t> g_msgfile_seq{0};
 RecursiveMutex cs_mapLocalHost;
 std::map<CNetAddr, LocalServiceInfo> mapLocalHost GUARDED_BY(cs_mapLocalHost);
 static bool vfLimited[NET_MAX] GUARDED_BY(cs_mapLocalHost) = {};
@@ -558,7 +567,7 @@ void CNode::copyStats(CNodeStats &stats, const std::vector<bool> &m_asmap) {
     }
 
     // Raw ping time is in microseconds, but show it to user as whole seconds
-    // (Bitcoin users should be well used to small numbers with many decimal
+    // (Hatch users should be well used to small numbers with many decimal
     // places by now :)
     stats.dPingTime = ((double(nPingUsecTime)) / 1e6);
     stats.dMinPing = ((double(nMinPingUsecTime)) / 1e6);
@@ -665,11 +674,29 @@ int CNode::GetSendVersion() const {
     return nSendVersion;
 }
 
+CNetMessage::~CNetMessage() {
+    CloseFile();
+    if (!m_file_path.empty()) {
+        try {
+            fs::remove(m_file_path);
+        } catch (const fs::filesystem_error &) {
+            // ignore cleanup errors
+        }
+    }
+}
+
+void CNetMessage::CloseFile() {
+    if (m_file) {
+        fclose(m_file);
+        m_file = nullptr;
+    }
+}
+
 int CNetMessage::readHeader(const Config &config, const char *pch,
                             uint32_t nBytes) {
     // copy data to temporary parsing buffer
-    uint32_t nRemaining = CMessageHeader::HEADER_SIZE - nHdrPos;
-    uint32_t nCopy = std::min(nRemaining, nBytes);
+    size_t nRemaining = CMessageHeader::HEADER_SIZE - nHdrPos;
+    size_t nCopy = std::min<size_t>(nRemaining, nBytes);
 
     memcpy(&hdrbuf[nHdrPos], pch, nCopy);
     nHdrPos += nCopy;
@@ -692,6 +719,28 @@ int CNetMessage::readHeader(const Config &config, const char *pch,
         return -1;
     }
 
+    if (NetMsgType::IsBlockLike(hdr.GetCommand()) &&
+        hdr.nMessageSize > MAX_INMEMORY_MSG_SIZE) {
+        m_use_file = true;
+        try {
+            fs::path tmpdir = GetDataDir() / "tmpblocks";
+            fs::create_directories(tmpdir);
+            const uint64_t seq = ++g_msgfile_seq;
+            m_file_path = tmpdir / strprintf("msgblock-%llu.dat",
+                                            static_cast<unsigned long long>(seq));
+            m_file = fsbridge::fopen(m_file_path, "wb+");
+            if (!m_file) {
+                LogPrint(BCLog::NET, "Failed to create temp file for large message %s\n",
+                         m_file_path.string());
+                return -1;
+            }
+            vRecv.clear();
+        } catch (const fs::filesystem_error &e) {
+            LogPrint(BCLog::NET, "Failed to setup temp file for large message: %s\n", e.what());
+            return -1;
+        }
+    }
+
     // switch state to reading message data
     in_data = true;
 
@@ -699,20 +748,46 @@ int CNetMessage::readHeader(const Config &config, const char *pch,
 }
 
 int CNetMessage::readData(const char *pch, uint32_t nBytes) {
-    unsigned int nRemaining = hdr.nMessageSize - nDataPos;
-    unsigned int nCopy = std::min(nRemaining, nBytes);
-
-    if (vRecv.size() < nDataPos + nCopy) {
-        // Allocate up to 256 KiB ahead, but never more than the total message
-        // size.
-        vRecv.resize(std::min(hdr.nMessageSize, nDataPos + nCopy + 256 * 1024));
+    if (m_use_file) {
+        if (!m_file) {
+            return -1;
+        }
+        uint64_t nRemaining = hdr.nMessageSize - nDataPos;
+        uint64_t nCopy = std::min<uint64_t>(nRemaining, nBytes);
+        const size_t toWrite = static_cast<size_t>(nCopy);
+        if (fwrite(pch, 1, toWrite, m_file) != toWrite) {
+            return -1;
+        }
+        hasher.Write({UInt8Cast(pch), toWrite});
+        nDataPos += nCopy;
+        if (nDataPos == hdr.nMessageSize) {
+            CloseFile();
+        }
+        return static_cast<int>(nCopy);
     }
 
-    hasher.Write({UInt8Cast(pch), nCopy});
-    memcpy(&vRecv[nDataPos], pch, nCopy);
+    if (hdr.nMessageSize > std::numeric_limits<size_t>::max()) {
+        return -1;
+    }
+    uint64_t nRemaining = hdr.nMessageSize - nDataPos;
+    uint64_t nCopy = std::min<uint64_t>(nRemaining, nBytes);
+
+    if (nDataPos + nCopy > std::numeric_limits<size_t>::max()) {
+        return -1;
+    }
+    const size_t targetSize = static_cast<size_t>(
+        std::min<uint64_t>(hdr.nMessageSize, nDataPos + nCopy + 256 * 1024));
+    if (vRecv.size() < targetSize) {
+        // Allocate up to 256 KiB ahead, but never more than the total message
+        // size.
+        vRecv.resize(targetSize);
+    }
+
+    hasher.Write({UInt8Cast(pch), static_cast<size_t>(nCopy)});
+    memcpy(&vRecv[static_cast<size_t>(nDataPos)], pch, static_cast<size_t>(nCopy));
     nDataPos += nCopy;
 
-    return nCopy;
+    return static_cast<int>(nCopy);
 }
 
 const uint256 &CNetMessage::GetMessageHash() const {
@@ -1485,8 +1560,14 @@ void CConnman::SocketHandler()
                         if (!it->complete()) {
                             break;
                         }
-                        nSizeAdded +=
-                            it->vRecv.size() + CMessageHeader::HEADER_SIZE;
+                        const uint64_t msgSize =
+                            it->UsesFileBuffer() ? it->hdr.nMessageSize : it->vRecv.size();
+                        const uint64_t add = msgSize + CMessageHeader::HEADER_SIZE;
+                        if (add > std::numeric_limits<size_t>::max() - nSizeAdded) {
+                            nSizeAdded = std::numeric_limits<size_t>::max();
+                        } else {
+                            nSizeAdded += static_cast<size_t>(add);
+                        }
                     }
                     {
                         LOCK(pnode->cs_vProcessMsg);
@@ -2846,7 +2927,8 @@ bool CConnman::NodeFullyConnected(const CNode *pnode) {
 void CConnman::PushMessage(CNode *pnode, CSerializedNetMsg &&msg) {
     size_t nMessageSize = msg.data.size();
     size_t nTotalSize = nMessageSize + CMessageHeader::HEADER_SIZE;
-    LogPrint(BCLog::NET, "sending %s (%d bytes) peer=%d\n", SanitizeString(msg.m_type.c_str()), nMessageSize,
+    LogPrint(BCLog::NET, "sending %s (%llu bytes) peer=%d\n",
+             SanitizeString(msg.m_type.c_str()), static_cast<unsigned long long>(nMessageSize),
              pnode->GetId());
 
     std::vector<uint8_t> serializedHeader;

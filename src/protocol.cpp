@@ -1,7 +1,7 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
 // Copyright (C) 2020 Tom Zander <tomz@freedommail.ch>
-// Copyright (c) 2017-2023 The Bitcoin developers
+// Copyright (c) 2017-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -16,6 +16,7 @@
 #include <arpa/inet.h>
 #endif
 #include <atomic>
+#include <limits>
 
 static std::atomic<bool> g_initial_block_download_completed(false);
 
@@ -77,13 +78,13 @@ CMessageHeader::CMessageHeader(const MessageMagic &pchMessageStartIn) {
     memcpy(std::begin(pchMessageStart), std::begin(pchMessageStartIn),
            MESSAGE_START_SIZE);
     memset(pchCommand.data(), 0, sizeof(pchCommand));
-    nMessageSize = -1;
+    nMessageSize = std::numeric_limits<uint64_t>::max();
     memset(pchChecksum, 0, CHECKSUM_SIZE);
 }
 
 CMessageHeader::CMessageHeader(const MessageMagic &pchMessageStartIn,
                                const char *pszCommand,
-                               unsigned int nMessageSizeIn) {
+                               uint64_t nMessageSizeIn) {
     memcpy(std::begin(pchMessageStart), std::begin(pchMessageStartIn),
            MESSAGE_START_SIZE);
     // Copy the command name
@@ -146,8 +147,8 @@ bool CMessageHeader::IsValid(const Config &config) const {
 
     // Message size
     if (IsOversized(config)) {
-        LogPrintf("CMessageHeader::IsValid(): (%s, %u bytes) is oversized\n",
-                  GetCommand(), nMessageSize);
+        LogPrintf("CMessageHeader::IsValid(): (%s, %llu bytes) is oversized\n",
+                  GetCommand(), static_cast<unsigned long long>(nMessageSize));
         return false;
     }
 
@@ -170,8 +171,8 @@ bool CMessageHeader::IsValidWithoutConfig(const MessageMagic &magic) const {
     // Message size
     if (nMessageSize > MAX_PROTOCOL_MESSAGE_LENGTH) {
         LogPrintf(
-            "CMessageHeader::IsValidForSeeder(): (%s, %u bytes) is oversized\n",
-            GetCommand(), nMessageSize);
+            "CMessageHeader::IsValidForSeeder(): (%s, %llu bytes) is oversized\n",
+            GetCommand(), static_cast<unsigned long long>(nMessageSize));
         return false;
     }
 
@@ -189,7 +190,7 @@ bool CMessageHeader::IsOversized(const Config &config) const {
     // Scale the maximum accepted size with the expected maximum block size (ABLA's 2 * BLOCK_DOWNLOAD_WINDOW lookahead
     // guess). Note that the correctness of this size check relies on downloads of blocks never being beyond the active
     // chain tip + BLOCK_DOWNLOAD_WINDOW (enforced elsewhere in the network code).
-    if (nMessageSize > 2u * config.GetMaxBlockSizeLookAheadGuess()) {
+    if (nMessageSize > uint64_t{2} * config.GetMaxBlockSizeLookAheadGuess()) {
         return true;
     }
 

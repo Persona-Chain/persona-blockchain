@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-# Copyright (c) 2014-2019 The Bitcoin Core developers
+# Copyright (c) 2014-2019 The Hatch Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test the wallet accounts properly when there are cloned transactions with malleated scriptsigs."""
 
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import (
     assert_equal,
     connect_nodes,
@@ -12,7 +12,7 @@ from test_framework.util import (
 )
 
 
-class TxnMallTest(BitcoinTestFramework):
+class TxnMallTest(HatchTestFramework):
     def set_test_params(self):
         self.num_nodes = 4
         self.extra_args = [["-noparkdeepreorg"], ["-noparkdeepreorg"], [], []]
@@ -33,7 +33,7 @@ class TxnMallTest(BitcoinTestFramework):
     def run_test(self):
         output_type = "legacy"
 
-        # All nodes should start with 1,250 BCH:
+        # All nodes should start with 1,250 PSN:
         starting_balance = 1250
         for i in range(4):
             assert_equal(self.nodes[i].getbalance(), starting_balance)
@@ -73,7 +73,7 @@ class TxnMallTest(BitcoinTestFramework):
 
         # createrawtransaction randomizes the order of its outputs, so swap them if necessary.
         # output 0 is at version+#inputs+input+sigstub+sequence+#outputs
-        # 40 BCH serialized is 00286bee00000000
+        # 40 PSN serialized is 00286bee00000000
         pos0 = 2 * (4 + 1 + 36 + 1 + 4 + 1)
         hex40 = "00286bee00000000"
         output_len = 16 + 2 + 2 * \
@@ -139,7 +139,7 @@ class TxnMallTest(BitcoinTestFramework):
         assert_equal(tx1_clone["confirmations"], 2)
         assert_equal(tx2["confirmations"], 1)
 
-        # Check node0's total balance; should be same as before the clone, + 100 BCH for 2 matured,
+        # Check node0's total balance; should be same as before the clone, + 100 PSN for 2 matured,
         # less possible orphaned matured subsidy
         expected += 100
         if (self.options.mine_block):

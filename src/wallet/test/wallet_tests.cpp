@@ -1,5 +1,5 @@
-// Copyright (c) 2012-2016 The Bitcoin Core developers
-// Copyright (c) 2020-2023 The Bitcoin developers
+// Copyright (c) 2012-2016 The Hatch Core developers
+// Copyright (c) 2020-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -186,7 +186,7 @@ BOOST_FIXTURE_TEST_CASE(importmulti_rescan, TestChain100Setup) {
                       "could contain transactions pertaining to the key. As a "
                       "result, transactions and coins using this key may not "
                       "appear in the wallet. This error could be caused by "
-                      "pruning or data corruption (see bitcoind log for "
+                      "pruning or data corruption (see hatchd log for "
                       "details) and could be dealt with by downloading and "
                       "rescanning the relevant blocks (see -reindex and "
                       "-rescan options).\"}},{\"success\":true}]",
@@ -656,7 +656,7 @@ BOOST_FIXTURE_TEST_CASE(wallet_bip69, Upgrade9NotActivatedTestingSetup) {
         const auto myScriptPubKey = GetScriptForRawPubKey(coinbaseKey.GetPubKey());
         std::vector<CRecipient> toMe(100, CRecipient{myScriptPubKey, 1000 * CASH, {}, false});
         for (int i = 0; i < 3; ++i) {
-            for (auto &r: toMe) r.nAmount += 10 * SATOSHI; // make subsequent iterations have slightly larger coins
+            for (auto &r: toMe) r.nAmount += 10 * SPECK; // make subsequent iterations have slightly larger coins
             AddTx(toMe);
         }
     }
@@ -991,7 +991,7 @@ BOOST_FIXTURE_TEST_CASE(wallet_tokens, Upgrade9ActivatedTestingSetup) {
 
     const auto balanceAfter = wallet->GetAvailableBalance();
     BOOST_CHECK_MESSAGE(balanceBefore != balanceAfter && balanceAfter == 50 * COIN,
-                        "Our ending balance should be just 50 BCH (newly matured coinbase from mining).");
+                        "Our ending balance should be just 50 PSN (newly matured coinbase from mining).");
     BOOST_CHECK_MESSAGE(GetTokenCoins().size() == 1, "Ensure that after sending all, we still have the token coin");
     const auto balancePlusTokens = wallet->GetAvailableBalance(&allIncludingTokens);
     BOOST_CHECK_MESSAGE(balancePlusTokens == balanceAfter + tokenCoins.front().GetInputCoin().txout.nValue,

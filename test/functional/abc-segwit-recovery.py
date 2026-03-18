@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2019-2022 The Bitcoin developers
+# Copyright (c) 2019-2022 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """
@@ -33,7 +33,7 @@ from test_framework.script import (
     OP_HASH160,
     OP_TRUE,
 )
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import assert_raises_rpc_error
 
 TEST_TIME = int(time.time())
@@ -52,7 +52,7 @@ class PreviousSpendableOutput(object):
         self.n = n
 
 
-class SegwitRecoveryTest(BitcoinTestFramework):
+class SegwitRecoveryTest(HatchTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 2

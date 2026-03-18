@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2015 The Bitcoin Core developers
-// Copyright (c) 2019-2020 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2015 The Hatch Core developers
+// Copyright (c) 2019-2020 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -15,7 +15,7 @@ std::string FormatMoney(const Amount amt) {
     // number formatting.
     Amount amt_abs = amt > Amount::zero() ? amt : -amt;
     std::string str =
-        strprintf("%d.%08d", amt_abs / COIN, (amt_abs % COIN) / SATOSHI);
+        strprintf("%d.%08d", amt_abs / COIN, (amt_abs % COIN) / SPECK);
 
     // Right-trim excess zeros before the decimal point:
     int nTrim = 0;

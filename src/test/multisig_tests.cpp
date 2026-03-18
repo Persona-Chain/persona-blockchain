@@ -1,5 +1,5 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2024 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2025-2026 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -77,7 +77,7 @@ BOOST_AUTO_TEST_CASE(multisig_verify) {
         txTo[i].vin.resize(1);
         txTo[i].vout.resize(1);
         txTo[i].vin[0].prevout = COutPoint(txFrom.GetId(), i);
-        txTo[i].vout[0].nValue = SATOSHI;
+        txTo[i].vout[0].nValue = SPECK;
     }
 
     std::vector<CKey> keys;
@@ -262,7 +262,7 @@ BOOST_AUTO_TEST_CASE(multisig_Sign) {
         txTo[i].vin.resize(1);
         txTo[i].vout.resize(1);
         txTo[i].vin[0].prevout = COutPoint(txFrom.GetId(), i);
-        txTo[i].vout[0].nValue = SATOSHI;
+        txTo[i].vout[0].nValue = SPECK;
     }
 
     auto const null_context = std::nullopt;

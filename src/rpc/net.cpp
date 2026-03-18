@@ -1,5 +1,5 @@
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2020-2023 The Bitcoin developers
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2020-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -106,7 +106,7 @@ static UniValue getpeerinfo(const Config &config,
                 "    \"minping\": n,                   (numeric) minimum observed ping time (if any at all)\n"
                 "    \"pingwait\": n,                  (numeric) ping wait (if non-zero)\n"
                 "    \"version\": v,                   (numeric) The peer version, such as 70001\n"
-                "    \"subver\": \"/Satoshi:0.8.5/\",    (string) The string version\n"
+                "    \"subver\": \"/Speck:0.8.5/\",    (string) The string version\n"
                 "    \"inbound\": true|false,          (boolean) Inbound (true) or Outbound (false)\n"
                 "    \"bip152_hb_to\": true|false,     (boolean) Whether we selected peer as (compact blocks) high-bandwidth peer\n"
                 "    \"bip152_hb_from\": true|false,   (boolean) Whether peer selected us as (compact blocks) high-bandwidth peer\n"
@@ -371,7 +371,7 @@ static UniValue getaddednodeinfo(const Config &config,
                 "    \"connected\" : true|false,        (boolean) If connected\n"
                 "    \"addresses\" : [                  (list of objects) Only when connected = true\n"
                 "       {\n"
-                "         \"address\" : \"192.168.0.201:8333\",  (string) The bitcoin server IP and port we're connected to\n"
+                "         \"address\" : \"192.168.0.201:8333\",  (string) The hatch server IP and port we're connected to\n"
                 "         \"connected\" : \"outbound\"           (string) connection, inbound or outbound\n"
                 "       }\n"
                 "     ]\n"
@@ -516,7 +516,7 @@ static UniValue getnetworkinfo(const Config &config,
             RPCResult{
                 "{\n"
                 "  \"version\": xxxxx,                             (numeric) the server version\n"
-                "  \"subversion\": \"/Bitcoin Cash Node:x.x.x/\",    (string) the server subversion string\n"
+                "  \"subversion\": \"/Persona Chain:x.x.x/\",    (string) the server subversion string\n"
                 "  \"protocolversion\": xxxxx,                     (numeric) the protocol version\n"
                 "  \"localservices\": \"xxxxxxxxxxxxxxxx\",          (string) the services we offer to the network\n"
                 "  \"localrelay\": true|false,                     (bool) true if transaction relay is requested from peers\n"

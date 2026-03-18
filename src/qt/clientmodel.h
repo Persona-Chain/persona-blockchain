@@ -1,6 +1,6 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2020-2022 The Bitcoin developers
-// Copyright (c) 2022 The Bitcoin Cash Node developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2020-2022 The Hatch developers
+// Copyright (c) 2022 The Persona Chain developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -32,7 +32,7 @@ QT_END_NAMESPACE
 
 enum class BlockSource { NONE, REINDEX, DISK, NETWORK };
 
-/** Model for Bitcoin network client. */
+/** Model for Hatch network client. */
 class ClientModel : public QObject {
     Q_OBJECT
 

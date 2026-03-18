@@ -1,4 +1,4 @@
-// Copyright (c) 2019-2020 The Bitcoin developers
+// Copyright (c) 2019-2020 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 #include <qt/test/addressbooktests.h>
@@ -162,7 +162,7 @@ void AddressBookTests::addressBookTests() {
         // (https://bugreports.qt.io/browse/QTBUG-49686).
         QWARN(
             "Skipping AddressBookTests on mac build with 'minimal' platform "
-            "set due to Qt bugs. To run AppTests, invoke with 'test_bitcoin-qt "
+            "set due to Qt bugs. To run AppTests, invoke with 'test_hatch-qt "
             "-platform cocoa' on mac, or else use a linux or windows build.");
         return;
     }

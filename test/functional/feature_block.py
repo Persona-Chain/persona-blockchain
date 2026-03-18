@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Copyright (c) 2015-2017 The Bitcoin Core developers
-# Copyright (c) 2017-2022 The Bitcoin developers
+# Copyright (c) 2015-2017 The Hatch Core developers
+# Copyright (c) 2017-2022 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test block processing."""
@@ -40,7 +40,7 @@ from test_framework.script import (
     SIGHASH_FORKID,
     SignatureHashForkId,
 )
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.txtools import pad_tx
 from test_framework.util import assert_equal
 
@@ -66,7 +66,7 @@ class CBrokenBlock(CBlock):
         return super().serialize()
 
 
-class FullBlockTest(BitcoinTestFramework):
+class FullBlockTest(HatchTestFramework):
     def set_test_params(self):
         self.num_nodes = 1
         self.setup_clean_chain = True
@@ -299,7 +299,7 @@ class FullBlockTest(BitcoinTestFramework):
         self.send_blocks([b26], success=False,
                          reject_reason='bad-cb-length', reconnect=True)
 
-        # Extend the b26 chain to make sure bitcoind isn't accepting b26
+        # Extend the b26 chain to make sure hatchd isn't accepting b26
         b27 = self.next_block(27, spend=out[7])
         self.send_blocks([b27], False)
 
@@ -312,7 +312,7 @@ class FullBlockTest(BitcoinTestFramework):
         self.send_blocks([b28], success=False,
                          reject_reason='bad-cb-length', reconnect=True)
 
-        # Extend the b28 chain to make sure bitcoind isn't accepting b28
+        # Extend the b28 chain to make sure hatchd isn't accepting b28
         b29 = self.next_block(29, spend=out[7])
         self.send_blocks([b29], False)
 
@@ -716,7 +716,7 @@ class FullBlockTest(BitcoinTestFramework):
         self.send_blocks([b64a], success=False,
                          reject_reason='non-canonical ReadCompactSize()')
 
-        # bitcoind doesn't disconnect us for sending a bloated block, but if we subsequently
+        # hatchd doesn't disconnect us for sending a bloated block, but if we subsequently
         # resend the header message, it won't send us the getdata message again. Just
         # disconnect and reconnect and then call sync_blocks.
         # TODO: improve this test to be less dependent on P2P DOS behaviour.
@@ -769,11 +769,11 @@ class FullBlockTest(BitcoinTestFramework):
         # -> b43 (13) -> b53 (14) -> b55 (15) -> b57 (16) -> b60 (17) -> b64 (18) -> b65 (19) -> b69 (20)
         #                                                                                    \-> b68 (20)
         #
-        # b68 - coinbase with an extra 10 satoshis,
-        #       creates a tx that has 9 satoshis from out[20] go to fees
-        #       this fails because the coinbase is trying to claim 1 satoshi too much in fees
+        # b68 - coinbase with an extra 10 specks,
+        #       creates a tx that has 9 specks from out[20] go to fees
+        #       this fails because the coinbase is trying to claim 1 specktoo much in fees
         #
-        # b69 - coinbase with extra 10 satoshis, and a tx that gives a 10 satoshi fee
+        # b69 - coinbase with extra 10 specks, and a tx that gives a 10 speckfee
         #       this succeeds
         #
         self.log.info(
@@ -867,7 +867,7 @@ class FullBlockTest(BitcoinTestFramework):
         #
         #    The tx'es must be unsigned and pass the node's mempool policy.  It is unsigned for the
         #    rather obscure reason that the Python signature code does not distinguish between
-        #    Low-S and High-S values (whereas the bitcoin code has custom code which does so);
+        #    Low-S and High-S values (whereas the hatch code has custom code which does so);
         #    as a result of which, the odds are 50% that the python code will use the right
         #    value and the transaction will be accepted into the mempool. Until we modify the
         #    test framework to support low-S signing, we are out of luck.
@@ -1078,11 +1078,11 @@ class FullBlockTest(BitcoinTestFramework):
         if spend is None:
             block = create_block(base_block_hash, coinbase, block_time)
         else:
-            # all but one satoshi to fees
+            # all but one speckto fees
             coinbase.vout[0].nValue += spend.vout[0].nValue - 1
             coinbase.rehash()
             block = create_block(base_block_hash, coinbase, block_time)
-            # spend 1 satoshi
+            # spend 1 speck
             tx = self.create_tx(spend, 0, 1, script)
             self.sign_tx(tx, spend)
             self.add_transactions_to_block(block, [tx])

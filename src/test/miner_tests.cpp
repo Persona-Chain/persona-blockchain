@@ -1,5 +1,5 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2023 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2017-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -105,30 +105,30 @@ static void TestPackageSelection(const Config &config,
     tx.vin[0].scriptSig = CScript() << OP_1;
     tx.vin[0].prevout = COutPoint(txFirst[0]->GetId(), 0);
     tx.vout.resize(1);
-    tx.vout[0].nValue = int64_t(5000000000LL - 1000) * SATOSHI;
-    // This tx has a low fee: 1000 satoshis.
+    tx.vout[0].nValue = int64_t(5000000000LL - 1000) * SPECK;
+    // This tx has a low fee: 1000 specks.
     // Save this txid for later use.
     TxId parentTxId = tx.GetId();
-    g_mempool.addUnchecked(entry.Fee(1000 * SATOSHI)
+    g_mempool.addUnchecked(entry.Fee(1000 * SPECK)
                                .Time(GetTime())
                                .SpendsCoinbase(true)
                                .FromTx(tx));
 
-    // This tx has a medium fee: 10000 satoshis.
+    // This tx has a medium fee: 10000 specks.
     tx.vin[0].prevout = COutPoint(txFirst[1]->GetId(), 0);
-    tx.vout[0].nValue = int64_t(5000000000LL - 10000) * SATOSHI;
+    tx.vout[0].nValue = int64_t(5000000000LL - 10000) * SPECK;
     TxId mediumFeeTxId = tx.GetId();
-    g_mempool.addUnchecked(entry.Fee(10000 * SATOSHI)
+    g_mempool.addUnchecked(entry.Fee(10000 * SPECK)
                                .Time(GetTime())
                                .SpendsCoinbase(true)
                                .FromTx(tx));
 
     // This tx has a high fee, but depends on the first transaction.
     tx.vin[0].prevout = COutPoint(parentTxId, 0);
-    // 50k satoshi fee.
-    tx.vout[0].nValue = int64_t(5000000000LL - 1000 - 50000) * SATOSHI;
+    // 50k speckfee.
+    tx.vout[0].nValue = int64_t(5000000000LL - 1000 - 50000) * SPECK;
     TxId highFeeTxId = tx.GetId();
-    g_mempool.addUnchecked(entry.Fee(50000 * SATOSHI)
+    g_mempool.addUnchecked(entry.Fee(50000 * SPECK)
                                .Time(GetTime())
                                .SpendsCoinbase(false)
                                .FromTx(tx));
@@ -144,16 +144,16 @@ static void TestPackageSelection(const Config &config,
     // Test that a tranactions with ancestor below the block min tx fee doesn't get included
     tx.vin[0].prevout = COutPoint(highFeeTxId, 0);
     // 0 fee.
-    tx.vout[0].nValue = int64_t(5000000000LL - 1000 - 50000) * SATOSHI;
+    tx.vout[0].nValue = int64_t(5000000000LL - 1000 - 50000) * SPECK;
     TxId freeTxId = tx.GetId();
     g_mempool.addUnchecked(entry.Fee(Amount::zero()).FromTx(tx));
 
     // Add a child transaction with high fee.
-    Amount feeToUse = 50000 * SATOSHI;
+    Amount feeToUse = 50000 * SPECK;
 
     tx.vin[0].prevout = COutPoint(freeTxId, 0);
     tx.vout[0].nValue =
-        int64_t(5000000000LL - 1000 - 50000) * SATOSHI - feeToUse;
+        int64_t(5000000000LL - 1000 - 50000) * speck- feeToUse;
     TxId highFeeDecendantTxId = tx.GetId();
     g_mempool.addUnchecked(entry.Fee(feeToUse).FromTx(tx));
     pblocktemplate =
@@ -215,7 +215,7 @@ BOOST_AUTO_TEST_CASE(CreateNewBlock_validity) {
     CMutableTransaction tx;
     CScript script;
     TestMemPoolEntryHelper entry;
-    entry.nFee = 11 * SATOSHI;
+    entry.nFee = 11 * SPECK;
 
     fCheckpointsEnabled = false;
 
@@ -738,9 +738,9 @@ BOOST_AUTO_TEST_CASE(BlockAssembler_construction) {
 
 BOOST_AUTO_TEST_CASE(TestCBlockTemplateEntry) {
     CTransactionRef txRef = MakeTransactionRef();
-    CBlockTemplateEntry txEntry(txRef, 1 * SATOSHI, 10);
+    CBlockTemplateEntry txEntry(txRef, 1 * SPECK, 10);
     BOOST_CHECK_MESSAGE(txEntry.tx == txRef, "Transactions did not match");
-    BOOST_CHECK_EQUAL(txEntry.fees, 1 * SATOSHI);
+    BOOST_CHECK_EQUAL(txEntry.fees, 1 * SPECK);
     BOOST_CHECK_EQUAL(txEntry.sigChecks, 10);
 }
 

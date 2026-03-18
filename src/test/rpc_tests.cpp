@@ -1,5 +1,5 @@
-// Copyright (c) 2012-2016 The Bitcoin Core developers
-// Copyright (c) 2020-2022 The Bitcoin developers
+// Copyright (c) 2012-2016 The Hatch Core developers
+// Copyright (c) 2020-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -176,7 +176,7 @@ BOOST_AUTO_TEST_CASE(rpc_rawsign_missing_amount) {
     // Old format, missing amount parameter for prevout should generate
     // an RPC error.  This is because of new replay-protected tx's require
     // nonzero amount present in signed tx.
-    // See: https://github.com/Bitcoin-ABC/bitcoin-abc/issues/63
+    // See: https://github.com/Hatch-ABC/hatch-abc/issues/63
     // (We will re-use the tx + keys from the above rpc_rawsign test for
     // simplicity.)
     UniValue r;
@@ -341,13 +341,13 @@ BOOST_AUTO_TEST_CASE(rpc_createraw_op_return) {
 
 BOOST_AUTO_TEST_CASE(rpc_format_monetary_values) {
     BOOST_CHECK(UniValue::stringify(ValueFromAmount(Amount::zero())) == "0.00000000");
-    BOOST_CHECK(UniValue::stringify(ValueFromAmount(SATOSHI)) == "0.00000001");
-    BOOST_CHECK(UniValue::stringify(ValueFromAmount(17622195 * SATOSHI)) == "0.17622195");
-    BOOST_CHECK(UniValue::stringify(ValueFromAmount(50000000 * SATOSHI)) == "0.50000000");
-    BOOST_CHECK(UniValue::stringify(ValueFromAmount(89898989 * SATOSHI)) == "0.89898989");
-    BOOST_CHECK(UniValue::stringify(ValueFromAmount(100000000 * SATOSHI)) == "1.00000000");
-    BOOST_CHECK(UniValue::stringify(ValueFromAmount(int64_t(2099999999999990) * SATOSHI)) == "20999999.99999990");
-    BOOST_CHECK(UniValue::stringify(ValueFromAmount(int64_t(2099999999999999) * SATOSHI)) == "20999999.99999999");
+    BOOST_CHECK(UniValue::stringify(ValueFromAmount(SPECK)) == "0.00000001");
+    BOOST_CHECK(UniValue::stringify(ValueFromAmount(17622195 * SPECK)) == "0.17622195");
+    BOOST_CHECK(UniValue::stringify(ValueFromAmount(50000000 * SPECK)) == "0.50000000");
+    BOOST_CHECK(UniValue::stringify(ValueFromAmount(89898989 * SPECK)) == "0.89898989");
+    BOOST_CHECK(UniValue::stringify(ValueFromAmount(100000000 * SPECK)) == "1.00000000");
+    BOOST_CHECK(UniValue::stringify(ValueFromAmount(int64_t(2099999999999990) * SPECK)) == "20999999.99999990");
+    BOOST_CHECK(UniValue::stringify(ValueFromAmount(int64_t(2099999999999999) * SPECK)) == "20999999.99999999");
 
     BOOST_CHECK_EQUAL(UniValue::stringify(ValueFromAmount(Amount::zero())), "0.00000000");
     BOOST_CHECK_EQUAL(UniValue::stringify(ValueFromAmount(123456789 * (COIN / 10000))), "12345.67890000");
@@ -385,21 +385,21 @@ BOOST_AUTO_TEST_CASE(rpc_parse_monetary_values) {
     BOOST_CHECK_EQUAL(AmountFromValue(ValueFromString("0")), Amount::zero());
     BOOST_CHECK_EQUAL(AmountFromValue(ValueFromString("0.00000000")),
                       Amount::zero());
-    BOOST_CHECK_EQUAL(AmountFromValue(ValueFromString("0.00000001")), SATOSHI);
+    BOOST_CHECK_EQUAL(AmountFromValue(ValueFromString("0.00000001")), SPECK);
     BOOST_CHECK_EQUAL(AmountFromValue(ValueFromString("0.17622195")),
-                      17622195 * SATOSHI);
+                      17622195 * SPECK);
     BOOST_CHECK_EQUAL(AmountFromValue(ValueFromString("0.5")),
-                      50000000 * SATOSHI);
+                      50000000 * SPECK);
     BOOST_CHECK_EQUAL(AmountFromValue(ValueFromString("0.50000000")),
-                      50000000 * SATOSHI);
+                      50000000 * SPECK);
     BOOST_CHECK_EQUAL(AmountFromValue(ValueFromString("0.89898989")),
-                      89898989 * SATOSHI);
+                      89898989 * SPECK);
     BOOST_CHECK_EQUAL(AmountFromValue(ValueFromString("1.00000000")),
-                      100000000 * SATOSHI);
+                      100000000 * SPECK);
     BOOST_CHECK_EQUAL(AmountFromValue(ValueFromString("20999999.9999999")),
-                      int64_t(2099999999999990) * SATOSHI);
+                      int64_t(2099999999999990) * SPECK);
     BOOST_CHECK_EQUAL(AmountFromValue(ValueFromString("20999999.99999999")),
-                      int64_t(2099999999999999) * SATOSHI);
+                      int64_t(2099999999999999) * SPECK);
 
     BOOST_CHECK_EQUAL(AmountFromValue(ValueFromString("1e-8")),
                       COIN / 100000000);
@@ -429,12 +429,12 @@ BOOST_AUTO_TEST_CASE(rpc_parse_monetary_values) {
     BOOST_CHECK_THROW(AmountFromValue(ValueFromString("0.000000019")), JSONRPCError);
     // should pass, cut trailing 0
     BOOST_CHECK_EQUAL(AmountFromValue(ValueFromString("0.00000001000000")),
-                      SATOSHI);
+                      SPECK);
     // should fail
     BOOST_CHECK_THROW(AmountFromValue(ValueFromString("19e-9")), JSONRPCError);
     // should pass, leading 0 is present
     BOOST_CHECK_EQUAL(AmountFromValue(ValueFromString("0.19e-6")),
-                      19 * SATOSHI);
+                      19 * SPECK);
 
     // overflow error
     BOOST_CHECK_THROW(AmountFromValue(ValueFromString("92233720368.54775808")), JSONRPCError);
@@ -452,7 +452,7 @@ BOOST_AUTO_TEST_CASE(rpc_ban) {
     UniValue r;
     BOOST_CHECK_NO_THROW(r = CallRPC(std::string("setban 127.0.0.0 add")));
     // portnumber for setban not allowed
-    BOOST_CHECK_THROW(r = CallRPC(std::string("setban 127.0.0.0:8334")), std::runtime_error);
+    BOOST_CHECK_THROW(r = CallRPC(std::string("setban 127.0.0.0:8895")), std::runtime_error);
     BOOST_CHECK_NO_THROW(r = CallRPC(std::string("listbanned")));
     {
         UniValue::Array& ar = r.get_array();
@@ -591,74 +591,74 @@ BOOST_AUTO_TEST_CASE(rpc_getblockstats_calculate_percentiles_by_size)
     Amount result[NUM_GETBLOCKSTATS_PERCENTILES] = { Amount::zero() };
 
     for (int64_t i = 0; i < 100; i++) {
-        feerates.emplace_back(std::make_pair(Amount(1 * SATOSHI) ,1));
+        feerates.emplace_back(std::make_pair(Amount(1 * SPECK) ,1));
     }
 
     for (int64_t i = 0; i < 100; i++) {
-        feerates.emplace_back(std::make_pair(Amount(2 * SATOSHI) ,1));
+        feerates.emplace_back(std::make_pair(Amount(2 * SPECK) ,1));
     }
 
     CalculatePercentilesBySize(result, feerates, total_size);
-    BOOST_CHECK_EQUAL(result[0], Amount(1 * SATOSHI));
-    BOOST_CHECK_EQUAL(result[1], Amount(1 * SATOSHI));
-    BOOST_CHECK_EQUAL(result[2], Amount(1 * SATOSHI));
-    BOOST_CHECK_EQUAL(result[3], Amount(2 * SATOSHI));
-    BOOST_CHECK_EQUAL(result[4], Amount(2 * SATOSHI));
+    BOOST_CHECK_EQUAL(result[0], Amount(1 * SPECK));
+    BOOST_CHECK_EQUAL(result[1], Amount(1 * SPECK));
+    BOOST_CHECK_EQUAL(result[2], Amount(1 * SPECK));
+    BOOST_CHECK_EQUAL(result[3], Amount(2 * SPECK));
+    BOOST_CHECK_EQUAL(result[4], Amount(2 * SPECK));
 
     // Test with more pairs, and two pairs overlapping 2 percentiles.
     total_size = 100;
     Amount result2[NUM_GETBLOCKSTATS_PERCENTILES] = { Amount::zero() };
     feerates.clear();
 
-    feerates.emplace_back(std::make_pair(Amount(1 * SATOSHI), 9));
-    feerates.emplace_back(std::make_pair(Amount(2 * SATOSHI), 16)); //10th + 25th percentile
-    feerates.emplace_back(std::make_pair(Amount(4 * SATOSHI), 50)); //50th + 75th percentile
-    feerates.emplace_back(std::make_pair(Amount(5 * SATOSHI), 10));
-    feerates.emplace_back(std::make_pair(Amount(9 * SATOSHI), 15));  // 90th percentile
+    feerates.emplace_back(std::make_pair(Amount(1 * SPECK), 9));
+    feerates.emplace_back(std::make_pair(Amount(2 * SPECK), 16)); //10th + 25th percentile
+    feerates.emplace_back(std::make_pair(Amount(4 * SPECK), 50)); //50th + 75th percentile
+    feerates.emplace_back(std::make_pair(Amount(5 * SPECK), 10));
+    feerates.emplace_back(std::make_pair(Amount(9 * SPECK), 15));  // 90th percentile
 
     CalculatePercentilesBySize(result2, feerates, total_size);
 
-    BOOST_CHECK_EQUAL(result2[0], Amount(2 * SATOSHI));
-    BOOST_CHECK_EQUAL(result2[1], Amount(2 * SATOSHI));
-    BOOST_CHECK_EQUAL(result2[2], Amount(4 * SATOSHI));
-    BOOST_CHECK_EQUAL(result2[3], Amount(4 * SATOSHI));
-    BOOST_CHECK_EQUAL(result2[4], Amount(9 * SATOSHI));
+    BOOST_CHECK_EQUAL(result2[0], Amount(2 * SPECK));
+    BOOST_CHECK_EQUAL(result2[1], Amount(2 * SPECK));
+    BOOST_CHECK_EQUAL(result2[2], Amount(4 * SPECK));
+    BOOST_CHECK_EQUAL(result2[3], Amount(4 * SPECK));
+    BOOST_CHECK_EQUAL(result2[4], Amount(9 * SPECK));
 
     // Same test as above, but one of the percentile-overlapping pairs is split in 2.
     total_size = 100;
     Amount result3[NUM_GETBLOCKSTATS_PERCENTILES] = { Amount::zero() };
     feerates.clear();
 
-    feerates.emplace_back(std::make_pair(Amount(1 * SATOSHI), 9));
-    feerates.emplace_back(std::make_pair(Amount(2 * SATOSHI), 11)); // 10th percentile
-    feerates.emplace_back(std::make_pair(Amount(2 * SATOSHI), 5)); // 25th percentile
-    feerates.emplace_back(std::make_pair(Amount(4 * SATOSHI), 50)); //50th + 75th percentile
-    feerates.emplace_back(std::make_pair(Amount(5 * SATOSHI), 10));
-    feerates.emplace_back(std::make_pair(Amount(9 * SATOSHI), 15)); // 90th percentile
+    feerates.emplace_back(std::make_pair(Amount(1 * SPECK), 9));
+    feerates.emplace_back(std::make_pair(Amount(2 * SPECK), 11)); // 10th percentile
+    feerates.emplace_back(std::make_pair(Amount(2 * SPECK), 5)); // 25th percentile
+    feerates.emplace_back(std::make_pair(Amount(4 * SPECK), 50)); //50th + 75th percentile
+    feerates.emplace_back(std::make_pair(Amount(5 * SPECK), 10));
+    feerates.emplace_back(std::make_pair(Amount(9 * SPECK), 15)); // 90th percentile
 
     CalculatePercentilesBySize(result3, feerates, total_size);
 
-    BOOST_CHECK_EQUAL(result3[0], Amount(2 * SATOSHI));
-    BOOST_CHECK_EQUAL(result3[1], Amount(2 * SATOSHI));
-    BOOST_CHECK_EQUAL(result3[2], Amount(4 * SATOSHI));
-    BOOST_CHECK_EQUAL(result3[3], Amount(4 * SATOSHI));
-    BOOST_CHECK_EQUAL(result3[4], Amount(9 * SATOSHI));
+    BOOST_CHECK_EQUAL(result3[0], Amount(2 * SPECK));
+    BOOST_CHECK_EQUAL(result3[1], Amount(2 * SPECK));
+    BOOST_CHECK_EQUAL(result3[2], Amount(4 * SPECK));
+    BOOST_CHECK_EQUAL(result3[3], Amount(4 * SPECK));
+    BOOST_CHECK_EQUAL(result3[4], Amount(9 * SPECK));
 
     // Test with one transaction spanning all percentiles.
     total_size = 104;
     Amount result4[NUM_GETBLOCKSTATS_PERCENTILES] = { Amount::zero() };
     feerates.clear();
 
-    feerates.emplace_back(std::make_pair(Amount(1 * SATOSHI), 100));
-    feerates.emplace_back(std::make_pair(Amount(2 * SATOSHI), 1));
-    feerates.emplace_back(std::make_pair(Amount(3 * SATOSHI), 1));
-    feerates.emplace_back(std::make_pair(Amount(3 * SATOSHI), 1));
-    feerates.emplace_back(std::make_pair(Amount(999999 * SATOSHI), 1));
+    feerates.emplace_back(std::make_pair(Amount(1 * SPECK), 100));
+    feerates.emplace_back(std::make_pair(Amount(2 * SPECK), 1));
+    feerates.emplace_back(std::make_pair(Amount(3 * SPECK), 1));
+    feerates.emplace_back(std::make_pair(Amount(3 * SPECK), 1));
+    feerates.emplace_back(std::make_pair(Amount(999999 * SPECK), 1));
 
     CalculatePercentilesBySize(result4, feerates, total_size);
 
     for (int64_t i = 0; i < NUM_GETBLOCKSTATS_PERCENTILES; i++) {
-        BOOST_CHECK_EQUAL(result4[i], Amount(1 * SATOSHI));
+        BOOST_CHECK_EQUAL(result4[i], Amount(1 * SPECK));
     }
 }
 

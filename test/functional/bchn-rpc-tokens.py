@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-# Copyright (c) 2022-2023 The Bitcoin developers
+# Copyright (c) 2022-2023 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test RPC functions that support CashTokens."""
 from decimal import Decimal
 
 from test_framework.messages import COIN, COutPoint, CTransaction, CTxIn, CTxOut, FromHex
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.txtools import calc_dust_limit
 from test_framework.util import assert_equal, assert_not_equal, assert_raises_rpc_error
 
 
-class CashTokenRPCTest(BitcoinTestFramework):
+class CashTokenRPCTest(HatchTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 2

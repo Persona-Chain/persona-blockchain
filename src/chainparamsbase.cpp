@@ -1,6 +1,6 @@
-// Copyright (c) 2010 Satoshi Nakamoto
-// Copyright (c) 2009-2015 The Bitcoin Core developers
-// Copyright (c) 2017-2022 The Bitcoin developers
+// Copyright (c) 2010 Sphere of MyDAO
+// Copyright (c) 2009-2015 The Hatch Core developers
+// Copyright (c) 2017-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -43,28 +43,28 @@ const CBaseChainParams &BaseParams() {
 }
 
 /**
- * Port numbers for incoming Tor connections (8334, 18334, 28334, 38334, 18445) have been chosen arbitrarily to keep
+ * Port numbers for incoming Tor connections (8895, 18895, 28895, 38895, 18445) have been chosen arbitrarily to keep
  * ranges of used ports tight.
  */
 std::unique_ptr<CBaseChainParams> CreateBaseChainParams(const std::string &chain) {
     if (chain == CBaseChainParams::MAIN) {
-        return std::make_unique<CBaseChainParams>("", 8332, 8334);
+        return std::make_unique<CBaseChainParams>("", 8892, 8895);
     }
 
     if (chain == CBaseChainParams::TESTNET) {
-        return std::make_unique<CBaseChainParams>("testnet3", 18332, 18334);
+        return std::make_unique<CBaseChainParams>("testnet3", 18892, 18895);
     }
 
     if (chain == CBaseChainParams::TESTNET4) {
-        return std::make_unique<CBaseChainParams>("testnet4", 28332, 28334);
+        return std::make_unique<CBaseChainParams>("testnet4", 28892, 28895);
     }
 
     if (chain == CBaseChainParams::SCALENET) {
-        return std::make_unique<CBaseChainParams>("scalenet", 38332, 38334);
+        return std::make_unique<CBaseChainParams>("scalenet", 38892, 38895);
     }
 
     if (chain == CBaseChainParams::CHIPNET) {
-        return std::make_unique<CBaseChainParams>("chipnet", 48332, 48334);
+        return std::make_unique<CBaseChainParams>("chipnet", 48892, 48895);
     }
 
     if (chain == CBaseChainParams::REGTEST) {

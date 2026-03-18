@@ -1,6 +1,6 @@
 // Copyright (C) 2019-2020 Tom Zander <tomz@freedommail.ch>
 // Copyright (C) 2020-2021 Calin Culianu <calin.culianu@gmail.com>
-// Copyright (c) 2021-2024 The Bitcoin developers
+// Copyright (c) 2021-2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 #pragma once
@@ -138,7 +138,7 @@ public:
     // -- Global enable/disable of the double spend proof subsystem.
 
     //! Returns true if this subsystem is enabled, false otherwise. The double spend proof subsystem can be disabled at
-    //! startup by passing -doublespendproof=0 to bitcoind. Default is enabled.
+    //! startup by passing -doublespendproof=0 to hatchd. Default is enabled.
     static bool IsEnabled() { return s_enabled; }
 
     //! Enable/disable the dsproof subsystem. Called by init.cpp at startup. Default is enabled. Note that this

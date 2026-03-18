@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2020-2021 The Bitcoin Cash Node developers
+# Copyright (c) 2020-2021 The Persona Chain developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """ Test for the DoubleSpend Proof facility """
@@ -13,7 +13,7 @@ from test_framework.key import ECKey
 from test_framework.messages import CTransaction, FromHex, ToHex, COIN, msg_mempool
 from test_framework.p2p import P2PInterface, p2p_lock
 from test_framework.script import CScript, OP_TRUE, OP_FALSE, SignatureHashForkIdFromValues
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import (
     assert_greater_than, assert_equal, assert_raises, assert_raises_rpc_error, connect_nodes, disconnect_nodes,
     find_output, wait_until
@@ -35,7 +35,7 @@ def getSighashes(prevOutput, spender, fundingtx):
     )
 
 
-class DoubleSpendProofTest(BitcoinTestFramework):
+class DoubleSpendProofTest(HatchTestFramework):
     def set_test_params(self):
         # We need >= 2 nodes because submitting a double spend through a single
         # node will still be refused before reaching mempool
@@ -73,7 +73,7 @@ class DoubleSpendProofTest(BitcoinTestFramework):
                 super().on_verack(message)
                 if not self.mempool_sent:
                     # We send the mempool message initially because we want to catch a regression.
-                    # See issue #481: https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node/-/issues/481
+                    # See issue #481: https://gitlab.com/hatch-cash-node/hatch-cash-node/-/issues/481
                     self.mempool_sent = True
                     self.send_message(msg_mempool())
 

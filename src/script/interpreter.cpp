@@ -1,6 +1,6 @@
-// Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2024 The Bitcoin developers
+// Copyright (c) 2009-2010 Sphere of MyDAO
+// Copyright (c) 2009-2016 The Hatch Core developers
+// Copyright (c) 2025-2026 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -1609,7 +1609,7 @@ bool EvalScriptImpl(std::vector<valtype> &stack, const CScript &script, uint32_t
                                     // that calls the VM without all the *other* inputs' coins.
                                     return set_error(serror, ScriptError::LIMITED_CONTEXT_NO_SIBLING_INFO);
                                 }
-                                auto const bn = CScriptNum::fromInt(context->coinAmount(index) / SATOSHI).value();
+                                auto const bn = CScriptNum::fromInt(context->coinAmount(index) / SPECK).value();
                                 stack.push_back(bn.getvch());
                             } break;
 
@@ -1673,7 +1673,7 @@ bool EvalScriptImpl(std::vector<valtype> &stack, const CScript &script, uint32_t
                                     return false; // serror set by is_invalid_output_index lambda
                                 }
                                 auto const& output = context->tx().vout()[index];
-                                auto const bn = CScriptNum::fromInt(output.nValue / SATOSHI).value();
+                                auto const bn = CScriptNum::fromInt(output.nValue / SPECK).value();
                                 stack.push_back(bn.getvch());
                             } break;
 

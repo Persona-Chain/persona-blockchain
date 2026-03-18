@@ -5,8 +5,8 @@ connections, inter-process communication, and shared-memory,
 providing various message-oriented semantics such as publish/subscribe,
 request/reply, and push/pull.
 
-The Bitcoin Cash Node daemon can be configured to act as a trusted "border
-router", implementing the bitcoin wire protocol and relay, making
+The Persona Chain daemon can be configured to act as a trusted "border
+router", implementing the hatch wire protocol and relay, making
 consensus decisions, maintaining the local blockchain database,
 broadcasting locally generated transactions into the network, and
 providing a queryable RPC interface to interact on a polled basis for
@@ -33,7 +33,7 @@ buffering or reassembly.
 
 ## Prerequisites
 
-The ZeroMQ feature in Bitcoin Cash Node requires the ZeroMQ API >= 4.1.5
+The ZeroMQ feature in Persona Chain requires the ZeroMQ API >= 4.1.5
 [libzmq](https://github.com/zeromq/libzmq/releases).
 For version information, see [dependencies.md](dependencies.md).
 Typically, it is packaged by distributions as something like
@@ -46,9 +46,9 @@ operation.
 ## Enabling
 
 By default, the ZeroMQ feature is automatically compiled.
-To disable, use -DBUILD_BITCOIN_ZMQ=OFF to `cmake` when building bitcoind:
+To disable, use -DBUILD_HATCH_ZMQ=OFF to `cmake` when building hatchd:
 
-    cmake -GNinja .. -DBUILD_BITCOIN_ZMQ=OFF [...]
+    cmake -GNinja .. -DBUILD_HATCH_ZMQ=OFF [...]
 
 To actually enable operation, one must set the appropriate options on
 the command line or in the configuration file.
@@ -69,8 +69,8 @@ address. The same address can be used in more than one notification.
 
 For instance:
 
-    bitcoind -zmqpubhashtx=tcp://127.0.0.1:28332 \
-             -zmqpubrawtx=ipc:///tmp/bitcoind.tx.raw
+    hatchd -zmqpubhashtx=tcp://127.0.0.1:28892 \
+             -zmqpubrawtx=ipc:///tmp/hatchd.tx.raw
 
 Each PUB notification has a topic and body, where the header
 corresponds to the notification type. For instance, for the
@@ -78,7 +78,7 @@ notification `-zmqpubhashtx` the topic is `hashtx` (no null
 terminator) and the body is the transaction hash (32
 bytes).
 
-These options can also be provided in bitcoin.conf.
+These options can also be provided in hatch.conf.
 
 ZeroMQ endpoint specifiers for TCP (and others) are documented in the
 [ZeroMQ API](http://api.zeromq.org/4-0:_start).
@@ -90,9 +90,9 @@ arriving. Please see `contrib/zmq/zmq_sub.py` for a working example.
 
 ## Remarks
 
-From the perspective of bitcoind, the ZeroMQ socket is write-only; PUB
+From the perspective of hatchd, the ZeroMQ socket is write-only; PUB
 sockets don't even have a read function. Thus, there is no state
-introduced into bitcoind directly. Furthermore, no information is
+introduced into hatchd directly. Furthermore, no information is
 broadcast that wasn't already received from the public P2P network.
 
 No authentication or authorization is done on connecting clients; it
@@ -105,5 +105,5 @@ retrieve the chain from the last known block to the new tip.
 
 There are several possibilities that ZMQ notification can get lost
 during transmission depending on the communication type you are
-using. Bitcoind appends an up-counting sequence number to each
+using. Hatchd appends an up-counting sequence number to each
 notification which allows listeners to detect lost notifications.

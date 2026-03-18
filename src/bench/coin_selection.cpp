@@ -1,5 +1,5 @@
-// Copyright (c) 2012-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2022 The Bitcoin developers
+// Copyright (c) 2012-2016 The Hatch Core developers
+// Copyright (c) 2017-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -30,7 +30,7 @@ static void addCoin(const Amount nValue, const CWallet &wallet,
 // the hardest, as you need a wider selection of scenarios, just testing the
 // same one over and over isn't too useful. Generating random isn't useful
 // either for measurements."
-// (https://github.com/bitcoin/bitcoin/issues/7883#issuecomment-224807484)
+// (https://github.com/hatch/hatch/issues/7883#issuecomment-224807484)
 static void CoinSelection(benchmark::State &state) {
     SelectParams(CBaseChainParams::REGTEST);
 
@@ -92,10 +92,10 @@ static Amount make_hard_case(const CWallet &wallet, int utxos,
     utxo_pool.clear();
     Amount target = Amount::zero();
     for (int i = 0; i < utxos; ++i) {
-        const Amount base = (int64_t(1) << (utxos + i)) * SATOSHI;
+        const Amount base = (int64_t(1) << (utxos + i)) * SPECK;
         target += base;
         add_coin(wallet, base, 2 * i, utxo_pool);
-        add_coin(wallet, base + (int64_t(1) << (utxos - 1 - i)) * SATOSHI,
+        add_coin(wallet, base + (int64_t(1) << (utxos - 1 - i)) * SPECK,
                  2 * i + 1, utxo_pool);
     }
     return target;

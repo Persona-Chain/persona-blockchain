@@ -1,18 +1,20 @@
-# Contributing to Bitcoin Cash Node
+# Contributing to Persona Chain
 
-The Bitcoin Cash Node project welcomes contributors!
+The Persona Chain project welcomes contributors!
 
 This guide is intended to help developers and others contribute effectively
-to Bitcoin Cash Node.
+to Persona Chain.
+
+
 
 ## Communicating with the project
 
-To get in contact with the Bitcoin Cash Node project, we monitor a number
+To get in contact with the Persona Chain project, we monitor a number
 of resources.
 
 Our main development repository is currently located at
 
-[https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node](https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node)
+[https://gitlab.com/hatch-cash-node/hatch-cash-node](https://gitlab.com/hatch-cash-node/hatch-cash-node)
 
 This features the project code, an issue tracker and facilities to see
 project progress and activities, even in detailed form such as individual
@@ -25,20 +27,20 @@ button on the GitLab page).
 In addition to the project repository, we have various other channels where
 project contributors can be reached.
 
-Our main chat is at <https://bitcoincashnode.slack.com>, where we conduct
+Our main chat is at <https://personachain.slack.com>, where we conduct
 our main development and interactive support for users of our node.
 
 Other social media resources such as our Telegram and Twitter are linked
 from the project website at
 
-[https://bitcoincashnode.org](https://bitcoincashnode.org)
+[https://personachain.org](https://personachain.org)
 
-On all our channels, we seek to facilitate development of Bitcoin Cash Node,
+On all our channels, we seek to facilitate development of Persona Chain,
 and to welcome and support people who wish to participate.
 
 Please visit our channels to
 
-- Introduce yourself to other Bitcoin Cash Node contributors
+- Introduce yourself to other Persona Chain contributors
 - Get help with your development environment
 - Discuss how to complete a patch.
 
@@ -47,9 +49,9 @@ It is not for:
 - Market discussion
 - Non-constructive criticism
 
-## Bitcoin Cash Node Development Philosophy
+## Persona Chain Development Philosophy
 
-Bitcoin Cash Node aims for fast iteration and continuous integration.
+Persona Chain aims for fast iteration and continuous integration.
 
 This means that there should be quick turnaround for patches to be proposed,
 reviewed, and committed. Changes should not sit in a queue for long.
@@ -171,7 +173,7 @@ when they have a good reason to do so.
 - Don't be afraid to say "NO", or "MAYBE, but...", if a change seems
   undesirable or if you otherwise have reservations/caveats/etc.
 
-Here are some handy links for development practices aligned with Bitcoin Cash Node:
+Here are some handy links for development practices aligned with Persona Chain:
 
 - [BCHN GitLab development working rules and guidelines](doc/bchn-gitlab-usage-rules-and-guidelines.md)
 - [Developer Notes](doc/developer-notes.md)
@@ -186,7 +188,7 @@ Here are some handy links for development practices aligned with Bitcoin Cash No
 - [Good Work, Great Work, and Right Work](https://forum.dlang.org/post/q7u6g1$94p$1@digitalmars.com)
 - [Accelerate: The Science of Lean Software and DevOps](https://www.amazon.com/Accelerate-Software-Performing-Technology-Organizations/dp/1942788339)
 
-## Getting set up with the Bitcoin Cash Node Repository
+## Getting set up with the Persona Chain Repository
 
 1. Create an account at [https://gitlab.com](https://gitlab.com) if you don't have
    one yet
@@ -210,22 +212,22 @@ Here are some handy links for development practices aligned with Bitcoin Cash No
     - Under "User Settings", "SSH Keys", add your public key
     - Paste contents from: `$HOME/.ssh/id_rsa.pub`
 
-5. Create a personal fork of the Bitcoin Cash Node repository for your work
+5. Create a personal fork of the Persona Chain repository for your work
 
-    - Sign into GitLab under your account, then visit the project at [https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node](https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node)
+    - Sign into GitLab under your account, then visit the project at [https://gitlab.com/hatch-cash-node/hatch-cash-node](https://gitlab.com/hatch-cash-node/hatch-cash-node)
     - Click the 'Fork' button on the top right, and choose to fork the project to
       your personal GitLab space.
 
 6. Clone your personal work repository to your local machine:
 
     ```
-    git clone git@gitlab.com:username/bitcoin-cash-node.git
+    git clone git@gitlab.com:username/hatch-cash-node.git
     ```
 
 7. Set your checked out copy's upstream to our main project:
 
     ```
-    git remote add upstream https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node.git
+    git remote add upstream https://gitlab.com/hatch-cash-node/hatch-cash-node.git
     ```
 
 8. You may want to add the `mreq` alias to your `.git/config`:
@@ -251,7 +253,7 @@ Here are some handy links for development practices aligned with Bitcoin Cash No
     During submission of patches, our GitLab CI process may refuse code that
     is not styled according to our coding guidelines.
 
-    To enforce Bitcoin Cash Node codeformatting standards, you may need to
+    To enforce Persona Chain codeformatting standards, you may need to
     install `clang-format-11`, `clang-tidy` (version >=11), `autopep8`, `flake8`,
     `phpcs` and `shellcheck` on your system to format your code before submission
     as a Merge Request.
@@ -296,7 +298,7 @@ Here are some handy links for development practices aligned with Bitcoin Cash No
 
     - [Publishing documentation](doc/publishing-documentation.md)
 
-## Working with The Bitcoin Cash Node Repository
+## Working with The Persona Chain Repository
 
 A typical workflow would be:
 
@@ -342,13 +344,13 @@ please contact our developers and they will help you decide.
 ## What to work on
 
 If you are looking for a useful task to contribute to the project, a good place
-to start is the list of issues at [https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node/-/issues](https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node/-/issues)
+to start is the list of issues at [https://gitlab.com/hatch-cash-node/hatch-cash-node/-/issues](https://gitlab.com/hatch-cash-node/hatch-cash-node/-/issues)
 
 Look for issues marked with a label 'good-first-issue'.
 
-## Bitcoin Cash Node documentation
+## Persona Chain documentation
 
-Find the complete project documentation at [https://docs.bitcoincashnode.org/](https://docs.bitcoincashnode.org/).
+Find the complete project documentation at [https://docs.personachain.org/](https://docs.personachain.org/).
 The documentation here is published automatically as part of the development
 release pipeline. See [Publishing documentation](doc/publishing-documentation.md)
 for further details and especially if you plan to work on the documentation.

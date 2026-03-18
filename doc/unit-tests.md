@@ -4,59 +4,59 @@ Unit tests are not part of the default build but can be built on demand.
 
 All the unit tests can be built and run with a single command: `ninja check`.
 
-## bitcoind unit tests
+## hatchd unit tests
 
-The `bitcoind` unit tests can be built with `ninja test_bitcoin`.
-They can also be built and run in a single command with `ninja check-bitcoin`.
+The `hatchd` unit tests can be built with `ninja test_hatch`.
+They can also be built and run in a single command with `ninja check-hatch`.
 
-To run the `bitcoind` tests manually, launch `src/test/test_bitcoin`.
+To run the `hatchd` tests manually, launch `src/test/test_hatch`.
 
-To add more `bitcoind` tests, add `BOOST_AUTO_TEST_CASE` functions to the
+To add more `hatchd` tests, add `BOOST_AUTO_TEST_CASE` functions to the
 existing .cpp files in the `src/test/` directory or add new .cpp files that
 implement new `BOOST_AUTO_TEST_SUITE` sections.
 
-## bitcoin-qt unit tests
+## hatch-qt unit tests
 
-The `bitcoin-qt` tests can be built with `ninja test_bitcoin-qt` or
-built and run in a single command with `ninja check-bitcoin-qt`.
+The `hatch-qt` tests can be built with `ninja test_hatch-qt` or
+built and run in a single command with `ninja check-hatch-qt`.
 
-To run the `bitcoin-qt` tests manually, launch `src/qt/test/test_bitcoin-qt`.
+To run the `hatch-qt` tests manually, launch `src/qt/test/test_hatch-qt`.
 
-To add more `bitcoin-qt` tests, add them to the `src/qt/test/` directory and
+To add more `hatch-qt` tests, add them to the `src/qt/test/` directory and
 the `src/qt/test/test_main.cpp` file.
 
-## bitcoin-seeder unit tests
+## hatch-seeder unit tests
 
-The `bitcoin-seeder` unit tests can be built with `ninja test_bitcoin-seeder` or
-built and run in a single command with `ninja check-bitcoin-seeder`.
+The `hatch-seeder` unit tests can be built with `ninja test_hatch-seeder` or
+built and run in a single command with `ninja check-hatch-seeder`.
 
-To run the `bitcoin-seeder` tests manually, launch
-`src/seeder/test/test_bitcoin-seeder`.
+To run the `hatch-seeder` tests manually, launch
+`src/seeder/test/test_hatch-seeder`.
 
-To add more `bitcoin-seeder` tests, add `BOOST_AUTO_TEST_CASE` functions to the
+To add more `hatch-seeder` tests, add `BOOST_AUTO_TEST_CASE` functions to the
 existing .cpp files in the `src/seeder/test/` directory or add new .cpp files
 that implement new `BOOST_AUTO_TEST_SUITE` sections.
 
 ## Running individual tests
 
-`test_bitcoin` has some built-in command-line arguments; for
+`test_hatch` has some built-in command-line arguments; for
 example, to run just the `getarg_tests` verbosely:
 
 ```
-test_bitcoin --log_level=all --run_test=getarg_tests
+test_hatch --log_level=all --run_test=getarg_tests
 ```
 
 ... or to run just the doubledash test:
 
 ```
-test_bitcoin --run_test=getarg_tests/doubledash
+test_hatch --run_test=getarg_tests/doubledash
 ```
 
-Run `test_bitcoin --help` for the full list.
+Run `test_hatch --help` for the full list.
 
 ## Note on adding test cases
 
-The build system is setup to compile an executable called `test_bitcoin`
+The build system is setup to compile an executable called `test_hatch`
 that runs all of the unit tests.  The main source file is called
 setup_common.cpp. To add a new unit test file to our test suite you need
 to add the file to `src/test/CMakeLists.txt`. The pattern is to create
@@ -76,7 +76,7 @@ Simple example of debugging unit tests with GDB on Linux:
 
 ```
 cd /build/src/test
-gdb test_bitcoin
+gdb test_hatch
 break interpreter.cpp:295  # No path is necessary, just the file name and line number
 run
 # GDB hits the breakpoint
@@ -88,7 +88,7 @@ Simple example of debugging unit tests with LLDB (OSX or Linux):
 
 ```
 cd /build/src/test
-lldb -- test_bitcoin
+lldb -- test_hatch
 break set --file interpreter.cpp --line 295
 run
 ```

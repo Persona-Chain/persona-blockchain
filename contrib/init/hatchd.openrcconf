@@ -1,0 +1,33 @@
+# /etc/conf.d/hatchd: config file for /etc/init.d/hatchd
+
+# Config file location
+#HATCHD_CONFIGFILE="/etc/hatch/hatch.conf"
+
+# What directory to write pidfile to?  (created and owned by $HATCHD_USER)
+#HATCHD_PIDDIR="/var/run/hatchd"
+
+# What filename to give the pidfile
+#HATCHD_PIDFILE="${HATCHD_PIDDIR}/hatchd.pid"
+
+# Where to write hatchd data (be mindful that the blockchain is large)
+#HATCHD_DATADIR="/var/lib/hatchd"
+
+# User and group to own hatchd process
+#HATCHD_USER="hatch"
+#HATCHD_GROUP="hatch"
+
+# Path to hatchd executable
+#HATCHD_BIN="/usr/bin/hatchd"
+
+# Nice value to run hatchd under
+#HATCHD_NICE=0
+
+# Additional options (avoid -conf and -datadir, use flags above)
+#HATCHD_OPTS=""
+
+# The timeout in seconds OpenRC will wait for hatchd to terminate
+# after a SIGTERM has been raised.
+# Note that this will be mapped as argument to start-stop-daemon's
+# '--retry' option, which means you can specify a retry schedule
+# here. For more information see man 8 start-stop-daemon.
+HATCHD_SIGTERM_TIMEOUT=60

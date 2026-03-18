@@ -1,4 +1,4 @@
-// Copyright (c) 2024 The Bitcoin developers
+// Copyright (c) 2024 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -424,7 +424,7 @@ BOOST_AUTO_TEST_CASE(test_evalscript_with_sigchecks) {
     }
 
     // OP_ROLL grinding, see
-    // https://bitslog.com/2017/04/17/new-quadratic-delays-in-bitcoin-scripts/
+    // https://bitslog.com/2017/04/17/new-quadratic-delays-in-hatch-scripts/
     {
         stacktype bigstack;
         bigstack.assign(999, {1});
@@ -438,7 +438,7 @@ BOOST_AUTO_TEST_CASE(test_evalscript_with_sigchecks) {
     }
 
     // OP_IF grinding, see
-    // https://bitslog.com/2017/04/17/new-quadratic-delays-in-bitcoin-scripts/
+    // https://bitslog.com/2017/04/17/new-quadratic-delays-in-hatch-scripts/
     for (int extraDepth = 0; extraDepth < 3; ++extraDepth) {
         script = CScript() << ScriptInt::fromIntUnchecked(0);
         scriptOpCost = 100;

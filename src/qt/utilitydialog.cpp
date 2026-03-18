@@ -1,10 +1,10 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2021 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2021 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #if defined(HAVE_CONFIG_H)
-#include <config/bitcoin-config.h>
+#include <config/hatch-config.h>
 #endif
 
 #include <qt/utilitydialog.h>
@@ -12,7 +12,7 @@
 #include <clientversion.h>
 #include <init.h>
 #include <interfaces/node.h>
-#include <qt/bitcoingui.h>
+#include <qt/hatchgui.h>
 #include <qt/clientmodel.h>
 #include <qt/forms/ui_helpmessagedialog.h>
 #include <qt/guiconstants.h>
@@ -120,7 +120,7 @@ ShutdownWindow::ShutdownWindow(QWidget *parent) : QWidget(parent) {
     setLayout(layout);
 }
 
-QWidget *ShutdownWindow::showShutdownWindow(BitcoinGUI *window) {
+QWidget *ShutdownWindow::showShutdownWindow(HatchGUI *window) {
     if (!window) {
         return nullptr;
     }

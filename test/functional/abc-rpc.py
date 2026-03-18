@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-# Copyright (c) 2017-2023 The Bitcoin developers
+# Copyright (c) 2017-2023 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-# Exercise the Bitcoin ABC RPC calls.
+# Exercise the Hatch ABC RPC calls.
 
 import re
 
@@ -11,7 +11,7 @@ from test_framework.cdefs import (
     DEFAULT_CONSENSUS_BLOCK_SIZE,
     LEGACY_MAX_BLOCK_SIZE,
 )
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import assert_equal
 
 BLOCKSIZE_TOO_LOW = "Invalid parameter, maxBlockSize must be larger than {}".format(
@@ -20,7 +20,7 @@ BLOCKSIZE_TOO_LOW = "Invalid parameter, maxBlockSize must be larger than {}".for
 BLOCKSIZE_OUT_OF_RANGE = "Parameter out of range"
 
 
-class ABC_RPC_Test(BitcoinTestFramework):
+class ABC_RPC_Test(HatchTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 1

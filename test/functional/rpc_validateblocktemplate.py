@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# Copyright (c) 2014-2015 The Bitcoin Core developers
-# Copyright (c) 2015-2017 The Bitcoin Unlimited developers
-# Copyright (c) 2020-2022 The Bitcoin developers
+# Copyright (c) 2014-2015 The Hatch Core developers
+# Copyright (c) 2015-2017 The Hatch Unlimited developers
+# Copyright (c) 2020-2022 The Hatch developers
 #
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
@@ -31,7 +31,7 @@ from test_framework.script import (
     OP_1,
     OP_CHECKSIG,
 )
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import assert_raises_rpc_error
 
 
@@ -74,7 +74,7 @@ def create_broken_transaction(prevtx, n, sig, value, out=PADDED_ANY_SPEND):
     return tx
 
 
-class ValidateblocktemplateTest(BitcoinTestFramework):
+class ValidateblocktemplateTest(HatchTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 2
@@ -188,7 +188,7 @@ class ValidateblocktemplateTest(BitcoinTestFramework):
         self.sync_all()
 
         prev_block = block
-        # out_value is less than 50BTC because regtest halvings happen every 150 blocks, and is in Satoshis
+        # out_value is less than 50BTC because regtest halvings happen every 150 blocks, and is in Specks
         out_value = block.vtx[0].vout[0].nValue
         tx1 = create_transaction(prev_block.vtx[0], 0, b'\x61' * 50 + b'\x51', [int(out_value / 2), int(out_value / 2)])
         height = self.nodes[0].getblockcount()

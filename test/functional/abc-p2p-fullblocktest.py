@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Copyright (c) 2015-2016 The Bitcoin Core developers
-# Copyright (c) 2017-2022 The Bitcoin developers
+# Copyright (c) 2015-2016 The Hatch Core developers
+# Copyright (c) 2017-2022 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """
@@ -38,7 +38,7 @@ from test_framework.script import (
     OP_RETURN,
     OP_TRUE,
 )
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import assert_equal
 
 
@@ -50,7 +50,7 @@ class PreviousSpendableOutput():
         self.n = n
 
 
-class FullBlockTest(BitcoinTestFramework):
+class FullBlockTest(HatchTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 1
@@ -93,7 +93,7 @@ class FullBlockTest(BitcoinTestFramework):
             assert_equal(block_size, 0)
             block = create_block(base_block_hash, coinbase, block_time)
         else:
-            # all but one satoshi to fees
+            # all but one speckto fees
             coinbase.vout[0].nValue += spend.tx.vout[spend.n].nValue - 1
             coinbase.rehash()
             block = create_block(base_block_hash, coinbase, block_time)

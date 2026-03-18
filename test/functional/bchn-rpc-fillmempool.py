@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-# Copyright (c) 2023 The Bitcoin developers
+# Copyright (c) 2023 The Hatch developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Tests the `fillmempool` RPC."""
 
 from test_framework.cdefs import DEFAULT_CONSENSUS_BLOCK_SIZE, ONE_MEGABYTE
-from test_framework.test_framework import BitcoinTestFramework
+from test_framework.test_framework import HatchTestFramework
 from test_framework.util import (
     assert_equal,
     assert_greater_than_or_equal,
@@ -16,7 +16,7 @@ DEFAULT_MAX_MEMPOOL_SIZE_PER_MB = 10
 MAX_MEMPOOL_MB = DEFAULT_MAX_MEMPOOL_SIZE_PER_MB * DEFAULT_CONSENSUS_BLOCK_SIZE // ONE_MEGABYTE
 
 
-class FillMempoolTest(BitcoinTestFramework):
+class FillMempoolTest(HatchTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 1

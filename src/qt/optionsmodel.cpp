@@ -1,10 +1,10 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2021 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2021 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #if defined(HAVE_CONFIG_H)
-#include <config/bitcoin-config.h>
+#include <config/hatch-config.h>
 #endif
 
 #include <qt/optionsmodel.h>
@@ -14,7 +14,7 @@
 #include <mapport.h>
 #include <net.h>
 #include <netbase.h>
-#include <qt/bitcoinunits.h>
+#include <qt/hatchunits.h>
 #include <qt/guiutil.h>
 #include <qt/intro.h>
 #include <txdb.h>       // for -dbcache defaults
@@ -75,16 +75,16 @@ void OptionsModel::Init(bool resetSettings) {
     fMinimizeOnClose = settings.value("fMinimizeOnClose").toBool();
 
     // Display
-    constexpr auto defaultDisplayUnit = BitcoinUnits::BCH;
+    constexpr auto defaultDisplayUnit = HatchUnits::PSN;
     if (!settings.contains("nDisplayUnit_v2")) {
         settings.setValue("nDisplayUnit_v2", defaultDisplayUnit);
     }
     nDisplayUnit = settings.value("nDisplayUnit_v2").toInt();
-    if (!BitcoinUnits::valid(nDisplayUnit)) {
+    if (!HatchUnits::valid(nDisplayUnit)) {
         // User might be running us after having run a new version that saved
-        // a unit we don't know about, so just default back to BCH.
+        // a unit we don't know about, so just default back to PSN.
         qWarning() << "Unrecognized display unit (" << nDisplayUnit << ") read from settings, setting display unit back to"
-                   <<  BitcoinUnits::ticker(defaultDisplayUnit);
+                   <<  HatchUnits::ticker(defaultDisplayUnit);
         nDisplayUnit = defaultDisplayUnit;
     }
 
@@ -590,7 +590,7 @@ void OptionsModel::checkAndMigrate() {
                               : 0;
     if (settingsVersion < CLIENT_VERSION) {
         // -dbcache was bumped from 100 to 300 in 0.13
-        // see https://github.com/bitcoin/bitcoin/pull/8273
+        // see https://github.com/hatch/hatch/pull/8273
         // force people to upgrade to the new value if they are using 100MB
         if (settingsVersion < 130000 && settings.contains("nDatabaseCache") &&
             settings.value("nDatabaseCache").toLongLong() == 100) {
@@ -616,10 +616,10 @@ void OptionsModel::checkAndMigrate() {
 
     // Previous to version 0.21.1, we called this config key "nDisplayUnit",
     // but then we subsequently renamed it to "nDiplayUnit_v2" after adding the
-    // Satoshi (sats) unit type. See issue #47.
+    // speck(sats) unit type. See issue #47.
     if (settings.contains("nDisplayUnit") && !settings.contains("nDisplayUnit_v2")) {
         const int oldVal = settings.value("nDisplayUnit").toInt();
-        if (BitcoinUnits::valid(oldVal))
+        if (HatchUnits::valid(oldVal))
             // legacy value is valid, use it.
             settings.setValue("nDisplayUnit_v2", oldVal);
     }

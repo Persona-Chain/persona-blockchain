@@ -1,4 +1,4 @@
-// Copyright (c) 2021-2022 The Bitcoin developers
+// Copyright (c) 2021-2022 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -53,7 +53,7 @@ static CTransactionRef toTx(const Config&, CTxIn txin) {
     CMutableTransaction tx;
     tx.vin.emplace_back(txin);
     tx.vin.back().scriptSig = SCRIPT_SIG;
-    tx.vout.emplace_back(25 * COIN - 1337 * SATOSHI, SCRIPT_PUB_KEY);
+    tx.vout.emplace_back(25 * COIN - 1337 * SPECK, SCRIPT_PUB_KEY);
     return MakeTransactionRef(tx);
 }
 
@@ -72,7 +72,7 @@ static std::vector<CTransactionRef> oneInOneOutChain(const Config& config,
         const Amount inAmount(chain.back()->vout[0].nValue);
         CMutableTransaction tx;
         tx.vin.emplace_back(CTxIn(parent, SCRIPT_SIG));
-        tx.vout.emplace_back(inAmount - 1337 * SATOSHI, SCRIPT_PUB_KEY);
+        tx.vout.emplace_back(inAmount - 1337 * SPECK, SCRIPT_PUB_KEY);
         chain.emplace_back(MakeTransactionRef(tx));
     }
     assert(chain.size() == chainLength);
@@ -114,7 +114,7 @@ static std::vector<CTransactionRef> twoInOneOutTree(const Config& config,
 
         tx.vin.emplace_back(CTxIn(COutPoint(txin1->GetId(), 0), SCRIPT_SIG));
         tx.vin.emplace_back(CTxIn(COutPoint(txin2->GetId(), 0), SCRIPT_SIG));
-        tx.vout.emplace_back(inAmount - 1337 * SATOSHI, SCRIPT_PUB_KEY);
+        tx.vout.emplace_back(inAmount - 1337 * SPECK, SCRIPT_PUB_KEY);
 
         CTransactionRef txref = MakeTransactionRef(tx);
         chain.push_back(txref);
@@ -178,7 +178,7 @@ static void benchReorg(const Config& config,
 
     // Build blocks
     TestMemPoolEntryHelper entry;
-    entry.nFee = 1337 * SATOSHI;
+    entry.nFee = 1337 * SPECK;
     for (const auto& chain : chains) {
         {
             entry.spendsCoinbase = true;
@@ -241,7 +241,7 @@ static void benchGenerateNewBlock(const Config& config,
                                   const std::vector<std::vector<CTransactionRef>>& chains)
 {
     TestMemPoolEntryHelper entry;
-    entry.nFee = 1337 * SATOSHI;
+    entry.nFee = 1337 * SPECK;
 
     CTxMemPool mempool;
 
@@ -285,13 +285,13 @@ static void benchEviction(const Config&,
         TestMemPoolEntryHelper entry;
         // Fill mempool
         size_t txCount = 0;
-        entry.nFee = 1337 * SATOSHI;
+        entry.nFee = 1337 * SPECK;
         // add in order of decreasing fee if revFee, increasing otherwise
-        const Amount feeBump = revFee ? int64_t(-1) * SATOSHI : int64_t(1) * SATOSHI;
+        const Amount feeBump = revFee ? int64_t(-1) * speck: int64_t(1) * SPECK;
         for (const auto &chain : chains) {
             entry.spendsCoinbase = true;
             if (revFee)
-                entry.nFee += int64_t(chain.size()) * SATOSHI;
+                entry.nFee += int64_t(chain.size()) * SPECK;
             LOCK2(cs_main, pool.cs);
             for (const auto &tx : chain) {
                 pool.addUnchecked(entry.FromTx(tx));
@@ -302,7 +302,7 @@ static void benchEviction(const Config&,
                 ++txCount;
             }
             if (revFee)
-                entry.nFee += int64_t(chain.size()) * SATOSHI;
+                entry.nFee += int64_t(chain.size()) * SPECK;
         }
         assert(pool.size() == txCount);
     }

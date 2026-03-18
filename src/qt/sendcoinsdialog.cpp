@@ -1,10 +1,10 @@
-// Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2021-2023 The Bitcoin developers
+// Copyright (c) 2011-2016 The Hatch Core developers
+// Copyright (c) 2021-2023 The Hatch developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #if defined(HAVE_CONFIG_H)
-#include <config/bitcoin-config.h>
+#include <config/hatch-config.h>
 #endif
 
 #include <qt/forms/ui_sendcoinsdialog.h>
@@ -14,7 +14,7 @@
 #include <interfaces/node.h>
 #include <key_io.h>
 #include <qt/addresstablemodel.h>
-#include <qt/bitcoinunits.h>
+#include <qt/hatchunits.h>
 #include <qt/clientmodel.h>
 #include <qt/coincontroldialog.h>
 #include <qt/guiutil.h>
@@ -128,7 +128,7 @@ SendCoinsDialog::SendCoinsDialog(const PlatformStyle *_platformStyle,
     }
     if (!settings.contains("nTransactionFee")) {
         settings.setValue("nTransactionFee",
-                          qint64(DEFAULT_PAY_TX_FEE / SATOSHI));
+                          qint64(DEFAULT_PAY_TX_FEE / SPECK));
     }
     if (!settings.contains("fPayOnlyMinFee")) {
         settings.setValue("fPayOnlyMinFee", false);
@@ -142,7 +142,7 @@ SendCoinsDialog::SendCoinsDialog(const PlatformStyle *_platformStyle,
     ui->groupCustomFee->setId(ui->radioCustomPerKilobyte, 0);
     ui->groupCustomFee->button(0)->setChecked(true);
     ui->customFee->setValue(
-        int64_t(settings.value("nTransactionFee").toLongLong()) * SATOSHI);
+        int64_t(settings.value("nTransactionFee").toLongLong()) * SPECK);
     ui->checkBoxMinimumFee->setChecked(
         settings.value("fPayOnlyMinFee").toBool());
     minimizeFeeSection(settings.value("fFeeSectionMinimized").toBool());
@@ -206,7 +206,7 @@ void SendCoinsDialog::setModel(WalletModel *_model) {
                 &SendCoinsDialog::coinControlUpdateLabels);
         connect(ui->groupCustomFee, buttonClickedEvent, this,
                 &SendCoinsDialog::coinControlUpdateLabels);
-        connect(ui->customFee, &BitcoinAmountField::valueChanged, this,
+        connect(ui->customFee, &HatchAmountField::valueChanged, this,
                 &SendCoinsDialog::coinControlUpdateLabels);
         connect(ui->checkBoxMinimumFee, &QCheckBox::stateChanged, this,
                 &SendCoinsDialog::setMinimumFee);
@@ -228,7 +228,7 @@ SendCoinsDialog::~SendCoinsDialog() {
     settings.setValue("nFeeRadio", ui->groupFee->checkedId());
     settings.setValue("nCustomFeeRadio", ui->groupCustomFee->checkedId());
     settings.setValue("nTransactionFee",
-                      qint64(ui->customFee->value() / SATOSHI));
+                      qint64(ui->customFee->value() / SPECK));
     settings.setValue("fPayOnlyMinFee", ui->checkBoxMinimumFee->isChecked());
 
     delete ui;
@@ -284,7 +284,7 @@ void SendCoinsDialog::on_sendButton_clicked() {
     // process prepareStatus and on error generate message shown to user
     processSendCoinsReturn(
         prepareStatus,
-        BitcoinUnits::formatWithUnit(model->getOptionsModel()->getDisplayUnit(),
+        HatchUnits::formatWithUnit(model->getOptionsModel()->getDisplayUnit(),
                                      currentTransaction.getTransactionFee()));
 
     if (prepareStatus.status != WalletModel::OK) {
@@ -299,7 +299,7 @@ void SendCoinsDialog::on_sendButton_clicked() {
     for (const SendCoinsRecipient &rcp : currentTransaction.getRecipients()) {
         // generate bold amount string with wallet name in case of multiwallet
         QString amount =
-            "<b>" + BitcoinUnits::formatHtmlWithUnit(
+            "<b>" + HatchUnits::formatHtmlWithUnit(
                         model->getOptionsModel()->getDisplayUnit(), rcp.amount);
         if (model->isMultiwallet()) {
             amount.append(
@@ -348,7 +348,7 @@ void SendCoinsDialog::on_sendButton_clicked() {
         // append transaction fee value
         questionString.append(
             "<span style='color:#aa0000; font-weight:bold;'>");
-        questionString.append(BitcoinUnits::formatHtmlWithUnit(
+        questionString.append(HatchUnits::formatHtmlWithUnit(
             model->getOptionsModel()->getDisplayUnit(), txFee));
         questionString.append("</span><br />");
     }
@@ -357,16 +357,16 @@ void SendCoinsDialog::on_sendButton_clicked() {
     questionString.append("<hr />");
     Amount totalAmount = currentTransaction.getTotalTransactionAmount() + txFee;
     QStringList alternativeUnits;
-    for (const BitcoinUnits::Unit u : BitcoinUnits::availableUnits()) {
+    for (const HatchUnits::Unit u : HatchUnits::availableUnits()) {
         if (u != model->getOptionsModel()->getDisplayUnit()) {
             alternativeUnits.append(
-                BitcoinUnits::formatHtmlWithUnit(u, totalAmount));
+                HatchUnits::formatHtmlWithUnit(u, totalAmount));
         }
     }
     questionString.append(
         QString("<b>%1</b>: <b>%2</b>")
             .arg(tr("Total Amount"))
-            .arg(BitcoinUnits::formatHtmlWithUnit(
+            .arg(HatchUnits::formatHtmlWithUnit(
                 model->getOptionsModel()->getDisplayUnit(), totalAmount)));
     questionString.append(
         QString("<br /><span style='font-size:10pt; "
@@ -530,7 +530,7 @@ bool SendCoinsDialog::handlePaymentRequest(const SendCoinsRecipient &rv) {
 
 void SendCoinsDialog::setBalance(const interfaces::WalletBalances &balances) {
     if (model && model->getOptionsModel()) {
-        ui->labelBalance->setText(BitcoinUnits::formatWithUnit(
+        ui->labelBalance->setText(HatchUnits::formatWithUnit(
             model->getOptionsModel()->getDisplayUnit(), balances.balance));
     }
 }
@@ -587,7 +587,7 @@ void SendCoinsDialog::processSendCoinsReturn(
         case WalletModel::AbsurdFee:
             msgParams.first =
                 tr("A fee higher than %1 is considered an absurdly high fee.")
-                    .arg(BitcoinUnits::formatWithUnit(
+                    .arg(HatchUnits::formatWithUnit(
                         model->getOptionsModel()->getDisplayUnit(),
                         model->node().getMaxTxFee()));
             break;
@@ -675,7 +675,7 @@ void SendCoinsDialog::updateFeeMinimizedLabel() {
         ui->labelFeeMinimized->setText(ui->labelSmartFee->text());
     } else {
         ui->labelFeeMinimized->setText(
-            BitcoinUnits::formatWithUnit(
+            HatchUnits::formatWithUnit(
                 model->getOptionsModel()->getDisplayUnit(),
                 ui->customFee->value()) +
             ((ui->radioCustomPerKilobyte->isChecked()) ? "/kB" : ""));
@@ -686,7 +686,7 @@ void SendCoinsDialog::updateMinFeeLabel() {
     if (model && model->getOptionsModel()) {
         ui->checkBoxMinimumFee->setText(
             tr("Pay only the required fee of %1")
-                .arg(BitcoinUnits::formatWithUnit(
+                .arg(HatchUnits::formatWithUnit(
                          model->getOptionsModel()->getDisplayUnit(),
                          model->wallet().getRequiredFee(1000)) +
                      "/kB"));
@@ -716,7 +716,7 @@ void SendCoinsDialog::updateSmartFeeLabel() {
     CFeeRate feeRate(model->wallet().getMinimumFee(1000, coin_control));
 
     ui->labelSmartFee->setText(
-        BitcoinUnits::formatWithUnit(model->getOptionsModel()->getDisplayUnit(),
+        HatchUnits::formatWithUnit(model->getOptionsModel()->getDisplayUnit(),
                                      feeRate.GetFeePerK()) +
         "/kB");
     // not enough data => minfee
@@ -828,7 +828,7 @@ void SendCoinsDialog::coinControlChangeEdited(const QString &text) {
         } else if (!IsValidDestination(dest)) {
             // Invalid address
             ui->labelCoinControlChangeLabel->setText(
-                tr("Warning: Invalid Bitcoin Cash address"));
+                tr("Warning: Invalid Persona Chain address"));
         } else {
             // Valid address
             if (!model->wallet().isSpendable(dest)) {
