@@ -125,7 +125,7 @@ public:
         consensus.asertAnchorParams = Consensus::Params::ASERTAnchor{
             179,       // anchor block height
             0x1d00ffff,   // anchor block nBits
-            1783860494,   // anchor block previous block timestamp
+            1774180642,   // anchor block previous block timestamp
         };
 
        
@@ -186,12 +186,12 @@ public:
         // (height 853440).
         chainTxData = ChainTxData{
             // UNIX timestamp of last known number of transactions.
-            1773860494,
+            1774236099,
             // Total number of transactions between genesis and that timestamp
             // (the tx=... number in the ChainStateFlushed debug.log lines)
-            4458,
+            1880,
             // Estimated number of transactions per second after that timestamp.
-           0.050
+            92
         };
     }
 };

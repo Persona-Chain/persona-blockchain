@@ -169,7 +169,7 @@ public:
     bool GetGBTCheckValidity() const override { return false; }
 
     void SetAllowUnconnectedMining(bool) override {}
-    bool GetAllowUnconnectedMining() const override { return false; }
+    bool GetAllowUnconnectedMining() const override { return true; }
 
 private:
     std::unique_ptr<CChainParams> chainParams;
@@ -178,3 +178,4 @@ private:
 // Temporary woraround.
 const Config &GetConfig();
 Config &GetMutableConfig();
+
