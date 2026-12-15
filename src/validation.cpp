@@ -4747,10 +4747,55 @@ bool CVerifyDB::VerifyDB(const Config &config, CCoinsView *coinsview,
         CBlock block;
 
         // check level 0: read from disk
-        
+        if (!ReadBlockFromDisk(block, pindex, consensusParams)) {
+            return error(
+                "VerifyDB(): *** ReadBlockFromDisk failed at %d, hash=%s",
+                pindex->nHeight, pindex->GetBlockHash().ToString());
+        }
+
+        // check level 1: verify block validity
+        if (nCheckLevel >= 1 && !CheckBlock(block, state, consensusParams,
+                                            BlockValidationOptions(config))) {
+            return error("%s: *** found bad block at %d, hash=%s (%s)\n",
+                         __func__, pindex->nHeight,
+                         pindex->GetBlockHash().ToString(),
+                         FormatStateMessage(state));
+        }
+
+        // check level 2: verify undo validity
+        if (nCheckLevel >= 2 && pindex) {
+            CBlockUndo undo;
+            if (!pindex->GetUndoPos().IsNull()) {
+                if (!UndoReadFromDisk(undo, pindex)) {
+                    return error(
+                        "VerifyDB(): *** found bad undo data at %d, hash=%s\n",
+                        pindex->nHeight, pindex->GetBlockHash().ToString());
+                }
+            }
+        }
+
         // check level 3: check for inconsistencies during memory-only
         // disconnect of tip blocks
-        
+        if (nCheckLevel >= 3 &&
+            (coins.DynamicMemoryUsage() + pcoinsTip->DynamicMemoryUsage()) <=
+                nCoinCacheUsage) {
+            assert(coins.GetBestBlock() == pindex->GetBlockHash());
+            DisconnectResult res =
+                g_chainstate.DisconnectBlock(block, pindex, coins);
+            if (res == DISCONNECT_FAILED) {
+                return error("VerifyDB(): *** irrecoverable inconsistency in "
+                             "block data at %d, hash=%s",
+                             pindex->nHeight,
+                             pindex->GetBlockHash().ToString());
+            }
+
+            if (res == DISCONNECT_UNCLEAN) {
+                nGoodTransactions = 0;
+                pindexFailure = pindex;
+            } else {
+                nGoodTransactions += block.vtx.size();
+            }
+        }
 
         if (ShutdownRequested()) {
             return true;
