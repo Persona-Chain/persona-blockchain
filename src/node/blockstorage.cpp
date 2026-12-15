@@ -369,7 +369,10 @@ bool WriteUndoDataForBlock(const CBlockUndo &blockundo, CValidationState &state,
     if (pindex->GetUndoPos().IsNull()) {
         FlatFilePos _pos;
         if (!FindUndoPos(state, pindex->nFile, _pos,
-                         ::GetSerializeSize(blockundo, CLIENT_VERSION) + 40)) {
+                         ::GetSerializeSize(blockundo, CLIENT_VERSION)
+                         + CMessageHeader::MESSAGE_START_SIZE
+                         + sizeof(uint64_t)
+                         + 32)) {
             return error("ConnectBlock(): FindUndoPos failed");
         }
         if (!UndoWriteToDisk(blockundo, _pos, pindex->pprev->GetBlockHash(),
